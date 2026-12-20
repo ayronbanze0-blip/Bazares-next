@@ -1,0 +1,16 @@
+name: Corrigir CSS
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sed -i 's|^   para publicações associadas a um produto (ver feedCardHtml)\. ──── \*/|/* para publicações associadas a um produto (ver feedCardHtml). ──── */|' app/legacy.css
+          grep -n "para publicações associadas" app/legacy.css
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git commit -am "Corrige comentário CSS sem abertura" || echo "nada a fazer"
+          git push
