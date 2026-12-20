@@ -3,6 +3,9 @@ name: Limpar Repository
 on:
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   cleanup:
     runs-on: ubuntu-latest
@@ -20,6 +23,11 @@ jobs:
             ! -name '.github' \
             ! -name 'wrangler.jsonc' \
             -exec rm -rf {} +
+
+      - name: Configure Git
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
       - name: Commit and push
         run: |
