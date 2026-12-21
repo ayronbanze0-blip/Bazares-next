@@ -7049,7 +7049,7 @@ h1,h2,h3,.fc-name,.pc-name{text-wrap:balance;overflow-wrap:anywhere}
   border:none;display:flex;align-items:center;justify-content:center;box-shadow:var(--sh-green);cursor:pointer;z-index:2;transition:transform .15s cubic-bezier(.34,1.56,.64,1)}
 .feed-quick-like:active{transform:scale(.82)}
 .feed-quick-like.liked{background:var(--red)}
-   para publicações associadas a um produto (ver feedCardHtml). ──── */
+/* para publicações associadas a um produto (ver feedCardHtml). ──── */
 .fc-avail-badge{position:absolute;top:12px;right:12px;background:var(--g-green);color:#fff;font-size:11px;font-weight:800;
   padding:5px 10px 5px 8px;border-radius:var(--pill);display:flex;align-items:center;gap:4px;box-shadow:var(--sh1);z-index:2}
 .fc-shop-card{position:absolute;left:12px;bottom:12px;display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.95);
