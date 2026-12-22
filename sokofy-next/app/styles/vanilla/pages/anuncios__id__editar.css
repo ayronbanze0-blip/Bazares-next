@@ -1,0 +1,61 @@
+/* Rota /anuncios/[id]/editar. Gerado a partir de www/anuncio.html: o <style> da página, limitado a esta rota. */
+:where(html[data-pg="anuncios__id__editar"]) .hashtag-chip{display:inline-flex;align-items:center;gap:5px;background:var(--b-50);color:var(--grn);font-size:12px;font-weight:700;padding:5px 10px;border-radius:var(--pill)}
+:where(html[data-pg="anuncios__id__editar"]) .hashtag-chip button{background:none;border:none;color:inherit;cursor:pointer;padding:0;display:flex;font-size:13px;line-height:1}
+:where(html[data-pg="anuncios__id__editar"]) .ann-wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:26px;max-width:920px;margin:0 auto}
+@media(min-width:760px){
+:where(html[data-pg="anuncios__id__editar"]) .ann-wrap{grid-template-columns:300px minmax(0,1fr);align-items:start}
+}
+:where(html[data-pg="anuncios__id__editar"]) .ann-stage{position:sticky;top:14px;padding:22px 0 8px;border-radius:var(--rxxl);background:radial-gradient(120% 100% at 50% 0%,rgba(var(--ac-0-224-67-rgb),0.14),transparent 65%),var(--surf2)}
+:where(html[data-pg="anuncios__id__editar"]) .ann-stage::before{content:'';position:absolute;inset:0;background-image:var(--capulana-pattern);background-size:70px 70px;opacity:.06;border-radius:inherit;pointer-events:none}
+:where(html[data-pg="anuncios__id__editar"]) .ann-stage-hint{text-align:center;font-size:11px;color:var(--t4);margin-top:12px}
+:where(html[data-pg="anuncios__id__editar"]) .ann-preview-card{width:264px;margin:0 auto;background:var(--surf);border-radius:var(--rl);border:1px solid var(--brd);overflow:hidden;box-shadow:0 14px 34px -12px rgba(0,0,0,.22);position:relative;z-index:1}
+:where(html[data-pg="anuncios__id__editar"]) .ann-pv-media{width:100%;aspect-ratio:1/1;background:var(--surf3);display:flex;align-items:center;justify-content:center;color:var(--t4);overflow:hidden;position:relative}
+:where(html[data-pg="anuncios__id__editar"]) .ann-pv-media img{width:100%;height:100%;object-fit:cover;display:none}
+:where(html[data-pg="anuncios__id__editar"]) .ann-pv-dots{position:absolute;bottom:8px;left:0;right:0;display:flex;justify-content:center;gap:4px}
+:where(html[data-pg="anuncios__id__editar"]) .ann-pv-dots span{width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.55)}
+:where(html[data-pg="anuncios__id__editar"]) .ann-pv-dots span.on{background:#fff}
+:where(html[data-pg="anuncios__id__editar"]) .ann-pv-count{position:absolute;top:8px;right:8px;background:rgba(0,0,0,.5);color:#fff;font-size:11px;font-weight:700;padding:2px 7px;border-radius:var(--pill)}
+:where(html[data-pg="anuncios__id__editar"]) .ann-quick-tags{display:flex;flex-wrap:wrap;gap:8px}
+:where(html[data-pg="anuncios__id__editar"]) .ann-qt{padding:8px 13px 8px 11px;border-radius:var(--pill);border:1.5px solid var(--brd);background:var(--surf);font-size:13px;font-weight:700;cursor:pointer;color:var(--t2);transition:var(--ease);display:inline-flex;align-items:center;gap:6px}
+:where(html[data-pg="anuncios__id__editar"]) .ann-qt svg{flex-shrink:0;opacity:.8}
+:where(html[data-pg="anuncios__id__editar"]) .ann-qt.active{border-color:var(--grn);color:#fff;background:var(--g-green);box-shadow:var(--sh-green)}
+:where(html[data-pg="anuncios__id__editar"]) .ann-qt.active svg{opacity:1}
+:where(html[data-pg="anuncios__id__editar"]) .ann-qt-custom{border-style:dashed;color:var(--t3);background:var(--surf2)}
+:where(html[data-pg="anuncios__id__editar"]) .ann-custom-tag-row{display:none;gap:8px;margin-top:10px}
+:where(html[data-pg="anuncios__id__editar"]) .ann-custom-tag-row.open{display:flex}
+:where(html[data-pg="anuncios__id__editar"]) .ann-tip{display:flex;gap:10px;align-items:flex-start;background:var(--b-50);border:1px solid var(--b-200);border-radius:var(--rl);padding:13px 14px;margin-bottom:18px}
+:where(html[data-pg="anuncios__id__editar"]) .ann-tip .ico{flex-shrink:0;color:var(--grn);margin-top:1px}
+:where(html[data-pg="anuncios__id__editar"]) .ann-tip strong{display:block;font-size:13px;color:var(--text);margin-bottom:2px}
+:where(html[data-pg="anuncios__id__editar"]) .ann-tip p{font-size:12px;color:var(--t3);margin:0;line-height:1.4}
+:where(html[data-pg="anuncios__id__editar"]) .ann-tip-x{margin-left:auto;background:none;border:none;color:var(--t4);cursor:pointer;padding:2px;flex-shrink:0}
+:where(html[data-pg="anuncios__id__editar"]) .ann-media-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+@media(min-width:420px){
+:where(html[data-pg="anuncios__id__editar"]) .ann-media-grid{grid-template-columns:repeat(6,minmax(0,1fr))}
+}
+:where(html[data-pg="anuncios__id__editar"]) .ann-mg-cell{aspect-ratio:1;border-radius:14px;position:relative;overflow:hidden}
+:where(html[data-pg="anuncios__id__editar"]) .ann-mg-add{border:2px dashed var(--grn);background:var(--b-50);color:var(--grn);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer;font-size:11px;font-weight:700;transition:var(--ease)}
+@media (hover:hover){
+:where(html[data-pg="anuncios__id__editar"]) .ann-mg-add:hover{background:var(--b-100)}
+}
+:where(html[data-pg="anuncios__id__editar"]) .ann-mg-ghost{border:1.5px solid var(--brd);background:var(--surf2);display:flex;align-items:center;justify-content:center;color:var(--t4);opacity:.6}
+:where(html[data-pg="anuncios__id__editar"]) .ann-mg-cell img{width:100%;height:100%;object-fit:cover;display:block}
+:where(html[data-pg="anuncios__id__editar"]) .ann-format-hint{display:flex;align-items:center;gap:8px;background:var(--b-50);color:var(--grn);font-size:12px;font-weight:600;padding:9px 12px;border-radius:var(--r);margin-top:10px}
+:where(html[data-pg="anuncios__id__editar"]) .ann-format-hint svg{flex-shrink:0}
+:where(html[data-pg="anuncios__id__editar"]) .ann-lock-note{display:flex;align-items:center;justify-content:center;gap:6px;font-size:11px;color:var(--t4);margin-top:12px}
+:where(html[data-pg="anuncios__id__editar"]) .ann-thumb{position:relative;width:64px;height:64px;border-radius:12px;overflow:hidden;flex-shrink:0;border:2px solid var(--brd)}
+:where(html[data-pg="anuncios__id__editar"]) .ann-thumb img{width:100%;height:100%;object-fit:cover}
+:where(html[data-pg="anuncios__id__editar"]) .ann-thumb-rm{position:absolute;top:1px;right:1px;width:17px;height:17px;border-radius:50%;background:rgba(0,0,0,.65);color:#fff;display:flex;align-items:center;justify-content:center;font-size:11px;border:none;cursor:pointer;padding:0}
+:where(html[data-pg="anuncios__id__editar"]) .ann-thumb-cover{position:absolute;bottom:0;left:0;right:0;background:rgba(0,0,0,.55);color:#fff;font-size:11px;font-weight:700;text-align:center;padding:1.5px 0;letter-spacing:.02em}
+:where(html[data-pg="anuncios__id__editar"]) .ann-thumb-add{width:64px;height:64px;border-radius:12px;flex-shrink:0;border:2px dashed var(--brd2);background:var(--surf2);color:var(--t3);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:24px;font-weight:400;line-height:1}
+:where(html[data-pg="anuncios__id__editar"]) .nr-product-picker{display:flex;flex-direction:column;gap:8px}
+:where(html[data-pg="anuncios__id__editar"]) .nr-product-chips{display:flex;flex-wrap:wrap;gap:8px}
+:where(html[data-pg="anuncios__id__editar"]) .nr-product-chip{display:flex;align-items:center;gap:8px;background:var(--b-50);border:1px solid var(--b-200);border-radius:var(--pill);padding:5px 6px 5px 5px}
+:where(html[data-pg="anuncios__id__editar"]) .nr-product-chip img{width:26px;height:26px;border-radius:50%;object-fit:cover;flex-shrink:0;background:var(--surf2)}
+:where(html[data-pg="anuncios__id__editar"]) .nr-product-chip b{font-size:12px;font-weight:700}
+:where(html[data-pg="anuncios__id__editar"]) .nr-product-chip span{font-size:11px;color:var(--t3)}
+:where(html[data-pg="anuncios__id__editar"]) .nr-product-chip button{background:none;border:none;color:var(--t3);cursor:pointer;padding:2px;display:flex}
+:where(html[data-pg="anuncios__id__editar"]) .nr-picker-row{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:var(--r);border:1px solid var(--brd);background:var(--surf);cursor:pointer;text-align:left;width:100%;transition:var(--ease)}
+@media (hover:hover){
+:where(html[data-pg="anuncios__id__editar"]) .nr-picker-row:hover{background:var(--surf2);border-color:var(--brd2)}
+}
+:where(html[data-pg="anuncios__id__editar"]) .nr-picker-row img{width:38px;height:38px;border-radius:8px;object-fit:cover;background:var(--surf2);flex-shrink:0}

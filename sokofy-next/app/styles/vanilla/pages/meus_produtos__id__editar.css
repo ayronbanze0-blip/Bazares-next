@@ -1,0 +1,37 @@
+/* Rota /meus-produtos/[id]/editar. Gerado a partir de www/my-products.html: o <style> da página, limitado a esta rota. */
+:where(html[data-pg="meus_produtos__id__editar"]) .mp-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:2px 0 12px}
+:where(html[data-pg="meus_produtos__id__editar"]) .mp-head-txt{min-width:0}
+:where(html[data-pg="meus_produtos__id__editar"]) .mp-head h1{font:800 20px/1.2 var(--f-display);letter-spacing:-.02em;margin:0;color:var(--text);overflow-wrap:anywhere}
+:where(html[data-pg="meus_produtos__id__editar"]) .mp-head p{margin:2px 0 0;font-size:13px;color:var(--t3);overflow-wrap:anywhere}
+:where(html[data-pg="meus_produtos__id__editar"]) .mp-head-acts{display:flex;gap:8px;flex:none}
+:where(html[data-pg="meus_produtos__id__editar"]) .mp-head-acts .btn{min-height:38px;border-radius:12px;font-weight:700}
+:where(html[data-pg="meus_produtos__id__editar"]) .mp-ico{padding:0 11px}
+:where(html[data-pg="meus_produtos__id__editar"]) .mp-tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+:where(html[data-pg="meus_produtos__id__editar"]) .mp-search{position:relative;flex:1 1 160px;min-width:0}
+:where(html[data-pg="meus_produtos__id__editar"]) .mp-search svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:var(--t4);pointer-events:none}
+:where(html[data-pg="meus_produtos__id__editar"]) .mp-search input{width:100%;padding-left:38px;border-radius:12px;min-height:40px}
+:where(html[data-pg="meus_produtos__id__editar"]) .mp-tools select{border-radius:12px;min-height:40px}
+:where(html[data-pg="meus_produtos__id__editar"]) .mp-chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -2px 14px;padding:2px}
+:where(html[data-pg="meus_produtos__id__editar"]) .mp-chips::-webkit-scrollbar{display:none}
+:where(html[data-pg="meus_produtos__id__editar"]) .mp-chip{flex:none;display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:var(--pill);border:1px solid var(--brd);background:var(--surf);color:var(--t2);font:inherit;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;transition:background-color .15s ease,color .15s ease,border-color .15s ease,transform .15s ease;-webkit-tap-highlight-color:transparent}
+:where(html[data-pg="meus_produtos__id__editar"]) .mp-chip b{font-weight:800;font-variant-numeric:tabular-nums;color:var(--t3)}
+:where(html[data-pg="meus_produtos__id__editar"]) .mp-chip:active{transform:scale(.97)}
+:where(html[data-pg="meus_produtos__id__editar"]) .mp-chip.on{background:color-mix(in srgb,var(--b-500) 12%,var(--surf));border-color:color-mix(in srgb,var(--b-500) 35%,var(--brd));color:var(--b-700)}
+:where(html[data-pg="meus_produtos__id__editar"]) .mp-chip.on b{color:var(--b-700)}
+:root:where([data-pg="meus_produtos__id__editar"])[data-theme="dark"] .mp-chip.on,:root:where([data-pg="meus_produtos__id__editar"])[data-theme="dark"] .mp-chip.on b{color:var(--b-400)}
+:where(html[data-pg="meus_produtos__id__editar"]) .mp-chip:focus-visible{outline:2px solid var(--b-600);outline-offset:2px}
+:where(html[data-pg="meus_produtos__id__editar"]) .mp-note{font-size:12px;color:var(--t3);margin:-6px 0 12px}
+:where(html[data-pg="meus_produtos__id__editar"]) #prod-grid .badge.b-red{background:color-mix(in srgb,var(--b-500) 14%,var(--surf));color:var(--b-700)}
+:root:where([data-pg="meus_produtos__id__editar"])[data-theme="dark"] #prod-grid .badge.b-red{color:var(--b-400)}
+:where(html[data-pg="meus_produtos__id__editar"]) #prod-grid .p-card.p-card--featured{border-top:3px solid var(--b-500);background-image:none}
+:where(html[data-pg="meus_produtos__id__editar"]) .mp-acts{display:flex;gap:6px;margin-top:10px}
+:where(html[data-pg="meus_produtos__id__editar"]) .mp-acts .btn{flex:1 1 0;min-width:0;justify-content:center;gap:5px;min-height:32px;padding-inline:6px;border-radius:10px;font-weight:700}
+:where(html[data-pg="meus_produtos__id__editar"]) .mp-acts .mp-promo-btn{margin-top:0;width:auto}
+:where(html[data-pg="meus_produtos__id__editar"]) .mp-pin{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin-top:6px;padding:6px 8px;background:none;border:0;border-radius:10px;color:var(--b-700);font:inherit;font-size:12px;font-weight:700;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:root:where([data-pg="meus_produtos__id__editar"])[data-theme="dark"] .mp-pin{color:var(--b-400)}
+:where(html[data-pg="meus_produtos__id__editar"]) .mp-pin:active{background:var(--surf2)}
+:where(html[data-pg="meus_produtos__id__editar"]) .mp-pin.is-on{color:var(--t3)}
+@media (prefers-reduced-motion:reduce){
+:where(html[data-pg="meus_produtos__id__editar"]) .mp-chip{transition:none}
+:where(html[data-pg="meus_produtos__id__editar"]) .mp-chip:active{transform:none}
+}

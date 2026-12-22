@@ -1,0 +1,12 @@
+/* Rota /comunidades. Gerado a partir de www/comunidades.html: o <style> da página, limitado a esta rota. */
+:where(html[data-pg="comunidades"]) .cm-sort{display:flex;gap:8px;overflow-x:auto;margin:0 0 12px;padding:2px 1px;scrollbar-width:none}
+:where(html[data-pg="comunidades"]) .cm-sort::-webkit-scrollbar{display:none}
+:where(html[data-pg="comunidades"]) .cm-sort button{flex:0 0 auto;border:1px solid var(--brd);background:var(--surf);color:var(--t2);font:600 13px var(--f-body);padding:7px 13px;border-radius:var(--pill);cursor:pointer;transition:background .15s,transform .15s}
+:where(html[data-pg="comunidades"]) .cm-sort button:active{transform:scale(.96)}
+:where(html[data-pg="comunidades"]) .cm-sort button.on{background:var(--grn-bg);border-color:transparent;color:var(--b-700)}
+:root:where([data-pg="comunidades"])[data-theme="dark"] .cm-sort button.on{color:var(--b-400)}
+:where(html[data-pg="comunidades"]) .cm-head{min-height:74px;align-items:flex-end;background-size:cover;background-position:center}
+:where(html[data-pg="comunidades"]) .cm-head--cover{min-height:104px;padding-bottom:10px}
+:where(html[data-pg="comunidades"]) .cm-head--cover .cm-name{text-shadow:0 1px 3px rgba(0,0,0,.5)}
+:where(html[data-pg="comunidades"]) .cm-card .cm-members{font-weight:700;color:var(--t2)}
+:where(html[data-pg="comunidades"]) .cm-sort i{width:1px;background:var(--brd);flex:0 0 1px;margin:4px 2px}

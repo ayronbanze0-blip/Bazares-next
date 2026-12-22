@@ -1,0 +1,786 @@
+{
+  "version": "V9",
+  "purpose": "Preservar a identidade visual Vanilla no Next.js com CSS partilhado, folhas individuais por rota, deduplicação segura e estilos de página/componente isolados.",
+  "source_of_truth": {
+    "vanilla_css": "www/css/style.css",
+    "reference_copy": "app/legacy.css",
+    "reference_copy_sha256": "d239e010f74d569fb3e7ff31443e41b043b489d8ab047f0a66ade703fa11d735",
+    "reference_copy_loaded": false
+  },
+  "active_shared_stylesheet": "app/styles/vanilla/shared.css",
+  "shared_rules": 5549,
+  "shared_bytes": 733176,
+  "route_count": 80,
+  "route_stylesheet_count": 80,
+  "route_stylesheets_with_exclusive_rules": 48,
+  "route_stylesheets_using_shared_design_system_only": 32,
+  "route_specific_rules": 4630,
+  "route_specific_bytes": 440927,
+  "inline_style_blocks_extracted": 41,
+  "inline_style_bytes_extracted": 285180,
+  "local_route_stylesheets_consolidated": 22,
+  "global_comparison": {
+    "original_selector_groups": 6151,
+    "missing_selector_groups": 0
+  },
+  "validation": {
+    "route_imports": "80/80",
+    "css_parse_errors": 0,
+    "jsx_parse_errors": 0,
+    "static_check": "passed with 10 pre-existing warnings; no static errors",
+    "full_next_build": "not run; dependency installation unavailable in this run",
+    "browser_visual_parity": "not verified; requires browser screenshots"
+  },
+  "routes": [
+    {
+      "route": "/admin/api",
+      "page": "app/admin/api/page.jsx",
+      "vanilla_reference": "admin-api.html",
+      "css_file": "app/styles/vanilla/pages/admin__api.css",
+      "css_rules": 0,
+      "css_bytes": 154,
+      "status": "shared design system only"
+    },
+    {
+      "route": "/admin/banners",
+      "page": "app/admin/banners/page.jsx",
+      "vanilla_reference": "admin.html",
+      "css_file": "app/styles/vanilla/pages/admin__banners.css",
+      "css_rules": 0,
+      "css_bytes": 158,
+      "status": "shared design system only"
+    },
+    {
+      "route": "/admin/carteiras",
+      "page": "app/admin/carteiras/page.jsx",
+      "vanilla_reference": "admin-wallet.html",
+      "css_file": "app/styles/vanilla/pages/admin__carteiras.css",
+      "css_rules": 11,
+      "css_bytes": 1678,
+      "status": "exclusive route rules + shared design system"
+    },
+    {
+      "route": "/admin/cupoes",
+      "page": "app/admin/cupoes/page.jsx",
+      "vanilla_reference": "admin-premium.html",
+      "css_file": "app/styles/vanilla/pages/admin__cupoes.css",
+      "css_rules": 0,
+      "css_bytes": 157,
+      "status": "shared design system only"
+    },
+    {
+      "route": "/admin/denuncias",
+      "page": "app/admin/denuncias/page.jsx",
+      "vanilla_reference": "admin-denuncias.html",
+      "css_file": "app/styles/vanilla/pages/admin__denuncias.css",
+      "css_rules": 0,
+      "css_bytes": 160,
+      "status": "shared design system only"
+    },
+    {
+      "route": "/admin/difusao",
+      "page": "app/admin/difusao/page.jsx",
+      "vanilla_reference": "admin-broadcast.html",
+      "css_file": "app/styles/vanilla/pages/admin__difusao.css",
+      "css_rules": 0,
+      "css_bytes": 158,
+      "status": "shared design system only"
+    },
+    {
+      "route": "/admin/disputas",
+      "page": "app/admin/disputas/page.jsx",
+      "vanilla_reference": "admin-orders.html",
+      "css_file": "app/styles/vanilla/pages/admin__disputas.css",
+      "css_rules": 0,
+      "css_bytes": 159,
+      "status": "shared design system only"
+    },
+    {
+      "route": "/admin/encomendas",
+      "page": "app/admin/encomendas/page.jsx",
+      "vanilla_reference": "admin-orders.html",
+      "css_file": "app/styles/vanilla/pages/admin__encomendas.css",
+      "css_rules": 0,
+      "css_bytes": 161,
+      "status": "shared design system only"
+    },
+    {
+      "route": "/admin/financas",
+      "page": "app/admin/financas/page.jsx",
+      "vanilla_reference": "admin-finance.html",
+      "css_file": "app/styles/vanilla/pages/admin__financas.css",
+      "css_rules": 0,
+      "css_bytes": 159,
+      "status": "shared design system only"
+    },
+    {
+      "route": "/admin/funcionalidades",
+      "page": "app/admin/funcionalidades/page.jsx",
+      "vanilla_reference": "admin-api.html",
+      "css_file": "app/styles/vanilla/pages/admin__funcionalidades.css",
+      "css_rules": 0,
+      "css_bytes": 166,
+      "status": "shared design system only"
+    },
+    {
+      "route": "/admin/logs",
+      "page": "app/admin/logs/page.jsx",
+      "vanilla_reference": "admin-logs.html",
+      "css_file": "app/styles/vanilla/pages/admin__logs.css",
+      "css_rules": 1,
+      "css_bytes": 248,
+      "status": "exclusive route rules + shared design system"
+    },
+    {
+      "route": "/admin/monitorizacao",
+      "page": "app/admin/monitorizacao/page.jsx",
+      "vanilla_reference": "admin-monitoring.html",
+      "css_file": "app/styles/vanilla/pages/admin__monitorizacao.css",
+      "css_rules": 0,
+      "css_bytes": 164,
+      "status": "shared design system only"
+    },
+    {
+      "route": "/admin",
+      "page": "app/admin/page.jsx",
+      "vanilla_reference": "admin.html",
+      "css_file": "app/styles/vanilla/pages/admin.css",
+      "css_rules": 0,
+      "css_bytes": 150,
+      "status": "shared design system only"
+    },
+    {
+      "route": "/admin/premium",
+      "page": "app/admin/premium/page.jsx",
+      "vanilla_reference": "admin-premium.html",
+      "css_file": "app/styles/vanilla/pages/admin__premium.css",
+      "css_rules": 0,
+      "css_bytes": 158,
+      "status": "shared design system only"
+    },
+    {
+      "route": "/admin/produtos",
+      "page": "app/admin/produtos/page.jsx",
+      "vanilla_reference": "admin-products.html",
+      "css_file": "app/styles/vanilla/pages/admin__produtos.css",
+      "css_rules": 8,
+      "css_bytes": 741,
+      "status": "exclusive route rules + shared design system"
+    },
+    {
+      "route": "/admin/relatorios",
+      "page": "app/admin/relatorios/page.jsx",
+      "vanilla_reference": "admin-reports.html",
+      "css_file": "app/styles/vanilla/pages/admin__relatorios.css",
+      "css_rules": 1,
+      "css_bytes": 197,
+      "status": "exclusive route rules + shared design system"
+    },
+    {
+      "route": "/admin/suporte",
+      "page": "app/admin/suporte/page.jsx",
+      "vanilla_reference": "support.html",
+      "css_file": "app/styles/vanilla/pages/admin__suporte.css",
+      "css_rules": 0,
+      "css_bytes": 158,
+      "status": "shared design system only"
+    },
+    {
+      "route": "/admin/utilizadores",
+      "page": "app/admin/utilizadores/page.jsx",
+      "vanilla_reference": "admin-users.html",
+      "css_file": "app/styles/vanilla/pages/admin__utilizadores.css",
+      "css_rules": 0,
+      "css_bytes": 163,
+      "status": "shared design system only"
+    },
+    {
+      "route": "/amigos",
+      "page": "app/amigos/page.jsx",
+      "vanilla_reference": "amigos.html",
+      "css_file": "app/styles/vanilla/pages/amigos.css",
+      "css_rules": 82,
+      "css_bytes": 7690,
+      "status": "exclusive route rules + shared design system"
+    },
+    {
+      "route": "/anuncios/[id]/editar",
+      "page": "app/anuncios/[id]/editar/page.jsx",
+      "vanilla_reference": "anuncio.html",
+      "css_file": "app/styles/vanilla/pages/anuncios__id__editar.css",
+      "css_rules": 0,
+      "css_bytes": 165,
+      "status": "shared design system only"
+    },
+    {
+      "route": "/anuncios/novo",
+      "page": "app/anuncios/novo/page.jsx",
+      "vanilla_reference": "anuncio.html",
+      "css_file": "app/styles/vanilla/pages/anuncios__novo.css",
+      "css_rules": 67,
+      "css_bytes": 8079,
+      "status": "exclusive route rules + shared design system"
+    },
+    {
+      "route": "/anuncios",
+      "page": "app/anuncios/page.jsx",
+      "vanilla_reference": "anuncios.html",
+      "css_file": "app/styles/vanilla/pages/anuncios.css",
+      "css_rules": 0,
+      "css_bytes": 153,
+      "status": "shared design system only"
+    },
+    {
+      "route": "/carrinho",
+      "page": "app/carrinho/page.jsx",
+      "vanilla_reference": "cart.html",
+      "css_file": "app/styles/vanilla/pages/carrinho.css",
+      "css_rules": 80,
+      "css_bytes": 7577,
+      "status": "exclusive route rules + shared design system"
+    },
+    {
+      "route": "/carteira/historico",
+      "page": "app/carteira/historico/page.jsx",
+      "vanilla_reference": "wallet-history.html",
+      "css_file": "app/styles/vanilla/pages/carteira__historico.css",
+      "css_rules": 5,
+      "css_bytes": 522,
+      "status": "exclusive route rules + shared design system"
+    },
+    {
+      "route": "/carteira",
+      "page": "app/carteira/page.jsx",
+      "vanilla_reference": "wallet.html",
+      "css_file": "app/styles/vanilla/pages/carteira.css",
+      "css_rules": 147,
+      "css_bytes": 15238,
+      "status": "exclusive route rules + shared design system"
+    },
+    {
+      "route": "/categorias",
+      "page": "app/categorias/page.jsx",
+      "vanilla_reference": "category.html",
+      "css_file": "app/styles/vanilla/pages/categorias.css",
+      "css_rules": 14,
+      "css_bytes": 1662,
+      "status": "exclusive route rules + shared design system"
+    },
+    {
+      "route": "/checkout",
+      "page": "app/checkout/page.jsx",
+      "vanilla_reference": "checkout.html",
+      "css_file": "app/styles/vanilla/pages/checkout.css",
+      "css_rules": 68,
+      "css_bytes": 7030,
+      "status": "exclusive route rules + shared design system"
+    },
+    {
+      "route": "/comparar",
+      "page": "app/comparar/page.jsx",
+      "vanilla_reference": "comparar.html",
+      "css_file": "app/styles/vanilla/pages/comparar.css",
+      "css_rules": 31,
+      "css_bytes": 2317,
+      "status": "exclusive route rules + shared design system"
+    },
+    {
+      "route": "/comunidades/[slug]",
+      "page": "app/comunidades/[slug]/page.jsx",
+      "vanilla_reference": "comunidade.html",
+      "css_file": "app/styles/vanilla/pages/comunidades__slug.css",
+      "css_rules": 118,
+      "css_bytes": 12971,
+      "status": "exclusive route rules + shared design system"
+    },
+    {
+      "route": "/comunidades/nova",
+      "page": "app/comunidades/nova/page.jsx",
+      "vanilla_reference": "nova-comunidade.html",
+      "css_file": "app/styles/vanilla/pages/comunidades__nova.css",
+      "css_rules": 0,
+      "css_bytes": 161,
+      "status": "shared design system only"
+    },
+    {
+      "route": "/comunidades",
+      "page": "app/comunidades/page.jsx",
+      "vanilla_reference": "comunidades.html",
+      "css_file": "app/styles/vanilla/pages/comunidades.css",
+      "css_rules": 44,
+      "css_bytes": 4484,
+      "status": "exclusive route rules + shared design system"
+    },
+    {
+      "route": "/conversas/[id]",
+      "page": "app/conversas/[id]/page.jsx",
+      "vanilla_reference": "chat.html",
+      "css_file": "app/styles/vanilla/pages/conversas__id.css",
+      "css_rules": 135,
+      "css_bytes": 13990,
+      "status": "exclusive route rules + shared design system"
+    },
+    {
+      "route": "/conversas/com/[userId]",
+      "page": "app/conversas/com/[userId]/page.jsx",
+      "vanilla_reference": "chat.html",
+      "css_file": "app/styles/vanilla/pages/conversas__com__userId.css",
+      "css_rules": 0,
+      "css_bytes": 167,
+      "status": "shared design system only"
+    },
+    {
+      "route": "/conversas",
+      "page": "app/conversas/page.jsx",
+      "vanilla_reference": "chat.html",
+      "css_file": "app/styles/vanilla/pages/conversas.css",
+      "css_rules": 149,
+      "css_bytes": 15230,
+      "status": "exclusive route rules + shared design system"
+    },
+    {
+      "route": "/convites",
+      "page": "app/convites/page.jsx",
+      "vanilla_reference": "referrals.html",
+      "css_file": "app/styles/vanilla/pages/convites.css",
+      "css_rules": 6,
+      "css_bytes": 845,
+      "status": "exclusive route rules + shared design system"
+    },
+    {
+      "route": "/dashboard",
+      "page": "app/dashboard/page.jsx",
+      "vanilla_reference": "dashboard.html",
+      "css_file": "app/styles/vanilla/pages/dashboard.css",
+      "css_rules": 254,
+      "css_bytes": 25284,
+      "status": "exclusive route rules + shared design system"
+    },
+    {
+      "route": "/definicoes",
+      "page": "app/definicoes/page.jsx",
+      "vanilla_reference": "settings.html",
+      "css_file": "app/styles/vanilla/pages/definicoes.css",
+      "css_rules": 124,
+      "css_bytes": 11294,
+      "status": "exclusive route rules + shared design system"
+    },
+    {
+      "route": "/encomendas/[id]",
+      "page": "app/encomendas/[id]/page.jsx",
+      "vanilla_reference": "order-detail.html",
+      "css_file": "app/styles/vanilla/pages/encomendas__id.css",
+      "css_rules": 27,
+      "css_bytes": 2341,
+      "status": "exclusive route rules + shared design system"
+    },
+    {
+      "route": "/encomendas",
+      "page": "app/encomendas/page.jsx",
+      "vanilla_reference": "my-orders.html",
+      "css_file": "app/styles/vanilla/pages/encomendas.css",
+      "css_rules": 47,
+      "css_bytes": 4275,
+      "status": "exclusive route rules + shared design system"
+    },
+    {
+      "route": "/entrar",
+      "page": "app/entrar/page.jsx",
+      "vanilla_reference": "login.html",
+      "css_file": "app/styles/vanilla/pages/entrar.css",
+      "css_rules": 120,
+      "css_bytes": 10692,
+      "status": "exclusive route rules + shared design system"
+    },
+    {
+      "route": "/explorar",
+      "page": "app/explorar/page.jsx",
+      "vanilla_reference": "explorar.html",
+      "css_file": "app/styles/vanilla/pages/explorar.css",
+      "css_rules": 519,
+      "css_bytes": 44419,
+      "status": "exclusive route rules + shared design system"
+    },
+    {
+      "route": "/favoritos",
+      "page": "app/favoritos/page.jsx",
+      "vanilla_reference": "favorites.html",
+      "css_file": "app/styles/vanilla/pages/favoritos.css",
+      "css_rules": 10,
+      "css_bytes": 1076,
+      "status": "exclusive route rules + shared design system"
+    },
+    {
+      "route": "/feed",
+      "page": "app/feed/page.jsx",
+      "vanilla_reference": "meufeed.html",
+      "css_file": "app/styles/vanilla/pages/feed.css",
+      "css_rules": 0,
+      "css_bytes": 149,
+      "status": "shared design system only"
+    },
+    {
+      "route": "/financas",
+      "page": "app/financas/page.jsx",
+      "vanilla_reference": "finance.html",
+      "css_file": "app/styles/vanilla/pages/financas.css",
+      "css_rules": 1,
+      "css_bytes": 183,
+      "status": "exclusive route rules + shared design system"
+    },
+    {
+      "route": "/hashtag/[tag]",
+      "page": "app/hashtag/[tag]/page.jsx",
+      "vanilla_reference": "hashtag.html",
+      "css_file": "app/styles/vanilla/pages/hashtag__tag.css",
+      "css_rules": 0,
+      "css_bytes": 158,
+      "status": "shared design system only"
+    },
+    {
+      "route": "/historias/[id]/editar",
+      "page": "app/historias/[id]/editar/page.jsx",
+      "vanilla_reference": "historia.html",
+      "css_file": "app/styles/vanilla/pages/historias__id__editar.css",
+      "css_rules": 0,
+      "css_bytes": 166,
+      "status": "shared design system only"
+    },
+    {
+      "route": "/historias/nova",
+      "page": "app/historias/nova/page.jsx",
+      "vanilla_reference": "historia.html",
+      "css_file": "app/styles/vanilla/pages/historias__nova.css",
+      "css_rules": 0,
+      "css_bytes": 159,
+      "status": "shared design system only"
+    },
+    {
+      "route": "/kit-vendedor",
+      "page": "app/kit-vendedor/page.jsx",
+      "vanilla_reference": "kit-vendedor.html",
+      "css_file": "app/styles/vanilla/pages/kit_vendedor.css",
+      "css_rules": 11,
+      "css_bytes": 1318,
+      "status": "exclusive route rules + shared design system"
+    },
+    {
+      "route": "/lista",
+      "page": "app/lista/page.jsx",
+      "vanilla_reference": "lista.html",
+      "css_file": "app/styles/vanilla/pages/lista.css",
+      "css_rules": 33,
+      "css_bytes": 635,
+      "status": "exclusive route rules + shared design system"
+    },
+    {
+      "route": "/loja/[slug]",
+      "page": "app/loja/[slug]/page.jsx",
+      "vanilla_reference": "bazar.html",
+      "css_file": "app/styles/vanilla/pages/loja__slug.css",
+      "css_rules": 130,
+      "css_bytes": 14602,
+      "status": "exclusive route rules + shared design system"
+    },
+    {
+      "route": "/lojas",
+      "page": "app/lojas/page.jsx",
+      "vanilla_reference": "bazars.html",
+      "css_file": "app/styles/vanilla/pages/lojas.css",
+      "css_rules": 13,
+      "css_bytes": 1221,
+      "status": "exclusive route rules + shared design system"
+    },
+    {
+      "route": "/mais/[id]",
+      "page": "app/mais/[id]/page.jsx",
+      "vanilla_reference": "mais.html",
+      "css_file": "app/styles/vanilla/pages/mais__id.css",
+      "css_rules": 0,
+      "css_bytes": 154,
+      "status": "shared design system only"
+    },
+    {
+      "route": "/mais",
+      "page": "app/mais/page.jsx",
+      "vanilla_reference": "mais.html",
+      "css_file": "app/styles/vanilla/pages/mais.css",
+      "css_rules": 0,
+      "css_bytes": 149,
+      "status": "shared design system only"
+    },
+    {
+      "route": "/menu",
+      "page": "app/menu/page.jsx",
+      "vanilla_reference": "menu.html",
+      "css_file": "app/styles/vanilla/pages/menu.css",
+      "css_rules": 108,
+      "css_bytes": 9806,
+      "status": "exclusive route rules + shared design system"
+    },
+    {
+      "route": "/meu-bazar",
+      "page": "app/meu-bazar/page.jsx",
+      "vanilla_reference": "my-bazar.html",
+      "css_file": "app/styles/vanilla/pages/meu_bazar.css",
+      "css_rules": 150,
+      "css_bytes": 16177,
+      "status": "exclusive route rules + shared design system"
+    },
+    {
+      "route": "/meu-feed",
+      "page": "app/meu-feed/page.jsx",
+      "vanilla_reference": "meufeed.html",
+      "css_file": "app/styles/vanilla/pages/meu_feed.css",
+      "css_rules": 0,
+      "css_bytes": 153,
+      "status": "shared design system only"
+    },
+    {
+      "route": "/meus-produtos/[id]/editar",
+      "page": "app/meus-produtos/[id]/editar/page.jsx",
+      "vanilla_reference": "my-products.html",
+      "css_file": "app/styles/vanilla/pages/meus_produtos__id__editar.css",
+      "css_rules": 0,
+      "css_bytes": 170,
+      "status": "shared design system only"
+    },
+    {
+      "route": "/meus-produtos",
+      "page": "app/meus-produtos/page.jsx",
+      "vanilla_reference": "my-products.html",
+      "css_file": "app/styles/vanilla/pages/meus_produtos.css",
+      "css_rules": 0,
+      "css_bytes": 158,
+      "status": "shared design system only"
+    },
+    {
+      "route": "/notificacoes",
+      "page": "app/notificacoes/page.jsx",
+      "vanilla_reference": "notifications.html",
+      "css_file": "app/styles/vanilla/pages/notificacoes.css",
+      "css_rules": 72,
+      "css_bytes": 6109,
+      "status": "exclusive route rules + shared design system"
+    },
+    {
+      "route": "/novo-produto",
+      "page": "app/novo-produto/page.jsx",
+      "vanilla_reference": "novoproduto.html",
+      "css_file": "app/styles/vanilla/pages/novo_produto.css",
+      "css_rules": 61,
+      "css_bytes": 5897,
+      "status": "exclusive route rules + shared design system"
+    },
+    {
+      "route": "/",
+      "page": "app/page.jsx",
+      "vanilla_reference": "index.html",
+      "css_file": "app/styles/vanilla/pages/root.css",
+      "css_rules": 503,
+      "css_bytes": 50792,
+      "status": "exclusive route rules + shared design system"
+    },
+    {
+      "route": "/perfil",
+      "page": "app/perfil/page.jsx",
+      "vanilla_reference": "profile.html",
+      "css_file": "app/styles/vanilla/pages/perfil.css",
+      "css_rules": 187,
+      "css_bytes": 18970,
+      "status": "exclusive route rules + shared design system"
+    },
+    {
+      "route": "/pesquisa",
+      "page": "app/pesquisa/page.jsx",
+      "vanilla_reference": "search.html",
+      "css_file": "app/styles/vanilla/pages/pesquisa.css",
+      "css_rules": 80,
+      "css_bytes": 9278,
+      "status": "exclusive route rules + shared design system"
+    },
+    {
+      "route": "/pessoa/[id]",
+      "page": "app/pessoa/[id]/page.jsx",
+      "vanilla_reference": "pessoa.html",
+      "css_file": "app/styles/vanilla/pages/pessoa__id.css",
+      "css_rules": 380,
+      "css_bytes": 31934,
+      "status": "exclusive route rules + shared design system"
+    },
+    {
+      "route": "/premium",
+      "page": "app/premium/page.jsx",
+      "vanilla_reference": "premium.html",
+      "css_file": "app/styles/vanilla/pages/premium.css",
+      "css_rules": 30,
+      "css_bytes": 3064,
+      "status": "exclusive route rules + shared design system"
+    },
+    {
+      "route": "/privacidade",
+      "page": "app/privacidade/page.jsx",
+      "vanilla_reference": "privacy.html",
+      "css_file": "app/styles/vanilla/pages/privacidade.css",
+      "css_rules": 26,
+      "css_bytes": 1042,
+      "status": "exclusive route rules + shared design system"
+    },
+    {
+      "route": "/produto/[id]",
+      "page": "app/produto/[id]/page.jsx",
+      "vanilla_reference": "product.html",
+      "css_file": "app/styles/vanilla/pages/produto__id.css",
+      "css_rules": 150,
+      "css_bytes": 14075,
+      "status": "exclusive route rules + shared design system"
+    },
+    {
+      "route": "/produtos",
+      "page": "app/produtos/page.jsx",
+      "vanilla_reference": "products.html",
+      "css_file": "app/styles/vanilla/pages/produtos.css",
+      "css_rules": 384,
+      "css_bytes": 31447,
+      "status": "exclusive route rules + shared design system"
+    },
+    {
+      "route": "/ranking",
+      "page": "app/ranking/page.jsx",
+      "vanilla_reference": "ranking.html",
+      "css_file": "app/styles/vanilla/pages/ranking.css",
+      "css_rules": 19,
+      "css_bytes": 1627,
+      "status": "exclusive route rules + shared design system"
+    },
+    {
+      "route": "/rascunhos",
+      "page": "app/rascunhos/page.jsx",
+      "vanilla_reference": "rascunhos.html",
+      "css_file": "app/styles/vanilla/pages/rascunhos.css",
+      "css_rules": 15,
+      "css_bytes": 844,
+      "status": "exclusive route rules + shared design system"
+    },
+    {
+      "route": "/recuperar",
+      "page": "app/recuperar/page.jsx",
+      "vanilla_reference": "forgot-password.html",
+      "css_file": "app/styles/vanilla/pages/recuperar.css",
+      "css_rules": 0,
+      "css_bytes": 154,
+      "status": "shared design system only"
+    },
+    {
+      "route": "/reels/[id]/editar",
+      "page": "app/reels/[id]/editar/page.jsx",
+      "vanilla_reference": "newreels.html",
+      "css_file": "app/styles/vanilla/pages/reels__id__editar.css",
+      "css_rules": 0,
+      "css_bytes": 162,
+      "status": "shared design system only"
+    },
+    {
+      "route": "/reels/novo",
+      "page": "app/reels/novo/page.jsx",
+      "vanilla_reference": "newreels.html",
+      "css_file": "app/styles/vanilla/pages/reels__novo.css",
+      "css_rules": 0,
+      "css_bytes": 155,
+      "status": "shared design system only"
+    },
+    {
+      "route": "/reels",
+      "page": "app/reels/page.jsx",
+      "vanilla_reference": "reels.html",
+      "css_file": "app/styles/vanilla/pages/reels.css",
+      "css_rules": 54,
+      "css_bytes": 6118,
+      "status": "exclusive route rules + shared design system"
+    },
+    {
+      "route": "/reembolsos",
+      "page": "app/reembolsos/page.jsx",
+      "vanilla_reference": "refund-policy.html",
+      "css_file": "app/styles/vanilla/pages/reembolsos.css",
+      "css_rules": 26,
+      "css_bytes": 1041,
+      "status": "exclusive route rules + shared design system"
+    },
+    {
+      "route": "/registar",
+      "page": "app/registar/page.jsx",
+      "vanilla_reference": "register.html",
+      "css_file": "app/styles/vanilla/pages/registar.css",
+      "css_rules": 76,
+      "css_bytes": 7568,
+      "status": "exclusive route rules + shared design system"
+    },
+    {
+      "route": "/regras-vendedor",
+      "page": "app/regras-vendedor/page.jsx",
+      "vanilla_reference": "seller-guidelines.html",
+      "css_file": "app/styles/vanilla/pages/regras_vendedor.css",
+      "css_rules": 27,
+      "css_bytes": 1192,
+      "status": "exclusive route rules + shared design system"
+    },
+    {
+      "route": "/suporte",
+      "page": "app/suporte/page.jsx",
+      "vanilla_reference": "support.html",
+      "css_file": "app/styles/vanilla/pages/suporte.css",
+      "css_rules": 0,
+      "css_bytes": 152,
+      "status": "shared design system only"
+    },
+    {
+      "route": "/termos",
+      "page": "app/termos/page.jsx",
+      "vanilla_reference": "terms.html",
+      "css_file": "app/styles/vanilla/pages/termos.css",
+      "css_rules": 26,
+      "css_bytes": 1037,
+      "status": "exclusive route rules + shared design system"
+    },
+    {
+      "route": "/verificar-email",
+      "page": "app/verificar-email/page.jsx",
+      "vanilla_reference": "verify-email.html",
+      "css_file": "app/styles/vanilla/pages/verificar_email.css",
+      "css_rules": 0,
+      "css_bytes": 160,
+      "status": "shared design system only"
+    }
+  ],
+  "css_deduplication": {
+    "version": "V9",
+    "exact_duplicate_declarations_removed": 2897,
+    "conflicting_next_overrides_removed": 41,
+    "global_vanilla_conflicts_remaining": 0,
+    "global_stylesheets_processed": 9,
+    "route_stylesheets_processed": 80,
+    "scoped_component_stylesheets_processed": 4,
+    "styles_scoped_to_components": [
+      {
+        "stylesheet": "app/hero-landing.css",
+        "owner": "components/home/Landing.jsx"
+      },
+      {
+        "stylesheet": "app/home-page.css",
+        "owner": "components/home/HomeLogada.jsx"
+      },
+      {
+        "stylesheet": "app/meu-bazar.css",
+        "owner": "components/forms/MeuBazar.jsx"
+      },
+      {
+        "stylesheet": "app/meus-produtos.css",
+        "owner": "components/comercio/MeusProdutosView.jsx"
+      }
+    ],
+    "test_fixtures_use": "app/styles/vanilla/shared.css",
+    "legacy_reference_loaded": false,
+    "policy": "Cada folha de rota é comparada apenas com a base global; nunca se deduplicam folhas de rotas diferentes entre si. Os estilos Vanilla da landing e da home autenticada mantêm as suas diferenças originais, agora carregadas apenas nos componentes correspondentes."
+  }
+}

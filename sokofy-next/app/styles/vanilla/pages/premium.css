@@ -1,0 +1,17 @@
+/* Rota /premium. Gerado a partir de www/premium.html: o <style> da página, limitado a esta rota. */
+:where(html[data-pg="premium"]) .prem-hero{background:linear-gradient(135deg,var(--b-600) 0%,var(--b-800) 55%,var(--a-500) 140%);border-radius:var(--rl);padding:32px 24px;color:#fff;position:relative;overflow:hidden;margin-bottom:22px}
+:where(html[data-pg="premium"]) .prem-hero::after{content:'';position:absolute;inset:0;background:radial-gradient(circle at 85% -10%,rgba(255,255,255,.22),transparent 55%);pointer-events:none}
+:where(html[data-pg="premium"]) .prem-hero h1{color:#fff;margin:6px 0 4px;font-size:20px}
+:where(html[data-pg="premium"]) .prem-hero p{color:rgba(255,255,255,.88);margin:0;font-size:14px}
+:where(html[data-pg="premium"]) .prem-pill{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);padding:5px 12px;border-radius:99px;font-size:12px;font-weight:700;letter-spacing:.02em}
+:where(html[data-pg="premium"]) .prem-price{font-family:var(--f-strong);font-weight:800;font-size:28px;margin-top:12px}
+:where(html[data-pg="premium"]) .prem-price span{font-size:14px;font-weight:600;opacity:.85}
+:where(html[data-pg="premium"]) .prem-benefits{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+:where(html[data-pg="premium"]) .prem-benefits li{display:flex;align-items:flex-start;gap:10px;font-size:14px;color:var(--t2);line-height:1.5}
+:where(html[data-pg="premium"]) .prem-benefits li svg{flex-shrink:0;color:var(--grn);margin-top:1px}
+:where(html[data-pg="premium"]) .prem-benefits li.soon{opacity:.55}
+:where(html[data-pg="premium"]) .prem-benefits li .tag-soon{font-size:11px;background:var(--b-50);color:var(--t3);padding:2px 7px;border-radius:99px;margin-left:auto;flex-shrink:0}
+:where(html[data-pg="premium"]) .prem-badge-chip{display:inline-flex;align-items:center;gap:5px;background:var(--g-gold);color:var(--n-900);padding:3px 10px;border-radius:99px;font-size:11px;font-weight:700}
+:where(html[data-pg="premium"]) .prem-status-card{border:1.5px solid var(--grn);background:linear-gradient(180deg,rgba(var(--ac-0-224-67-rgb),0.06),transparent);border-radius:var(--rl);padding:20px}
+:where(html[data-pg="premium"]) .prem-bar-row{display:flex;align-items:flex-end;gap:6px;height:90px;margin:14px 0}
+:where(html[data-pg="premium"]) .prem-bar{flex:1;background:var(--g-green);border-radius:4px 4px 0 0;min-height:3px;position:relative}

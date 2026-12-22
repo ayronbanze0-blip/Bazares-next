@@ -1,0 +1,19 @@
+/* Copiado do <style> de comparar.html (www, ronda 208c), com prefixo .pg-cp. */
+.pg-cp .cp-wrap{overflow-x:auto;margin:0 -16px;padding:0 16px 8px;-webkit-overflow-scrolling:touch;}
+.pg-cp .cp-grid{display:grid;gap:0;min-width:max-content;border:1px solid var(--brd);border-radius:20px;background:var(--surf);overflow:hidden;}
+.pg-cp .cp-c{padding:10px 12px;border-bottom:1px solid var(--brd);font-size:13px;color:var(--text);min-width:148px;max-width:190px;overflow-wrap:anywhere;}
+.pg-cp .cp-l{position:sticky;left:0;z-index:1;background:var(--surf2,var(--surf));min-width:104px;max-width:104px;font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--t3);display:flex;align-items:center;}
+.pg-cp .cp-row--same .cp-c:not(.cp-l){color:var(--t4);}
+.pg-cp .cp-row--diff .cp-c:not(.cp-l){background:rgba(var(--ac-0-184-55-rgb),0.05);}
+.pg-cp .cp-img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:12px;background:var(--n-100);display:block;}
+.pg-cp .cp-name{font:700 13px/1.3 var(--f-display);margin-top:8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+.pg-cp .cp-price{font:800 15px var(--f-display);color:var(--text);}
+.pg-cp .cp-best{display:inline-block;margin-top:4px;padding:2px 8px;border-radius:999px;background:var(--grn-bg);color:var(--b-700);font-size:11px;font-weight:800;}
+.pg-cp .cp-x{position:absolute;top:6px;right:6px;width:28px;height:28px;border-radius:50%;border:0;background:rgba(10,18,14,.55);color:#fff;display:grid;place-items:center;cursor:pointer;}
+.pg-cp .cp-imgw{position:relative;}
+.pg-cp .cp-tools{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 2px 12px;font-size:13px;font-weight:600;color:var(--t2);}
+
+/* Barra e botão de comparação (compare.js do www): globais, aparecem na página do produto. */
+#pd-cmp-bar{position:fixed;left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:60;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:16px;background:var(--surf);border:1px solid var(--brd);box-shadow:0 12px 28px -12px rgba(17,24,39,.4);animation:cmpIn .25s ease;}
+#pd-cmp-bar b{font:700 13px var(--f-display);color:var(--text);flex:1;}#pd-cmp-bar small{display:block;font:500 11px var(--f-body);color:var(--t3);}
+@keyframes cmpIn{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:none;}}
