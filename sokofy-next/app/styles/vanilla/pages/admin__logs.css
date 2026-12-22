@@ -1,0 +1,7 @@
+/* Sokofy route stylesheet: /admin/logs
+ * Extracted from app/legacy.css; route-exclusive selectors only.
+ * Shared selectors live in ../shared.css.
+ */
+
+.tbl-empty{text-align:center;color:var(--t3);padding:36px 16px;font-size:var(--fs-body-sm);}
+

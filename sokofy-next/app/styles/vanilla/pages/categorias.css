@@ -1,0 +1,39 @@
+/* Sokofy route stylesheet: /categorias
+ * Extracted from app/legacy.css; route-exclusive selectors only.
+ * Shared selectors live in ../shared.css.
+ */
+
+@media(max-width:760px){
+  body .cat-tile{padding:12px 10px;}
+}
+
+body .hm .cat-tile{
+  background:var(--surf);border:1px solid var(--brd);border-radius:var(--hm-r);box-shadow:var(--hm-sh);
+}
+
+@media (hover:hover){body .hm .cat-tile:hover{
+  transform:none;box-shadow:var(--hm-sh-up);border-color:var(--brd2,var(--brd));
+}}
+
+body .hm .cat-tile-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;background:none;border:0;border-radius:0;overflow:visible;}
+
+body .hm .cat-tile{flex-direction:row;justify-content:flex-start;align-items:center;gap:12px;padding:14px;text-align:left;min-height:0;}
+
+body .hm .cat-tile::after{display:none;}
+
+body .hm .cat-tile .cl{font-size:var(--fs-body-sm);font-weight:var(--fw-semibold);color:var(--text);text-align:left;}
+
+body .hm .cat-tile{min-width:0;}
+
+body .hm .cat-tile .cl{min-width:0;overflow-wrap:anywhere;hyphens:auto;}
+
+.cat-tile-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;}
+
+.cat-tile{padding:20px 14px;border-radius:var(--r2);border:1px solid var(--brd);background:var(--surf);cursor:pointer;transition:.15s;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;}
+
+@media (hover:hover){.cat-tile:hover{transform:translateY(-3px);box-shadow:var(--sh2);border-color:var(--b-300);}}
+
+.cat-tile .ci{width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+
+.cat-tile .cl{font-size:13px;font-weight:700;line-height:1.3;}
+

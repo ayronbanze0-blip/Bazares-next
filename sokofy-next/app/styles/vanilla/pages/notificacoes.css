@@ -1,0 +1,86 @@
+/* Sokofy route stylesheet: /notificacoes
+ * Extracted from app/legacy.css; route-exclusive selectors only.
+ * Shared selectors live in ../shared.css.
+ */
+
+.ni{display:flex;gap:10px;padding:14px 16px;border-bottom:1px solid var(--brd);cursor:pointer;transition:background var(--ease);}
+@media (hover:hover){.ni:hover{background:var(--b-50);}}
+.ni.unread{background:var(--blu-bg);}
+.np-filters{display:flex;gap:var(--sp-2);margin:var(--sp-3) 0 var(--sp-2);}
+.np-list{display:flex;flex-direction:column;}
+.ni-group{padding:var(--sp-4) var(--sp-1) var(--sp-2);font-size:var(--fs-sm);font-weight:var(--fw-semibold);letter-spacing:var(--ls-wide);text-transform:uppercase;color:var(--t4);}
+.np-list .ni{align-items:flex-start;gap:var(--sp-2);padding:var(--sp-3);border-radius:var(--radius-ctl);border-bottom:none;}
+.np-list .ni+.ni{margin-top:2px;}
+.ni-main{flex:1;min-width:0;display:flex;gap:var(--sp-3);align-items:flex-start;}
+.ni-main.is-link{cursor:pointer;}
+.ni-ico{flex-shrink:0;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--surf2);color:var(--t2);}
+.ni-ico svg{width:18px;height:18px;}
+.ni.unread .ni-ico{background:var(--b-50);color:var(--b-700);}
+.ni-title{font-size:var(--fs-body-sm);font-weight:var(--fw-semibold);color:var(--text);line-height:var(--lh-snug);}
+.ni-msg{margin-top:2px;font-size:var(--fs-body-sm);color:var(--t2);line-height:var(--lh-normal);}
+.ni-time{margin-top:var(--sp-1);font-size:var(--fs-meta);color:var(--t4);}
+.ni-dot{flex-shrink:0;width:8px;height:8px;margin-top:var(--sp-2);border-radius:50%;background:var(--b-500);}
+.np-list .ni.unread{background:var(--b-50);}
+@media(max-width:760px){
+  body .np-list .ni,
+body .ni{padding:8px 10px;gap:8px;}
+  body .np-filters{margin:8px 0 4px;}
+}
+.ni-time{font-family:var(--f-body);font-style:normal;font-weight:500;}
+@media (max-width:900px){
+  body .np-header{justify-content:flex-start;gap:2px;min-height:56px;padding:6px 0 8px;margin:0 -6px 6px;}
+  body .np-header-btn{width:44px;height:44px;background:none;color:var(--text);}
+  body .np-header-btn:active{background:var(--surf2);transform:none;}
+  body .np-header h1{flex:1;min-width:0;margin-left:4px;text-align:left;font-size:18px;font-weight:700;letter-spacing:-.01em;line-height:1.15;}
+}
+.np-list .ni .btn-icon{background:transparent;border-color:transparent;color:var(--t4);min-width:36px;min-height:36px;flex-shrink:0;}
+.np-list .ni .btn-icon:focus-visible{background:var(--red-bg);color:var(--red);}
+@media (hover:hover){.np-list .ni .btn-icon:hover{background:var(--red-bg);color:var(--red);}}
+.ni-main:focus-visible{outline:2px solid var(--b-500);outline-offset:2px;border-radius:var(--r);}
+.ni-main{text-align:left;}
+.np-list .ni.is-leaving{opacity:0;transform:translateX(12px);transition:opacity .18s ease,transform .18s ease;}
+@media (prefers-reduced-motion:reduce){.np-list .ni.is-leaving{transition:none;}}
+.np-list .ni.unread .ni-ico{background:var(--surf);box-shadow:0 0 0 1px rgba(var(--ac-0-160-50-rgb),0.2);}
+.np-filters{gap:8px;padding-bottom:4px;}
+.ni{border-radius:14px;margin-bottom:2px;transition:background-color .15s;}
+.ni-main{padding:10px 12px;gap:12px;min-height:64px;}
+.ni-ico{width:48px;height:48px;border-radius:50%;flex-shrink:0;display:grid;place-items:center;background:color-mix(in srgb,var(--b-500) 12%,var(--surf));color:var(--b-700);}
+html[data-theme="dark"] .ni-ico{color:var(--b-400);}
+.ni-title{font-size:15px;font-weight:700;line-height:1.3;color:var(--text);}
+.ni-msg{font-size:14px;line-height:1.35;color:var(--t3,var(--t4));margin-top:1px;}
+.ni-time{font-size:12px;font-weight:600;color:var(--t4);margin-top:3px;}
+.ni.unread .ni-time{color:var(--b-700);}
+html[data-theme="dark"] .ni.unread .ni-time{color:var(--b-400);}
+.ni-dot{width:12px;height:12px;border-radius:50%;background:var(--b-500);flex-shrink:0;align-self:center;}
+.ni-group{font-size:18px;font-weight:800;color:var(--text);padding:14px 12px 6px;text-transform:none;letter-spacing:-.005em;}
+.ni:active{background:var(--surf2);}
+.np-header h1{font-family:var(--f-display);font-size:var(--hd-fs);font-weight:var(--hd-fw);line-height:var(--hd-lh);letter-spacing:var(--hd-ls);}
+#np-desktop-title h1{font-family:var(--f-display)!important;font-size:var(--hd-fs)!important;font-weight:var(--hd-fw)!important;line-height:var(--hd-lh)!important;letter-spacing:var(--hd-ls)!important;}
+.np-list .ni{align-items:flex-start;}
+.ni-main{align-items:flex-start;}
+.ni-title,
+.ni-msg{overflow-wrap:break-word;hyphens:manual;}
+.ni-title{text-wrap:balance;}
+.ni-msg{color:var(--t2);}
+.ni-time{white-space:nowrap;}
+.ni .ni-dot{align-self:flex-start;margin-top:6px;width:10px;height:10px;}
+.ni>.btn-icon{align-self:flex-start;flex:none;min-width:36px;min-height:36px;margin-top:2px;}
+body .ni-title{font-size:var(--ct-title);font-weight:var(--ct-title-w);line-height:var(--ct-lh-title);}
+body .ni-msg{font-size:var(--ct-title-s);font-weight:var(--ct-meta-w);line-height:1.4;}
+body .ni-time{font-size:var(--ct-meta);font-weight:500;}
+.ni-ico--lead{width:auto;height:auto;border-radius:0;background:none!important;color:inherit!important;display:flex;align-items:center;}
+.ni-ico--lead svg{width:auto;height:auto;}
+.ni.unread{background:color-mix(in srgb,var(--b-500) 6%,var(--surf));}
+.ni-main{gap:12px;align-items:center;}
+.ni-title{font-weight:700;}
+.ni-msg{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;}
+.ni-ico--lead{border:0!important;box-shadow:none!important;padding:0!important;width:auto!important;height:auto!important;}
+.np-header{display:none;align-items:center;gap:10px;padding:14px 4px 4px;position:relative;}
+.np-header-btn{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--surf2);color:var(--text);border:none;cursor:pointer;flex-shrink:0;}
+.np-header-btn:active{transform:scale(.92);}
+.np-header h1{flex:1;font-family:var(--f-display);font-size:var(--fs-lg);font-weight:800;color:var(--text);letter-spacing:-.01em;}
+@media (max-width:900px){
+  .np-header{display:flex;}
+  #np-desktop-title{display:none;}
+}
+

@@ -1,0 +1,36 @@
+/* Sokofy route stylesheet: /termos
+ * Extracted from app/legacy.css; route-exclusive selectors only.
+ * Shared selectors live in ../shared.css.
+ */
+
+
+
+/* CSS local consolidado: app/legal.css */
+/* Páginas legais (terms, privacy, refund-policy, seller-guidelines do www, ronda 208c): CSS embutido unido; as regras comuns são idênticas. */
+.legal-doc{}
+.legal-doc h2{}
+.legal-doc h2 .n{}
+.legal-doc p,.legal-doc li{font-size:14px;line-height:1.7;color:var(--t2);}
+.legal-doc ul{}
+.legal-doc .updated{}
+.data-table{}
+.data-table th,.data-table td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--brd);}
+.data-table th{}
+.flow-steps{}
+.flow-step{}
+.flow-step .fs-n{}
+.flow-step .fs-t{}
+.flow-step .fs-d{}
+.ok-list li{}
+.no-list li{}
+.rule-grid{}
+.rule-card{}
+.rule-card.ok{}
+.rule-card.no{}
+.rule-card h4{}
+.rule-card.ok h4{}
+.rule-card.no h4{}
+.rule-card ul{}
+.cat-tag-row{}
+.cat-tag{font-size:12px;font-weight:600;padding:5px 10px;border-radius:16px;background:var(--surf3);border:1px solid var(--brd);color:var(--t3);}
+

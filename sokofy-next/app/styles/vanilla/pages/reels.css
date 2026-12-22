@@ -1,0 +1,82 @@
+/* Sokofy route stylesheet: /reels
+ * Extracted from app/legacy.css; route-exclusive selectors only.
+ * Shared selectors live in ../shared.css.
+ */
+
+.btn-kebab--light{color:rgba(255,255,255,.92);}
+@media (hover:hover){.btn-kebab--light:hover{background:rgba(255,255,255,.16);color:#fff;}}
+.btn-kebab--light:active{background:rgba(255,255,255,.26);}
+.reel-scroll{
+  height:100vh;height:100dvh;
+  overflow:hidden;background:#000;position:relative;
+  touch-action:none;
+}
+.reel-track{width:100%;will-change:transform;}
+.reel-track.dragging{transition:none;}
+.reel-slide{
+  position:relative;width:100%;height:100vh;height:100dvh;
+  display:flex;align-items:center;justify-content:center;overflow:hidden;
+}
+.reel-media{position:relative;width:100%;height:100%;overflow:hidden;background:#000;}
+.reel-tap-icon{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) scale(.7);width:64px;height:64px;border-radius:50%;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;color:#fff;pointer-events:none;opacity:0;z-index:3;}
+.reel-tap-icon.show{animation:reelTapFlash .55s ease forwards;}
+.reel-bg{position:absolute;inset:-8%;width:116%;height:116%;object-fit:cover;opacity:.55;transform:scale(1.02);}
+.reel-fg{position:relative;z-index:1;display:block;width:100%;height:100%;object-fit:contain;}
+.reel-gradient{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.75) 0%,rgba(0,0,0,0) 38%,rgba(0,0,0,.35) 100%);pointer-events:none;}
+.reel-info{position:absolute;left:14px;right:78px;bottom:calc(86px + env(safe-area-inset-bottom));color:#fff;z-index:2;}
+.reel-actions{position:absolute;right:10px;bottom:calc(86px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:21px;z-index:2;}
+.reel-progress{position:absolute;left:12px;right:12px;bottom:calc(60px + env(safe-area-inset-bottom));height:22px;display:flex;align-items:center;z-index:4;touch-action:none;}
+.reel-progress-track{position:relative;width:100%;height:3px;border-radius:3px;background:rgba(255,255,255,.3);}
+.reel-progress-fill{position:absolute;left:0;top:0;height:100%;border-radius:3px;background:#fff;width:0%;}
+.reel-progress-thumb{position:absolute;top:50%;width:12px;height:12px;border-radius:50%;background:#fff;transform:translate(-50%,-50%) scale(0);box-shadow:0 1px 5px rgba(0,0,0,.45);left:0%;transition:transform .12s ease;}
+.reel-progress.active .reel-progress-thumb{transform:translate(-50%,-50%) scale(1);}
+.reel-progress.active .reel-progress-track{height:4px;}
+.reel-action-btn{background:none;border:none;color:#fff;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:var(--fs-meta);font-weight:var(--fw-bold);cursor:pointer;}
+.reel-action-btn svg{filter:drop-shadow(0 1px 3px rgba(0,0,0,.4));}
+.reel-action-btn.liked{color:#E1306C;}
+.reel-action-btn.faved{color:#F5C518;}
+.reel-action-btn--disabled{opacity:.45;}
+.reel-topbar{
+  position:fixed;top:0;left:0;right:0;z-index:60;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:calc(10px + env(safe-area-inset-top)) 14px 32px;
+  background:linear-gradient(to bottom,rgba(0,0,0,.65),transparent);
+  pointer-events:none;
+}
+.reel-topbar>*{pointer-events:auto;}
+.reel-tabs{display:flex;gap:20px;}
+.reel-tab-btn{background:none;border:none;color:rgba(255,255,255,.62);font-weight:var(--fw-bold);font-size:var(--fs-body);padding:4px 0;cursor:pointer;position:relative;text-shadow:0 1px 3px rgba(0,0,0,.4);}
+.reel-tab-btn.active{color:#fff;}
+.reel-tab-btn.active::after{content:"";position:absolute;left:2px;right:2px;bottom:-7px;height:2.5px;background:#fff;border-radius:2px;}
+.reel-back-btn{
+  width:36px;height:36px;border-radius:50%;background:rgba(0,0,0,.35);
+  border:none;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;
+}
+.reel-mute-btn{
+  position:absolute;top:calc(66px + env(safe-area-inset-top));right:14px;z-index:2;
+  width:34px;height:34px;border-radius:50%;background:rgba(0,0,0,.35);
+  border:none;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;
+}
+.reel-tab-btn{min-height:var(--tap);}
+.reel-slide{contain:layout paint style;}
+.reel-media.reel-buffering::after{content:"";position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:3px solid rgba(255,255,255,.28);border-top-color:#fff;z-index:3;animation:reelspin .8s linear infinite;pointer-events:none;}
+@media (prefers-reduced-motion:reduce){.reel-media.reel-buffering::after{animation-duration:2s;}}
+.reel-slide.reel-far{visibility:hidden;content-visibility:hidden;contain-intrinsic-size:auto 100dvh;}
+.reel-track{backface-visibility:hidden;-webkit-backface-visibility:hidden;}
+.reel-scroll{overflow-x:hidden;overflow-y:scroll;scroll-snap-type:y mandatory;overscroll-behavior-y:contain;touch-action:pan-y;-webkit-overflow-scrolling:touch;scrollbar-width:none;}
+.reel-scroll::-webkit-scrollbar{display:none;}
+.reel-slide{scroll-snap-align:start;scroll-snap-stop:always;}
+.reel-track{transform:none!important;transition:none!important;will-change:auto;}
+.reel-topbar{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;}
+.reel-actions,
+.reel-info{will-change:transform;}
+.reel-photo-stage{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;background:#000;display:flex;align-items:center;justify-content:center;}
+.reel-photo-stage>img.reel-bg{position:absolute;inset:0;width:100%;height:100%;max-width:none;}
+.reel-photo-stage>img.reel-fg{position:relative;z-index:1;width:100%;height:100%;max-width:100%;object-fit:contain;}
+.reel-photo-dots{max-width:calc(100% - 28px);margin:0 auto;flex-wrap:nowrap;padding:0 14px;}
+.reel-photo-dots>span{flex:0 1 auto;min-width:3px;}
+.reel-photo-stage>img.reel-fg{position:absolute;inset:0;z-index:1;transition:transform .34s cubic-bezier(.22,.68,0,1);will-change:transform;}
+.reel-photo-stage>img.reel-bg{transition:transform .34s cubic-bezier(.22,.68,0,1);will-change:transform;}
+.reel-slide.reel-far .reel-photo-stage>img.reel-fg,
+.reel-slide.reel-far .reel-photo-stage>img.reel-bg{will-change:auto;}
+

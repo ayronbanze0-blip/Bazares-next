@@ -1,0 +1,7 @@
+/* Sokofy route stylesheet: /admin/relatorios
+ * Extracted from app/legacy.css; route-exclusive selectors only.
+ * Shared selectors live in ../shared.css.
+ */
+
+.pf-gold{background:var(--g-gold);}
+

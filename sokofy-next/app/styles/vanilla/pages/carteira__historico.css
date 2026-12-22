@@ -1,0 +1,11 @@
+/* Sokofy route stylesheet: /carteira/historico
+ * Extracted from app/legacy.css; route-exclusive selectors only.
+ * Shared selectors live in ../shared.css.
+ */
+
+.wl-sub{font-size:var(--fs-meta);color:var(--t3);margin:2px 0 0;}
+.wl-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px;}
+.wl-filters .fg{margin-bottom:0;}
+.wl-filters .wl-span{grid-column:1/-1;}
+.wl-toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:6px 0 10px;flex-wrap:wrap;}
+

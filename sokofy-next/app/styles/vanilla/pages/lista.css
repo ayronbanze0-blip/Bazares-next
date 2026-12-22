@@ -1,0 +1,71 @@
+/* Sokofy route stylesheet: /lista
+ * Extracted from app/legacy.css; route-exclusive selectors only.
+ * Shared selectors live in ../shared.css.
+ */
+
+.sl-chip{min-height:36px;}
+
+.sl-sum{}
+
+.sl-sum::before{}
+
+.sl-sum>*{}
+
+.sl-sum small{}
+
+.sl-sum b{}
+
+.sl-bar{}
+
+.sl-bar i{}
+
+.sl-sub{}
+
+.sl-add{}
+
+.sl-add .input{}
+
+.sl-add .btn{}
+
+.sl-chips{}
+
+.sl-chip{}
+
+.sl-h{}
+
+.sl-h button{}
+
+.sl-it{}
+
+.sl-ck{}
+
+.sl-it.done .sl-ck{}
+
+.sl-ck svg{}
+
+.sl-it.done .sl-ck svg{}
+
+.sl-main{}
+
+.sl-main b{}
+
+.sl-main small{}
+
+.sl-it.done .sl-main b{}
+
+.sl-q{}
+
+.sl-pr{}
+
+.sl-go{}
+
+.sl-foot{}
+
+.sl-foot .btn{}
+
+.sl-step{}
+
+.sl-step button{}
+
+.sl-step b{}
+

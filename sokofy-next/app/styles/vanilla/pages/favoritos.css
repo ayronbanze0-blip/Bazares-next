@@ -1,0 +1,16 @@
+/* Sokofy route stylesheet: /favoritos
+ * Extracted from app/legacy.css; route-exclusive selectors only.
+ * Shared selectors live in ../shared.css.
+ */
+
+.sheet-item--danger{background:var(--red);border-color:var(--red);color:#fff;box-shadow:0 2px 12px rgba(238,20,20,.24);}
+.sheet-item--danger svg{color:#fff;}
+.sheet-item--danger:active{background:var(--r-600);border-color:var(--r-600);}
+.bzsc-q{width:100%;box-sizing:border-box;padding:10px 12px;border-radius:12px;border:1px solid var(--brd);background:var(--surf);color:var(--text);font:inherit;font-size:14px;}
+.fv-cols{display:flex;gap:8px;overflow-x:auto;margin:0 0 12px;padding-bottom:2px;scrollbar-width:none;}
+.fv-cols::-webkit-scrollbar{display:none;}
+.fv-cols .chip{flex:none;white-space:nowrap;}
+.fv-cols .chip small{opacity:.7;margin-left:2px;}
+.fv-add{display:flex;align-items:center;gap:5px;width:100%;margin-top:6px;padding:7px 8px;border:1px solid var(--brd);border-radius:10px;background:transparent;color:var(--t3);font-size:12px;font-weight:600;text-align:left;min-height:34px;}
+.fv-add svg{flex:none;}
+

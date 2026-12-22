@@ -1,0 +1,808 @@
+{
+  "version": "V7",
+  "purpose": "Preserve Vanilla visual identity across every Next.js App Router page.",
+  "route_count": 80,
+  "routes": [
+    {
+      "route": "/admin/api",
+      "page": "admin/api/page.jsx",
+      "source_html": "admin-api.html",
+      "css_file": "app/styles/vanilla/pages/admin__api.css",
+      "component_files_scanned": 13,
+      "class_tokens": 479,
+      "rules_matched": 219,
+      "css_bytes": 23853
+    },
+    {
+      "route": "/admin/banners",
+      "page": "admin/banners/page.jsx",
+      "source_html": "admin.html",
+      "css_file": "app/styles/vanilla/pages/admin__banners.css",
+      "component_files_scanned": 15,
+      "class_tokens": 552,
+      "rules_matched": 248,
+      "css_bytes": 27990
+    },
+    {
+      "route": "/admin/carteiras",
+      "page": "admin/carteiras/page.jsx",
+      "source_html": "admin-wallet.html",
+      "css_file": "app/styles/vanilla/pages/admin__carteiras.css",
+      "component_files_scanned": 15,
+      "class_tokens": 707,
+      "rules_matched": 291,
+      "css_bytes": 31207
+    },
+    {
+      "route": "/admin/cupoes",
+      "page": "admin/cupoes/page.jsx",
+      "source_html": "admin-premium.html",
+      "css_file": "app/styles/vanilla/pages/admin__cupoes.css",
+      "component_files_scanned": 15,
+      "class_tokens": 578,
+      "rules_matched": 261,
+      "css_bytes": 28260
+    },
+    {
+      "route": "/admin/denuncias",
+      "page": "admin/denuncias/page.jsx",
+      "source_html": "admin-denuncias.html",
+      "css_file": "app/styles/vanilla/pages/admin__denuncias.css",
+      "component_files_scanned": 15,
+      "class_tokens": 529,
+      "rules_matched": 250,
+      "css_bytes": 27593
+    },
+    {
+      "route": "/admin/difusao",
+      "page": "admin/difusao/page.jsx",
+      "source_html": "admin-broadcast.html",
+      "css_file": "app/styles/vanilla/pages/admin__difusao.css",
+      "component_files_scanned": 19,
+      "class_tokens": 492,
+      "rules_matched": 289,
+      "css_bytes": 32449
+    },
+    {
+      "route": "/admin/disputas",
+      "page": "admin/disputas/page.jsx",
+      "source_html": "admin-orders.html",
+      "css_file": "app/styles/vanilla/pages/admin__disputas.css",
+      "component_files_scanned": 15,
+      "class_tokens": 528,
+      "rules_matched": 217,
+      "css_bytes": 24038
+    },
+    {
+      "route": "/admin/encomendas",
+      "page": "admin/encomendas/page.jsx",
+      "source_html": "admin-orders.html",
+      "css_file": "app/styles/vanilla/pages/admin__encomendas.css",
+      "component_files_scanned": 15,
+      "class_tokens": 522,
+      "rules_matched": 220,
+      "css_bytes": 24766
+    },
+    {
+      "route": "/admin/financas",
+      "page": "admin/financas/page.jsx",
+      "source_html": "admin-finance.html",
+      "css_file": "app/styles/vanilla/pages/admin__financas.css",
+      "component_files_scanned": 15,
+      "class_tokens": 619,
+      "rules_matched": 322,
+      "css_bytes": 35621
+    },
+    {
+      "route": "/admin/funcionalidades",
+      "page": "admin/funcionalidades/page.jsx",
+      "source_html": "admin-api.html",
+      "css_file": "app/styles/vanilla/pages/admin__funcionalidades.css",
+      "component_files_scanned": 13,
+      "class_tokens": 434,
+      "rules_matched": 216,
+      "css_bytes": 24248
+    },
+    {
+      "route": "/admin/logs",
+      "page": "admin/logs/page.jsx",
+      "source_html": "admin-logs.html",
+      "css_file": "app/styles/vanilla/pages/admin__logs.css",
+      "component_files_scanned": 15,
+      "class_tokens": 501,
+      "rules_matched": 182,
+      "css_bytes": 21661
+    },
+    {
+      "route": "/admin/monitorizacao",
+      "page": "admin/monitorizacao/page.jsx",
+      "source_html": "admin-monitoring.html",
+      "css_file": "app/styles/vanilla/pages/admin__monitorizacao.css",
+      "component_files_scanned": 17,
+      "class_tokens": 728,
+      "rules_matched": 418,
+      "css_bytes": 45803
+    },
+    {
+      "route": "/admin",
+      "page": "admin/page.jsx",
+      "source_html": "admin.html",
+      "css_file": "app/styles/vanilla/pages/admin.css",
+      "component_files_scanned": 12,
+      "class_tokens": 398,
+      "rules_matched": 223,
+      "css_bytes": 24176
+    },
+    {
+      "route": "/admin/premium",
+      "page": "admin/premium/page.jsx",
+      "source_html": "admin-premium.html",
+      "css_file": "app/styles/vanilla/pages/admin__premium.css",
+      "component_files_scanned": 15,
+      "class_tokens": 641,
+      "rules_matched": 263,
+      "css_bytes": 28592
+    },
+    {
+      "route": "/admin/produtos",
+      "page": "admin/produtos/page.jsx",
+      "source_html": "admin-products.html",
+      "css_file": "app/styles/vanilla/pages/admin__produtos.css",
+      "component_files_scanned": 15,
+      "class_tokens": 551,
+      "rules_matched": 268,
+      "css_bytes": 29294
+    },
+    {
+      "route": "/admin/relatorios",
+      "page": "admin/relatorios/page.jsx",
+      "source_html": "admin-reports.html",
+      "css_file": "app/styles/vanilla/pages/admin__relatorios.css",
+      "component_files_scanned": 13,
+      "class_tokens": 418,
+      "rules_matched": 153,
+      "css_bytes": 16370
+    },
+    {
+      "route": "/admin/suporte",
+      "page": "admin/suporte/page.jsx",
+      "source_html": "support.html",
+      "css_file": "app/styles/vanilla/pages/admin__suporte.css",
+      "component_files_scanned": 15,
+      "class_tokens": 551,
+      "rules_matched": 194,
+      "css_bytes": 22307
+    },
+    {
+      "route": "/admin/utilizadores",
+      "page": "admin/utilizadores/page.jsx",
+      "source_html": "admin-users.html",
+      "css_file": "app/styles/vanilla/pages/admin__utilizadores.css",
+      "component_files_scanned": 15,
+      "class_tokens": 589,
+      "rules_matched": 284,
+      "css_bytes": 30305
+    },
+    {
+      "route": "/amigos",
+      "page": "amigos/page.jsx",
+      "source_html": "amigos.html",
+      "css_file": "app/styles/vanilla/pages/amigos.css",
+      "component_files_scanned": 17,
+      "class_tokens": 723,
+      "rules_matched": 345,
+      "css_bytes": 38197
+    },
+    {
+      "route": "/anuncios/[id]/editar",
+      "page": "anuncios/[id]/editar/page.jsx",
+      "source_html": "anuncio.html",
+      "css_file": "app/styles/vanilla/pages/anuncios__id__editar.css",
+      "component_files_scanned": 27,
+      "class_tokens": 1174,
+      "rules_matched": 510,
+      "css_bytes": 55489
+    },
+    {
+      "route": "/anuncios/novo",
+      "page": "anuncios/novo/page.jsx",
+      "source_html": "anuncio.html",
+      "css_file": "app/styles/vanilla/pages/anuncios__novo.css",
+      "component_files_scanned": 27,
+      "class_tokens": 1175,
+      "rules_matched": 510,
+      "css_bytes": 55482
+    },
+    {
+      "route": "/anuncios",
+      "page": "anuncios/page.jsx",
+      "source_html": "anuncios.html",
+      "css_file": "app/styles/vanilla/pages/anuncios.css",
+      "component_files_scanned": 12,
+      "class_tokens": 456,
+      "rules_matched": 294,
+      "css_bytes": 29935
+    },
+    {
+      "route": "/carrinho",
+      "page": "carrinho/page.jsx",
+      "source_html": "cart.html",
+      "css_file": "app/styles/vanilla/pages/carrinho.css",
+      "component_files_scanned": 13,
+      "class_tokens": 497,
+      "rules_matched": 389,
+      "css_bytes": 43318
+    },
+    {
+      "route": "/carteira/historico",
+      "page": "carteira/historico/page.jsx",
+      "source_html": "wallet-history.html",
+      "css_file": "app/styles/vanilla/pages/carteira__historico.css",
+      "component_files_scanned": 23,
+      "class_tokens": 1990,
+      "rules_matched": 428,
+      "css_bytes": 45003
+    },
+    {
+      "route": "/carteira",
+      "page": "carteira/page.jsx",
+      "source_html": "wallet.html",
+      "css_file": "app/styles/vanilla/pages/carteira.css",
+      "component_files_scanned": 22,
+      "class_tokens": 2059,
+      "rules_matched": 396,
+      "css_bytes": 42619
+    },
+    {
+      "route": "/categorias",
+      "page": "categorias/page.jsx",
+      "source_html": "category.html",
+      "css_file": "app/styles/vanilla/pages/categorias.css",
+      "component_files_scanned": 3,
+      "class_tokens": 214,
+      "rules_matched": 92,
+      "css_bytes": 10369
+    },
+    {
+      "route": "/checkout",
+      "page": "checkout/page.jsx",
+      "source_html": "checkout.html",
+      "css_file": "app/styles/vanilla/pages/checkout.css",
+      "component_files_scanned": 23,
+      "class_tokens": 1986,
+      "rules_matched": 526,
+      "css_bytes": 57102
+    },
+    {
+      "route": "/comparar",
+      "page": "comparar/page.jsx",
+      "source_html": "comparar.html",
+      "css_file": "app/styles/vanilla/pages/comparar.css",
+      "component_files_scanned": 10,
+      "class_tokens": 456,
+      "rules_matched": 245,
+      "css_bytes": 27731
+    },
+    {
+      "route": "/comunidades/[slug]",
+      "page": "comunidades/[slug]/page.jsx",
+      "source_html": "comunidade.html",
+      "css_file": "app/styles/vanilla/pages/comunidades__slug.css",
+      "component_files_scanned": 15,
+      "class_tokens": 910,
+      "rules_matched": 350,
+      "css_bytes": 36633
+    },
+    {
+      "route": "/comunidades/nova",
+      "page": "comunidades/nova/page.jsx",
+      "source_html": "nova-comunidade.html",
+      "css_file": "app/styles/vanilla/pages/comunidades__nova.css",
+      "component_files_scanned": 19,
+      "class_tokens": 540,
+      "rules_matched": 286,
+      "css_bytes": 31442
+    },
+    {
+      "route": "/comunidades",
+      "page": "comunidades/page.jsx",
+      "source_html": "comunidades.html",
+      "css_file": "app/styles/vanilla/pages/comunidades.css",
+      "component_files_scanned": 11,
+      "class_tokens": 609,
+      "rules_matched": 376,
+      "css_bytes": 41362
+    },
+    {
+      "route": "/conversas/[id]",
+      "page": "conversas/[id]/page.jsx",
+      "source_html": "chat.html",
+      "css_file": "app/styles/vanilla/pages/conversas__id.css",
+      "component_files_scanned": 28,
+      "class_tokens": 2279,
+      "rules_matched": 419,
+      "css_bytes": 45759
+    },
+    {
+      "route": "/conversas/com/[userId]",
+      "page": "conversas/com/[userId]/page.jsx",
+      "source_html": "chat.html",
+      "css_file": "app/styles/vanilla/pages/conversas__com__userId.css",
+      "component_files_scanned": 11,
+      "class_tokens": 876,
+      "rules_matched": 295,
+      "css_bytes": 33246
+    },
+    {
+      "route": "/conversas",
+      "page": "conversas/page.jsx",
+      "source_html": "chat.html",
+      "css_file": "app/styles/vanilla/pages/conversas.css",
+      "component_files_scanned": 19,
+      "class_tokens": 1048,
+      "rules_matched": 398,
+      "css_bytes": 43854
+    },
+    {
+      "route": "/convites",
+      "page": "convites/page.jsx",
+      "source_html": "referrals.html",
+      "css_file": "app/styles/vanilla/pages/convites.css",
+      "component_files_scanned": 12,
+      "class_tokens": 439,
+      "rules_matched": 302,
+      "css_bytes": 31813
+    },
+    {
+      "route": "/dashboard",
+      "page": "dashboard/page.jsx",
+      "source_html": "dashboard.html",
+      "css_file": "app/styles/vanilla/pages/dashboard.css",
+      "component_files_scanned": 26,
+      "class_tokens": 957,
+      "rules_matched": 472,
+      "css_bytes": 50857
+    },
+    {
+      "route": "/definicoes",
+      "page": "definicoes/page.jsx",
+      "source_html": "settings.html",
+      "css_file": "app/styles/vanilla/pages/definicoes.css",
+      "component_files_scanned": 18,
+      "class_tokens": 1110,
+      "rules_matched": 411,
+      "css_bytes": 44246
+    },
+    {
+      "route": "/encomendas/[id]",
+      "page": "encomendas/[id]/page.jsx",
+      "source_html": "order-detail.html",
+      "css_file": "app/styles/vanilla/pages/encomendas__id.css",
+      "component_files_scanned": 31,
+      "class_tokens": 2124,
+      "rules_matched": 474,
+      "css_bytes": 50094
+    },
+    {
+      "route": "/encomendas",
+      "page": "encomendas/page.jsx",
+      "source_html": "my-orders.html",
+      "css_file": "app/styles/vanilla/pages/encomendas.css",
+      "component_files_scanned": 26,
+      "class_tokens": 2014,
+      "rules_matched": 468,
+      "css_bytes": 50573
+    },
+    {
+      "route": "/entrar",
+      "page": "entrar/page.jsx",
+      "source_html": "login.html",
+      "css_file": "app/styles/vanilla/pages/entrar.css",
+      "component_files_scanned": 12,
+      "class_tokens": 700,
+      "rules_matched": 132,
+      "css_bytes": 15373
+    },
+    {
+      "route": "/explorar",
+      "page": "explorar/page.jsx",
+      "source_html": "explorar.html",
+      "css_file": "app/styles/vanilla/pages/explorar.css",
+      "component_files_scanned": 22,
+      "class_tokens": 1104,
+      "rules_matched": 550,
+      "css_bytes": 57026
+    },
+    {
+      "route": "/favoritos",
+      "page": "favoritos/page.jsx",
+      "source_html": "favorites.html",
+      "css_file": "app/styles/vanilla/pages/favoritos.css",
+      "component_files_scanned": 20,
+      "class_tokens": 752,
+      "rules_matched": 500,
+      "css_bytes": 53543
+    },
+    {
+      "route": "/feed",
+      "page": "feed/page.jsx",
+      "source_html": "meufeed.html",
+      "css_file": "app/styles/vanilla/pages/feed.css",
+      "component_files_scanned": 32,
+      "class_tokens": 1140,
+      "rules_matched": 775,
+      "css_bytes": 81297
+    },
+    {
+      "route": "/financas",
+      "page": "financas/page.jsx",
+      "source_html": "finance.html",
+      "css_file": "app/styles/vanilla/pages/financas.css",
+      "component_files_scanned": 18,
+      "class_tokens": 678,
+      "rules_matched": 401,
+      "css_bytes": 44053
+    },
+    {
+      "route": "/hashtag/[tag]",
+      "page": "hashtag/[tag]/page.jsx",
+      "source_html": "hashtag.html",
+      "css_file": "app/styles/vanilla/pages/hashtag__tag.css",
+      "component_files_scanned": 18,
+      "class_tokens": 696,
+      "rules_matched": 500,
+      "css_bytes": 53047
+    },
+    {
+      "route": "/historias/[id]/editar",
+      "page": "historias/[id]/editar/page.jsx",
+      "source_html": "historia.html",
+      "css_file": "app/styles/vanilla/pages/historias__id__editar.css",
+      "component_files_scanned": 24,
+      "class_tokens": 1424,
+      "rules_matched": 451,
+      "css_bytes": 50415
+    },
+    {
+      "route": "/historias/nova",
+      "page": "historias/nova/page.jsx",
+      "source_html": "historia.html",
+      "css_file": "app/styles/vanilla/pages/historias__nova.css",
+      "component_files_scanned": 24,
+      "class_tokens": 1424,
+      "rules_matched": 451,
+      "css_bytes": 50408
+    },
+    {
+      "route": "/kit-vendedor",
+      "page": "kit-vendedor/page.jsx",
+      "source_html": "kit-vendedor.html",
+      "css_file": "app/styles/vanilla/pages/kit_vendedor.css",
+      "component_files_scanned": 14,
+      "class_tokens": 455,
+      "rules_matched": 228,
+      "css_bytes": 25823
+    },
+    {
+      "route": "/lista",
+      "page": "lista/page.jsx",
+      "source_html": "lista.html",
+      "css_file": "app/styles/vanilla/pages/lista.css",
+      "component_files_scanned": 13,
+      "class_tokens": 584,
+      "rules_matched": 249,
+      "css_bytes": 27521
+    },
+    {
+      "route": "/loja/[slug]",
+      "page": "loja/[slug]/page.jsx",
+      "source_html": "bazar.html",
+      "css_file": "app/styles/vanilla/pages/loja__slug.css",
+      "component_files_scanned": 26,
+      "class_tokens": 2031,
+      "rules_matched": 622,
+      "css_bytes": 66101
+    },
+    {
+      "route": "/lojas",
+      "page": "lojas/page.jsx",
+      "source_html": "bazars.html",
+      "css_file": "app/styles/vanilla/pages/lojas.css",
+      "component_files_scanned": 10,
+      "class_tokens": 483,
+      "rules_matched": 304,
+      "css_bytes": 33823
+    },
+    {
+      "route": "/mais/[id]",
+      "page": "mais/[id]/page.jsx",
+      "source_html": "mais.html",
+      "css_file": "app/styles/vanilla/pages/mais__id.css",
+      "component_files_scanned": 20,
+      "class_tokens": 889,
+      "rules_matched": 423,
+      "css_bytes": 45994
+    },
+    {
+      "route": "/mais",
+      "page": "mais/page.jsx",
+      "source_html": "mais.html",
+      "css_file": "app/styles/vanilla/pages/mais.css",
+      "component_files_scanned": 20,
+      "class_tokens": 890,
+      "rules_matched": 423,
+      "css_bytes": 45989
+    },
+    {
+      "route": "/menu",
+      "page": "menu/page.jsx",
+      "source_html": "menu.html",
+      "css_file": "app/styles/vanilla/pages/menu.css",
+      "component_files_scanned": 14,
+      "class_tokens": 637,
+      "rules_matched": 133,
+      "css_bytes": 14836
+    },
+    {
+      "route": "/meu-bazar",
+      "page": "meu-bazar/page.jsx",
+      "source_html": "my-bazar.html",
+      "css_file": "app/styles/vanilla/pages/meu_bazar.css",
+      "component_files_scanned": 22,
+      "class_tokens": 1399,
+      "rules_matched": 386,
+      "css_bytes": 41532
+    },
+    {
+      "route": "/meu-feed",
+      "page": "meu-feed/page.jsx",
+      "source_html": "meufeed.html",
+      "css_file": "app/styles/vanilla/pages/meu_feed.css",
+      "component_files_scanned": 32,
+      "class_tokens": 1093,
+      "rules_matched": 768,
+      "css_bytes": 80586
+    },
+    {
+      "route": "/meus-produtos/[id]/editar",
+      "page": "meus-produtos/[id]/editar/page.jsx",
+      "source_html": "my-products.html",
+      "css_file": "app/styles/vanilla/pages/meus_produtos__id__editar.css",
+      "component_files_scanned": 29,
+      "class_tokens": 1340,
+      "rules_matched": 635,
+      "css_bytes": 70289
+    },
+    {
+      "route": "/meus-produtos",
+      "page": "meus-produtos/page.jsx",
+      "source_html": "my-products.html",
+      "css_file": "app/styles/vanilla/pages/meus_produtos.css",
+      "component_files_scanned": 20,
+      "class_tokens": 2122,
+      "rules_matched": 566,
+      "css_bytes": 61507
+    },
+    {
+      "route": "/notificacoes",
+      "page": "notificacoes/page.jsx",
+      "source_html": "notifications.html",
+      "css_file": "app/styles/vanilla/pages/notificacoes.css",
+      "component_files_scanned": 14,
+      "class_tokens": 535,
+      "rules_matched": 262,
+      "css_bytes": 28016
+    },
+    {
+      "route": "/novo-produto",
+      "page": "novo-produto/page.jsx",
+      "source_html": "novoproduto.html",
+      "css_file": "app/styles/vanilla/pages/novo_produto.css",
+      "component_files_scanned": 29,
+      "class_tokens": 1294,
+      "rules_matched": 511,
+      "css_bytes": 56235
+    },
+    {
+      "route": "/",
+      "page": "page.jsx",
+      "source_html": "index.html",
+      "css_file": "app/styles/vanilla/pages/root.css",
+      "component_files_scanned": 42,
+      "class_tokens": 2522,
+      "rules_matched": 1112,
+      "css_bytes": 119894
+    },
+    {
+      "route": "/perfil",
+      "page": "perfil/page.jsx",
+      "source_html": "profile.html",
+      "css_file": "app/styles/vanilla/pages/perfil.css",
+      "component_files_scanned": 18,
+      "class_tokens": 995,
+      "rules_matched": 392,
+      "css_bytes": 43018
+    },
+    {
+      "route": "/pesquisa",
+      "page": "pesquisa/page.jsx",
+      "source_html": "search.html",
+      "css_file": "app/styles/vanilla/pages/pesquisa.css",
+      "component_files_scanned": 26,
+      "class_tokens": 1958,
+      "rules_matched": 543,
+      "css_bytes": 58624
+    },
+    {
+      "route": "/pessoa/[id]",
+      "page": "pessoa/[id]/page.jsx",
+      "source_html": "pessoa.html",
+      "css_file": "app/styles/vanilla/pages/pessoa__id.css",
+      "component_files_scanned": 32,
+      "class_tokens": 1279,
+      "rules_matched": 616,
+      "css_bytes": 65843
+    },
+    {
+      "route": "/premium",
+      "page": "premium/page.jsx",
+      "source_html": "premium.html",
+      "css_file": "app/styles/vanilla/pages/premium.css",
+      "component_files_scanned": 18,
+      "class_tokens": 800,
+      "rules_matched": 345,
+      "css_bytes": 37378
+    },
+    {
+      "route": "/privacidade",
+      "page": "privacidade/page.jsx",
+      "source_html": "privacy.html",
+      "css_file": "app/styles/vanilla/pages/privacidade.css",
+      "component_files_scanned": 3,
+      "class_tokens": 198,
+      "rules_matched": 198,
+      "css_bytes": 21423
+    },
+    {
+      "route": "/produto/[id]",
+      "page": "produto/[id]/page.jsx",
+      "source_html": "product.html",
+      "css_file": "app/styles/vanilla/pages/produto__id.css",
+      "component_files_scanned": 31,
+      "class_tokens": 2091,
+      "rules_matched": 702,
+      "css_bytes": 73823
+    },
+    {
+      "route": "/produtos",
+      "page": "produtos/page.jsx",
+      "source_html": "products.html",
+      "css_file": "app/styles/vanilla/pages/produtos.css",
+      "component_files_scanned": 22,
+      "class_tokens": 999,
+      "rules_matched": 542,
+      "css_bytes": 57800
+    },
+    {
+      "route": "/ranking",
+      "page": "ranking/page.jsx",
+      "source_html": "ranking.html",
+      "css_file": "app/styles/vanilla/pages/ranking.css",
+      "component_files_scanned": 8,
+      "class_tokens": 369,
+      "rules_matched": 163,
+      "css_bytes": 18525
+    },
+    {
+      "route": "/rascunhos",
+      "page": "rascunhos/page.jsx",
+      "source_html": "rascunhos.html",
+      "css_file": "app/styles/vanilla/pages/rascunhos.css",
+      "component_files_scanned": 13,
+      "class_tokens": 427,
+      "rules_matched": 204,
+      "css_bytes": 22606
+    },
+    {
+      "route": "/recuperar",
+      "page": "recuperar/page.jsx",
+      "source_html": "forgot-password.html",
+      "css_file": "app/styles/vanilla/pages/recuperar.css",
+      "component_files_scanned": 11,
+      "class_tokens": 480,
+      "rules_matched": 136,
+      "css_bytes": 16883
+    },
+    {
+      "route": "/reels/[id]/editar",
+      "page": "reels/[id]/editar/page.jsx",
+      "source_html": "newreels.html",
+      "css_file": "app/styles/vanilla/pages/reels__id__editar.css",
+      "component_files_scanned": 24,
+      "class_tokens": 1424,
+      "rules_matched": 487,
+      "css_bytes": 54866
+    },
+    {
+      "route": "/reels/novo",
+      "page": "reels/novo/page.jsx",
+      "source_html": "newreels.html",
+      "css_file": "app/styles/vanilla/pages/reels__novo.css",
+      "component_files_scanned": 24,
+      "class_tokens": 1424,
+      "rules_matched": 487,
+      "css_bytes": 54859
+    },
+    {
+      "route": "/reels",
+      "page": "reels/page.jsx",
+      "source_html": "reels.html",
+      "css_file": "app/styles/vanilla/pages/reels.css",
+      "component_files_scanned": 22,
+      "class_tokens": 793,
+      "rules_matched": 335,
+      "css_bytes": 36485
+    },
+    {
+      "route": "/reembolsos",
+      "page": "reembolsos/page.jsx",
+      "source_html": "refund-policy.html",
+      "css_file": "app/styles/vanilla/pages/reembolsos.css",
+      "component_files_scanned": 3,
+      "class_tokens": 203,
+      "rules_matched": 198,
+      "css_bytes": 21428
+    },
+    {
+      "route": "/registar",
+      "page": "registar/page.jsx",
+      "source_html": "register.html",
+      "css_file": "app/styles/vanilla/pages/registar.css",
+      "component_files_scanned": 12,
+      "class_tokens": 516,
+      "rules_matched": 105,
+      "css_bytes": 12593
+    },
+    {
+      "route": "/regras-vendedor",
+      "page": "regras-vendedor/page.jsx",
+      "source_html": "seller-guidelines.html",
+      "css_file": "app/styles/vanilla/pages/regras_vendedor.css",
+      "component_files_scanned": 3,
+      "class_tokens": 210,
+      "rules_matched": 198,
+      "css_bytes": 21437
+    },
+    {
+      "route": "/suporte",
+      "page": "suporte/page.jsx",
+      "source_html": "support.html",
+      "css_file": "app/styles/vanilla/pages/suporte.css",
+      "component_files_scanned": 3,
+      "class_tokens": 255,
+      "rules_matched": 209,
+      "css_bytes": 22322
+    },
+    {
+      "route": "/termos",
+      "page": "termos/page.jsx",
+      "source_html": "terms.html",
+      "css_file": "app/styles/vanilla/pages/termos.css",
+      "component_files_scanned": 3,
+      "class_tokens": 192,
+      "rules_matched": 198,
+      "css_bytes": 21416
+    },
+    {
+      "route": "/verificar-email",
+      "page": "verificar-email/page.jsx",
+      "source_html": "verify-email.html",
+      "css_file": "app/styles/vanilla/pages/verificar_email.css",
+      "component_files_scanned": 13,
+      "class_tokens": 430,
+      "rules_matched": 120,
+      "css_bytes": 15681
+    }
+  ],
+  "method": "For each Next.js route, scan its JSX and local component import graph, add the mapped original Vanilla HTML template, then extract original Vanilla CSS selectors whose class/id requirements are present in that route source. Each route imports its own stylesheet."
+}

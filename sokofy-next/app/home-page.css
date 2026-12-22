@@ -1,0 +1,155 @@
+/* Estilos da home com sessão, extraídos do <style> de home.html (só .hp-*, .qg e .q). Fase 15. */
+.hp-wallet{}
+.hp-wallet-main{}
+.hp-wallet-label{}
+.hp-secure{}
+.hp-secure svg{}
+.qg{}
+.qg.qg2{}
+.q{}
+.q:active{}
+.q s{}
+.q s svg{}
+.q b{}
+.q span{}
+.q1{}
+.q1 s{}
+.q2{}
+.q2 s{}
+.q3{}
+.q3 s{}
+.q4{}
+.q4 s{}
+:root[data-theme="dark"] .q{}
+:root[data-theme="dark"] .q s{}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .q{}:root:not([data-theme="light"]) .q s{}}
+.qg2 .promo-banner{}
+.qg2 .promo-banner .promo-sub{}
+.qg2 .promo-banner b{}
+.qg2 .promo-banner em{}
+.qg{}
+.q{}
+.q s{}
+.q s svg{}
+.q b{}
+.q span{}
+.q-go{}
+.q-go svg{}
+.q-wm{}
+.q-wm svg{}
+.q1{}
+.q1 s{}
+.q2{}
+.q2 s{}
+.q3{}
+.q3 s{}
+.q4{}
+.q4 s{}
+:root[data-theme="dark"] .q{}
+:root[data-theme="dark"] .q1{}
+:root[data-theme="dark"] .q2{}
+:root[data-theme="dark"] .q3{}
+:root[data-theme="dark"] .q4{}
+:root[data-theme="dark"] .q-go{}
+:root[data-theme="dark"] .q-wm{}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .q{}:root:not([data-theme="light"]) .q1{}:root:not([data-theme="light"]) .q2{}:root:not([data-theme="light"]) .q3{}:root:not([data-theme="light"]) .q4{}:root:not([data-theme="light"]) .q-go{}:root:not([data-theme="light"]) .q-wm{}}
+.qg2 .promo-banner{}
+.qg2 .promo-banner::before{}
+.qg2 .promo-banner b{}
+.qg2 .promo-banner em{}
+.qg2 .promo-banner em::after{}
+.qg4{}
+.qg2{}
+.q5{}
+.q5 s{}
+:root[data-theme="dark"] .q5{}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .q5{}}
+.qg4 .q,.qg2 .q{min-height:80px;padding:8px 7px 8px 8px;border-radius:16px;justify-content:flex-start;}
+.qg4 .q s,.qg2 .q s{position:relative;top:auto;left:auto;width:30px;height:30px;border-radius:10px;margin-bottom:6px;flex:none;}
+.qg4 .q s svg,.qg2 .q s svg{width:15px;height:15px;}
+.qg4 .q b,.qg2 .q b{font-size:12px;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.qg4 .q span,.qg2 .q span{font-size:11px;margin-top:0;}
+.qg4 .q-go,.qg2 .q-go{display:none;}
+.qg4 .q-wm,.qg2 .q-wm{right:-8px;bottom:-10px;}
+.qg4 .q-wm svg,.qg2 .q-wm svg{width:48px;height:48px;}
+.qg2 .promo-banner{}
+.qg2 .promo-banner .pb-kicker{}
+.qg2 .promo-banner b{}
+.qg2 .promo-banner em{}
+.hp-wallet{}
+.hp-wallet::before{}
+.hp-wallet>*{}
+.hp-wallet:active{}
+.hp-wallet-label{}
+.hp-wallet-label svg{}
+.hp-wallet-amt{}
+.hp-wallet-amt small{}
+.hp-eye{}
+.hp-eye:active{}
+.hp-wallet-add{}
+.hp-secure{}
+.hp-compose{}
+.hp-compose-input{}
+.hp-compose-input span{}
+.hp-compose-acts{}
+.hp-act{}
+.hp-act+.hp-act{}
+.hp-act svg{}
+.hp-act--foto{}
+.hp-act--foto svg{}
+.hp-act--reel{}
+.hp-act--reel svg{}
+.hp-act--prod{}
+.hp-act--prod svg{}
+.hp-act:active{}
+:root[data-theme="dark"] .hp-compose{}
+:root[data-theme="dark"] .hp-compose-input span{}
+:root[data-theme="dark"] .hp-act--foto{}
+:root[data-theme="dark"] .hp-act--reel{}
+:root[data-theme="dark"] .hp-act--prod{}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hp-compose{}:root:not([data-theme="light"]) .hp-compose-input span{}:root:not([data-theme="light"]) .hp-act--foto{}:root:not([data-theme="light"]) .hp-act--reel{}:root:not([data-theme="light"]) .hp-act--prod{}}
+.q1,.q2,.q3,.q4,.q5{--qc:var(--ac-22-163-74);background:linear-gradient(150deg,#eefaf2,var(--ac-213-239-223));}
+.q1 s,.q2 s,.q3 s,.q4 s,.q5 s{background:linear-gradient(135deg,var(--ac-34-197-94),var(--ac-10-125-54));}
+.hp-act--foto,.hp-act--reel,.hp-act--prod{background:linear-gradient(150deg,#eefaf2,var(--ac-213-239-223));}
+.hp-act--foto svg,.hp-act--reel svg,.hp-act--prod svg{background:linear-gradient(135deg,var(--ac-34-197-94),var(--ac-10-125-54));}
+.hp-compose{}
+:root[data-theme="dark"] .q1,:root[data-theme="dark"] .q2,:root[data-theme="dark"] .q3,:root[data-theme="dark"] .q4,:root[data-theme="dark"] .q5,
+:root[data-theme="dark"] .hp-act--foto,:root[data-theme="dark"] .hp-act--reel,:root[data-theme="dark"] .hp-act--prod{background:linear-gradient(150deg,#16261d,#1c3427);}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .q1,:root:not([data-theme="light"]) .q2,:root:not([data-theme="light"]) .q3,:root:not([data-theme="light"]) .q4,:root:not([data-theme="light"]) .q5,
+:root:not([data-theme="light"]) .hp-act--foto,:root:not([data-theme="light"]) .hp-act--reel,:root:not([data-theme="light"]) .hp-act--prod{background:linear-gradient(150deg,#16261d,#1c3427);}}
+.hp-wallet,.hp-wallet:active{background-color:#6d28d9;background-image:var(--hid-hero);box-shadow:var(--hid-hero-sh);}
+.hp-wallet-add{}
+.q1,.q2,.q3,.q4,.q5{background:#fff;border-color:#e8ebf0;box-shadow:0 4px 12px -8px rgba(17,24,39,.25);}
+.q1{}
+.q1 s{}
+.q2{}
+.q2 s{}
+.q3{}
+.q3 s{}
+.q5{}
+.q5 s{}
+.q4{}
+.q4 s{}
+:root[data-theme="dark"] .q1,:root[data-theme="dark"] .q2,:root[data-theme="dark"] .q3,:root[data-theme="dark"] .q4,:root[data-theme="dark"] .q5{background:var(--surf);border-color:var(--brd);}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .q1,:root:not([data-theme="light"]) .q2,:root:not([data-theme="light"]) .q3,:root:not([data-theme="light"]) .q4,:root:not([data-theme="light"]) .q5{background:var(--surf);border-color:var(--brd);}}
+.hp-compose .hp-act,.hp-compose .hp-act--foto,.hp-compose .hp-act--reel,.hp-compose .hp-act--prod{background:#fff!important;border:1px solid #e8ebf0;box-shadow:0 4px 12px -8px rgba(17,24,39,.25);}
+.hp-compose .hp-act--foto svg{}
+.hp-compose .hp-act--reel svg{}
+.hp-compose .hp-act--prod svg{}
+:root[data-theme="dark"] .hp-compose .hp-act{}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hp-compose .hp-act{}}
+.hp-top{}
+
+/* Paleta da home (home-identity.css do vanilla): só as variáveis --hid-*, sem as regras globais com !important. */
+:root{
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  }

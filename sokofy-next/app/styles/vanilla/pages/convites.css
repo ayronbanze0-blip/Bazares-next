@@ -1,0 +1,12 @@
+/* Sokofy route stylesheet: /convites
+ * Extracted from app/legacy.css; route-exclusive selectors only.
+ * Shared selectors live in ../shared.css.
+ */
+
+.code-box{background:var(--n-900);color:var(--a-400);padding:18px;border-radius:var(--r);font-family:monospace;font-size:var(--fs-h1);letter-spacing:6px;text-align:center;}
+body .hm .hm-steps{list-style:none;margin:0;padding:0;counter-reset:s;}
+body .hm .hm-steps li{counter-increment:s;position:relative;padding:0 0 14px 28px;display:flex;flex-direction:column;gap:2px;}
+body .hm .hm-steps li::before{content:counter(s) ".";position:absolute;left:0;top:0;font-weight:var(--fw-bold);color:var(--t3);font-size:var(--fs-body-sm);}
+body .hm .hm-steps b{font-size:var(--fs-body-sm);font-weight:var(--fw-semibold);}
+body .hm .hm-steps span{font-size:var(--fs-sm);color:var(--t3);line-height:1.5;}
+
