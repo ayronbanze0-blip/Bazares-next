@@ -1,4 +1,0 @@
-/* Regras de www/premium.html ainda usadas pelo gráfico de PremiumAnalytics.jsx. */
-.pg-premium .prem-bar-row{display:flex;align-items:flex-end;gap:6px;height:90px;margin:14px 0}
-.pg-premium .prem-bar{flex:1;background:var(--g-green);border-radius:4px 4px 0 0;min-height:3px;position:relative}
-@media(max-width:760px){.pg-premium .prem-bar-row{height:72px}}
