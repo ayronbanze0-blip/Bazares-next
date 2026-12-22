@@ -1,0 +1,37 @@
+/* Os meus produtos — estilos da página (porta do <style> de my-products.html). */
+/* Os meus produtos — cabeçalho compacto, filtros em chips, cartões com acções discretas.
+   Um só tom (o acento da app); segue o modo escuro. Os cartões (.p-card) e a foto 5:4 não mudam. */
+.mp-head{}
+.mp-head-txt{}
+.mp-head h1{}
+.mp-head p{}
+.mp-head-acts{}
+.mp-head-acts .btn{}
+.mp-ico{}
+.mp-tools{}
+.mp-search{}
+.mp-search svg{}
+.mp-search input{}
+.mp-tools select{}
+.mp-chips{}
+.mp-chips::-webkit-scrollbar{}
+.mp-chip{}
+.mp-chip b{}
+.mp-chip:active{}
+.mp-chip.on{}
+.mp-chip.on b{}
+:root[data-theme="dark"] .mp-chip.on,:root[data-theme="dark"] .mp-chip.on b{color:var(--b-400);}
+.mp-chip:focus-visible{}
+.mp-note{}
+/* cartão: promoção a verde-suave (sem vermelho/roxo/terracota), acções numa só fila */
+#prod-grid .badge.b-red{}
+:root[data-theme="dark"] #prod-grid .badge.b-red{}
+#prod-grid .p-card.p-card--featured{}
+.mp-acts{}
+.mp-acts .btn{}
+.mp-acts .mp-promo-btn{}
+.mp-pin{}
+:root[data-theme="dark"] .mp-pin{}
+.mp-pin:active{}
+.mp-pin.is-on{}
+@media (prefers-reduced-motion:reduce){.mp-chip{}.mp-chip:active{}}

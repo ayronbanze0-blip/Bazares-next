@@ -1,0 +1,205 @@
+/* O meu Bazar — estilos da página (porta do <style> de my-bazar.html; o design system partilhado vem de styles/vanilla/shared.css). */
+/* ── O meu Bazar — refinamento visual (só nesta página) ─────────
+   Objectivo: elevar os cartões de estatística, o widget de medalha
+   e os "Detalhes da loja" de caixas cinzentas genéricas para um
+   layout com hierarquia clara, ícones consistentes e mais
+   respiração — sem tocar no hero nem em nenhuma lógica/JS. */
+
+/* Grelha de estatísticas — ícone no seu próprio badge circular,
+   separado do número, em vez de emoji colado ao valor. */
+.mb-stats{}
+.mb-stat{
+  
+  
+  
+}
+@media (hover:hover){.mb-stat:hover{}}
+.mb-stat-ico{
+  
+  
+}
+.mb-stat .val{}
+[data-theme=dark] .mb-stat .val{}
+.mb-stat .lbl{}
+
+/* Widget "Medalha do mês" — cabeçalho com badge circular em vez de
+   emoji solto ao lado do texto. */
+.mb-medal-card{}
+.mb-medal-hd{}
+.mb-medal-badge{
+  
+  
+}
+.mb-medal-badge.tier-bronze{}
+.mb-medal-badge.tier-prata{}
+.mb-medal-badge.tier-ouro{}
+
+/* Marcadores de nível por baixo da barra — mostram onde estás e o que
+   falta, em vez de só uma barra sem contexto nenhum. */
+.mb-tier-row{}
+.mb-tier-mark{}
+.mb-tier-mark.is-active{}
+.mb-tier-mark .dot{}
+.mb-tier-mark.is-active .dot{}
+.mb-medal-pct{}
+
+/* "Detalhes da loja" — linhas com ícone em círculo e texto alinhado,
+   em vez de caixas cinzentas repetidas com emoji inline. */
+.mb-info-list{}
+.mb-info-row{
+  
+  
+}
+.mb-info-row:last-child{}
+.mb-info-ico{
+  
+  
+}
+.mb-info-row.verified{}
+.mb-info-row.verified .mb-info-ico{}
+.mb-info-empty{
+  
+  
+}
+.mb-store-hd{
+  
+  
+}
+
+/* Ronda 72 — "Nível da loja" (gamificação) saiu do feed (home.html)
+   e passou a viver só aqui, no painel do próprio vendedor — pedido do
+   Darwin: a acumulação (vendas, seguidores, encomendas, avaliações)
+   deve reflectir-se na credibilidade da loja, não distrair no feed
+   de quem está só a comprar. Mesma composição visual de antes (anel de
+   progresso SVG + lista de desafios), só que agora dentro de um card
+   do painel em vez de uma secção do feed. */
+.mission-card{}
+.mission-ring{}
+.mission-ring svg{}
+.mission-ring-num{}
+.mission-ring-num b{}
+.mission-ring-num span{}
+.mission-list{}
+.mission-row{}
+.mission-row.done{}
+.mission-row.done b{}
+.mission-check{}
+.mission-row.done .mission-check{}
+.mission-row b{}
+.mission-row em{}
+
+/* ── Novo dashboard gamificado (réplica do mockup) ──────────────── */
+.mb-idcard{
+  
+  
+  
+}
+.mb-idcard-gear{}
+@media (hover:hover){.mb-idcard-gear:hover{}}
+.mb-idcard-top{}
+.mb-idcard-name{}
+.mb-idcard-link{}
+@media (hover:hover){.mb-idcard-link:hover{}}
+.mb-idcard-medal{}
+.mb-idcard-medal-lbl{}
+.mb-idcard-sub{}
+
+.mb-stats3{}
+.mb-stat3{}
+.mb-stat3 .val{}
+[data-theme=dark] .mb-stat3 .val{}
+.mb-stat3 .lbl{}
+.mb-stat3-delta{}
+
+.mb-chart-empty{}
+
+.mb-metrics{}
+.mb-metric{}
+.mb-metric-ico{}
+.mb-metric .val{}
+.mb-metric .lbl{}
+
+.mb-prod-mini{}
+@media (hover:hover){.mb-prod-mini:hover{}}
+.mb-prod-mini img{}
+.mb-prod-mini-noimg{}
+
+.mb-review-mini{}
+.mb-review-mini:last-child{}
+
+.mb-link-btn{}
+@media (hover:hover){.mb-link-btn:hover{}}
+
+.mb-actions4{}
+.mb-actions4 button{
+  
+  
+}
+@media (hover:hover){.mb-actions4 button:hover{}}
+.mb-actions4-ico{}
+@media (max-width:420px){.mb-actions4{}}
+
+/* ═══ Criar Bazar — boas-vindas + assistente em folha (v56) ═══════════ */
+.ob{}
+.ob-hero{
+  
+  }
+.ob-hero::before{}
+.ob-hero>*{}
+.ob-hero-art{}
+.ob-pill{}
+.ob-pill svg{}
+.ob-hero h1{}
+.ob-hero p{}
+.ob-cta{}
+.ob-cta:active{}
+.ob-cta svg{}
+.ob-chips{}
+.ob-chips span{}
+.ob-chips svg{}
+.ob-h{}
+.ob-grid{}
+.ob-card{}
+.ob-ico{}
+.ob-ico svg{}
+.ob-ico--g{}.ob-ico--b{}.ob-ico--p{}.ob-ico--o{}
+.ob-card b{}
+.ob-card>span:last-child{}
+.ob-steps{}
+.ob-step{}
+.ob-step+.ob-step{}
+.ob-n{}
+.ob-step b{}
+.ob-step div>span{}
+.ob-foot{}
+.ob-foot p{}
+
+.bw-bar{}
+.bw-bar i{}
+.bw-bar i.on{}
+.bw-kick{}
+.bw-title{}
+.bw-sub{}
+.bw-step{}
+.bw-step.on{}
+@keyframes bwIn{from{}to{}}
+.bw-prefix{}
+.bw-prefix:focus-within{}
+.bw-prefix>span{}
+.bw-prefix input{}
+.bw-hint{}
+.bw-err{}
+.fg.has-err .bw-err{}
+.fg.has-err>input,.fg.has-err>textarea,.fg.has-err .bw-prefix{border-color:var(--red)!important;}
+.bw-review{}
+.bw-rv{}
+.bw-rv:last-child{}
+.bw-rv-main{}
+.bw-rv small{}
+.bw-rv b{}
+.bw-rv button{}
+.bw-terms{}
+.bw-terms a{}
+.bw-foot{}
+.bw-foot .btn-primary{}
+@media (prefers-reduced-motion:reduce){.bw-step.on{}}
