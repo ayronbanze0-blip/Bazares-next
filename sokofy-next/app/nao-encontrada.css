@@ -1,0 +1,15 @@
+/* Copiado do <style> de 404.html (www, ronda 208c). Altura mínima descontada do cabeçalho/barra do Next. */
+
+.nf-wrap{min-height:calc(100vh - 140px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center}
+.nf-glyph{font-family:var(--f-strong);font-weight:900;font-size:104px;line-height:1;letter-spacing:-.02em;background:linear-gradient(135deg,var(--b-500),var(--a-500));-webkit-background-clip:text;background-clip:text;color:transparent;position:relative}
+.nf-basket{width:64px;height:64px;margin:6px auto 4px;color:var(--b-500)}
+.nf-title{font-size:20px;font-weight:800;margin:10px 0 6px}
+.nf-sub{font-size:14px;color:var(--t3);max-width:360px;margin:0 auto 22px;line-height:1.6}
+.nf-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.nf-search{position:relative;max-width:340px;width:100%;margin:0 auto 22px}
+.nf-search input{width:100%;padding:12px 14px 12px 38px;border-radius:var(--pill);border:1px solid var(--brd);background:var(--surf);font-size:14px;font-family:inherit}
+.nf-search input:focus{outline:none;border-color:var(--b-400)}
+.nf-search .si{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--t4)}
+.nf-links{margin-top:26px;display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
+.nf-links a{font-size:13px;color:var(--t4);font-weight:600}
+@media (hover:hover){.nf-links a:hover{color:var(--b-600)}}
