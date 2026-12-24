@@ -1,8 +1,0 @@
-/* category.html → <style> limitado à rota */
-:where(html[data-pg="categorias"]) .cat-tile-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
-:where(html[data-pg="categorias"]) .cat-tile{padding:20px 14px;border-radius:var(--r2);border:1px solid var(--brd);background:var(--surf);cursor:pointer;transition:.15s;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px}
-@media (hover:hover){
-:where(html[data-pg="categorias"]) .cat-tile:hover{transform:translateY(-3px);box-shadow:var(--sh2);border-color:var(--b-300)}
-}
-:where(html[data-pg="categorias"]) .cat-tile .ci{width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-:where(html[data-pg="categorias"]) .cat-tile .cl{font-size:13px;font-weight:700;line-height:1.3}
