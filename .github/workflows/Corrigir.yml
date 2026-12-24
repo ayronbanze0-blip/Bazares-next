@@ -64,7 +64,12 @@ jobs:
               const linha = regra.source.start.line;
 
               // 1) comentários "//" (inválidos em CSS)  2) "/" sem escape, ex: .w-1/2
-              const novo = regra.selector
+              // 3) texto que fecha com "*/" sem ter aberto com "/*"
+              const base = regra.selector.includes('/*')
+                ? regra.selector
+                : regra.selector.replace(/^([\s\S]*?)\*\//, '/* $1*/');
+
+              const novo = base
                 .replace(/^([ \t]*)\/\/(.*)$/gm, (_, esp, txt) => `${esp}/*${txt.replace(/\*\//g, '')} */`)
                 .replace(/(\.[\w\-\\:]*\d)\/(\d+)/g, '$1\\/$2');
 
