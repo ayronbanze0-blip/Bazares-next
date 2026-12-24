@@ -1,30 +1,110 @@
-name: Corrigir admin
-on: workflow_dispatch
+name: Corrigir CSS
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/corrigir-css.yml'
+      - '**.css'
+
 permissions:
   contents: write
+
 jobs:
-  fix:
+  corrigir:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Aplicar correção
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.4
+
+      - name: Instalar o analisador de CSS (fora do projecto)
+        run: npm install --prefix /tmp/cssfix postcss@8.4.49 postcss-selector-parser@6.1.2
+
+      - name: Encontrar e corrigir selectores inválidos
         run: |
-          python3 - <<'EOF'
-          import re,glob
-          p='components/admin/AdminLista.jsx'; t=open(p).read()
-          if 'admin-cfg' not in t:
-              t=t.replace("import { perguntar } from '@/lib/camadas';","import { perguntar } from '@/lib/camadas';\nimport { ADMIN } from '@/lib/admin-cfg';",1)
-              t=t.replace("export default function AdminLista({ cfg }) {","export default function AdminLista({ nome, cfg: cfgProp }) {\n  const cfg = cfgProp || ADMIN[nome];",1)
-              open(p,'w').write(t)
-          for f in glob.glob('app/admin/*/page.jsx'):
-              s=open(f).read()
-              if 'ADMIN.' not in s: continue
-              s=re.sub(r"<AdminLista cfg=\{ADMIN\.(\w+)\} />",r'<AdminLista nome="\1" />',s)
-              s=s.replace("import { ADMIN } from '@/lib/admin-cfg';\n","")
-              open(f,'w').write(s)
+          cat > /tmp/cssfix/fix.cjs <<'EOF'
+          const fs = require('fs');
+          const path = require('path');
+          const postcss = require('postcss');
+          const parser = require('postcss-selector-parser');
+
+          const ignorar = new Set(['node_modules', '.git', '.next', '.open-next']);
+          const listar = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
+            if (ignorar.has(e.name)) return [];
+            const p = path.join(dir, e.name);
+            if (e.isDirectory()) return listar(p);
+            return p.endsWith('.css') ? [p] : [];
+          });
+
+          const valido = (s) => {
+            try { parser().processSync(s); return true; } catch { return false; }
+          };
+
+          let falhas = 0;
+          for (const ficheiro of listar('.')) {
+            let raiz;
+            try {
+              raiz = postcss.parse(fs.readFileSync(ficheiro, 'utf8'), { from: ficheiro });
+            } catch (e) {
+              console.log(`::error file=${ficheiro},line=${e.line}::${e.reason}`);
+              falhas++;
+              continue;
+            }
+            let mudou = false;
+            raiz.walkRules((regra) => {
+              if (/keyframes$/i.test(regra.parent.name || '')) return;
+              if (valido(regra.selector)) return;
+              const linha = regra.source.start.line;
+
+              // 1) comentários "//" (inválidos em CSS)  2) "/" sem escape, ex: .w-1/2
+              // 3) texto que fecha com "*/" sem ter aberto com "/*"
+              const base = regra.selector.includes('/*')
+                ? regra.selector
+                : regra.selector.replace(/^([\s\S]*?)\*\//, '/* $1*/');
+
+              const novo = base
+                .replace(/^([ \t]*)\/\/(.*)$/gm, (_, esp, txt) => `${esp}/*${txt.replace(/\*\//g, '')} */`)
+                .replace(/(\.[\w\-\\:]*\d)\/(\d+)/g, '$1\\/$2');
+
+              if (valido(novo)) {
+                console.log(`Corrigido ${ficheiro}:${linha}\n  antes:  ${regra.selector}\n  depois: ${novo}`);
+                regra.selector = novo;
+                mudou = true;
+              } else {
+                console.log(`::error file=${ficheiro},line=${linha}::Selector inválido: ${JSON.stringify(regra.selector)}`);
+                falhas++;
+              }
+            });
+            if (mudou) fs.writeFileSync(ficheiro, raiz.toString());
+          }
+          if (falhas) {
+            console.log(`${falhas} problema(s) precisam de correcção manual.`);
+            process.exit(1);
+          }
           EOF
-          git diff --stat
-          git config user.name "github-actions"
-          git config user.email "actions@github.com"
-          git commit -am "Admin: passa a configuração por nome ao cliente" || echo "nada a fazer"
-          git push
+          node /tmp/cssfix/fix.cjs
+
+      - name: Instalar dependências
+        run: bun install
+
+      - name: Confirmar que o build passa
+        run: bun run build
+
+      - name: Gravar a correcção
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- '*.css'
+          if git diff --cached --quiet; then
+            echo "Nenhum CSS alterado."
+          else
+            git commit -m "fix(css): corrigir selectores inválidos"
+            git push
+          fi
