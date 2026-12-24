@@ -3,10 +3,12 @@ import { useCallback, useEffect, useState } from 'react';
 import { request } from '@/lib/api';
 import { timeAgo } from '@/lib/format';
 import { perguntar } from '@/lib/camadas';
+import { ADMIN } from '@/lib/admin-cfg';
 
 // Lista administrativa genérica: GET paginado + acções por linha (PATCH/POST/DELETE) com confirmação nas destrutivas.
 // cfg: { endpoint, chave, titulo: (x)=>string, sub: (x)=>string, acoes: [{ l, metodo, url:(x)=>string, body?, confirmar?, mostrar?:(x)=>bool }], filtro? }
-export default function AdminLista({ cfg }) {
+export default function AdminLista({ nome, cfg: cfgProp }) {
+  const cfg = cfgProp || ADMIN[nome];
   const [l, setL] = useState(null);
   const [pg, setPg] = useState(1);
   const [meta, setMeta] = useState({});
