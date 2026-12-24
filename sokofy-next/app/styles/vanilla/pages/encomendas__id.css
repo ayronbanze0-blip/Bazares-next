@@ -1,0 +1,25 @@
+/* order-detail.html → <style> limitado à rota */
+:where(html[data-pg="encomendas__id"]) .od-grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:20px;align-items:start}
+@media (max-width:860px){
+:where(html[data-pg="encomendas__id"]) .od-grid{grid-template-columns:minmax(0,1fr)}
+}
+:where(html[data-pg="encomendas__id"]) .od-timeline{display:flex;flex-direction:column;gap:0}
+:where(html[data-pg="encomendas__id"]) .od-tl-item{display:flex;gap:12px;position:relative;padding-bottom:22px}
+:where(html[data-pg="encomendas__id"]) .od-tl-item:last-child{padding-bottom:0}
+:where(html[data-pg="encomendas__id"]) .od-tl-item::before{content:'';position:absolute;left:10px;top:22px;bottom:0;width:2px;background:var(--brd)}
+:where(html[data-pg="encomendas__id"]) .od-tl-item:last-child::before{display:none}
+:where(html[data-pg="encomendas__id"]) .od-tl-item.done::before{background:var(--b-500)}
+:where(html[data-pg="encomendas__id"]) .od-tl-dot{width:21px;height:21px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:var(--surf3);border:2px solid var(--brd);color:var(--t4);z-index:1}
+:where(html[data-pg="encomendas__id"]) .od-tl-item.done .od-tl-dot{background:var(--b-500);border-color:var(--b-500);color:#fff}
+:where(html[data-pg="encomendas__id"]) .od-tl-item.current .od-tl-dot{background:var(--surf);border-color:var(--b-500);color:var(--b-500);box-shadow:0 0 0 3px var(--b-100)}
+:where(html[data-pg="encomendas__id"]) .od-tl-label{font-size:13px;font-weight:700}
+:where(html[data-pg="encomendas__id"]) .od-tl-item:not(.done):not(.current) .od-tl-label{color:var(--t4);font-weight:600}
+:where(html[data-pg="encomendas__id"]) .od-summary-row{display:flex;justify-content:space-between;font-size:13px;padding:7px 0;border-bottom:1px solid var(--brd)}
+:where(html[data-pg="encomendas__id"]) .od-summary-row:last-child{border-bottom:none}
+:where(html[data-pg="encomendas__id"]) .od-summary-row b{font-family:'Inter',sans-serif}
+:where(html[data-pg="encomendas__id"]) .hm .od-summary{margin-top:6px;padding-top:10px;border-top:1px solid var(--brd)}
+:where(html[data-pg="encomendas__id"]) .hm .od-summary-row{display:flex;justify-content:space-between;align-items:baseline;padding:3px 0;font-size:13px;color:var(--t3)}
+:where(html[data-pg="encomendas__id"]) .hm .od-summary-total{margin-top:4px;color:var(--text)}
+:where(html[data-pg="encomendas__id"]) .hm .od-summary-total b{font-size:18px;font-weight:700}
+:where(html[data-pg="encomendas__id"]) .hm .hm-addr{font-size:14px;line-height:1.5;color:var(--text)}
+:where(html[data-pg="encomendas__id"]) .hm .hm-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
