@@ -2,6 +2,10 @@ name: Corrigir CSS
 
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/corrigir-css.yml'
+      - '**.css'
 
 permissions:
   contents: write
