@@ -1,0 +1,14 @@
+/* comparar.html → <style> limitado à rota */
+:where(html[data-pg="comparar"]) .cp-wrap{overflow-x:auto;margin:0 -16px;padding:0 16px 8px;-webkit-overflow-scrolling:touch}
+:where(html[data-pg="comparar"]) .cp-grid{display:grid;gap:0;min-width:max-content;border:1px solid var(--brd);border-radius:20px;background:var(--surf);overflow:hidden}
+:where(html[data-pg="comparar"]) .cp-c{padding:10px 12px;border-bottom:1px solid var(--brd);font-size:13px;color:var(--text);min-width:148px;max-width:190px;overflow-wrap:anywhere}
+:where(html[data-pg="comparar"]) .cp-l{position:sticky;left:0;z-index:1;background:var(--surf2,var(--surf));min-width:104px;max-width:104px;font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--t3);display:flex;align-items:center}
+:where(html[data-pg="comparar"]) .cp-row--same .cp-c:not(.cp-l){color:var(--t4)}
+:where(html[data-pg="comparar"]) .cp-row--diff .cp-c:not(.cp-l){background:rgba(var(--ac-0-184-55-rgb),0.05)}
+:where(html[data-pg="comparar"]) .cp-img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:12px;background:var(--n-100);display:block}
+:where(html[data-pg="comparar"]) .cp-name{font:700 13px/1.3 var(--f-display);margin-top:8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+:where(html[data-pg="comparar"]) .cp-price{font:800 15px var(--f-display);color:var(--text)}
+:where(html[data-pg="comparar"]) .cp-best{display:inline-block;margin-top:4px;padding:2px 8px;border-radius:999px;background:var(--grn-bg);color:var(--b-700);font-size:11px;font-weight:800}
+:where(html[data-pg="comparar"]) .cp-x{position:absolute;top:6px;right:6px;width:28px;height:28px;border-radius:50%;border:0;background:rgba(10,18,14,.55);color:#fff;display:grid;place-items:center;cursor:pointer}
+:where(html[data-pg="comparar"]) .cp-imgw{position:relative}
+:where(html[data-pg="comparar"]) .cp-tools{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 2px 12px;font-size:13px;font-weight:600;color:var(--t2)}

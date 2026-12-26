@@ -1,0 +1,158 @@
+/* login.html → <style> limitado à rota */
+:where(html[data-pg="entrar"]) *,:where(html[data-pg="entrar"]) *::before,:where(html[data-pg="entrar"]) *::after{box-sizing:border-box}
+:where(html[data-pg="entrar"]) .auth-page{
+  min-height:100vh;min-height:100dvh;
+  display:flex;flex-direction:column;
+  background:var(--bg);
+  position:relative;overflow-x:hidden;isolation:isolate;
+}
+:where(html[data-pg="entrar"]) .auth-page::before{
+  content:'';position:absolute;top:-120px;left:50%;transform:translateX(-50%);
+  width:min(640px,140vw);height:420px;z-index:0;pointer-events:none;
+  background:radial-gradient(ellipse,rgba(var(--ac-0-224-67-rgb),0.16) 0%,transparent 70%);
+}
+:where(html[data-pg="entrar"]) .auth-page::after{
+  content:'';position:absolute;top:80px;right:-80px;width:min(420px,90vw);height:340px;
+  z-index:0;pointer-events:none;
+  background:radial-gradient(ellipse,rgba(245,184,0,.09) 0%,transparent 65%);
+}
+:where(html[data-pg="entrar"]) .auth-page .auth-texture{
+  position:absolute;inset:-40px -40px auto -40px;height:520px;z-index:0;
+  background-image:var(--capulana-pattern);background-size:170px;
+  opacity:.05;
+  pointer-events:none;
+}
+[data-theme=dark]:where([data-pg="entrar"]) .auth-page .auth-texture{opacity:.07}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+:where(html[data-pg="entrar"]) .auth-topbar,:where(html[data-pg="entrar"]) .auth-logo,:where(html[data-pg="entrar"]) .auth-welcome,:where(html[data-pg="entrar"]) .af-field,:where(html[data-pg="entrar"]) .af-row,:where(html[data-pg="entrar"]) .af-submit,:where(html[data-pg="entrar"]) .af-divider,:where(html[data-pg="entrar"]) .af-social,:where(html[data-pg="entrar"]) .af-foot{
+  animation:fadeUp .6s cubic-bezier(.16,.8,.3,1) both;
+}
+:where(html[data-pg="entrar"]) .auth-topbar{animation-delay:.02s}
+:where(html[data-pg="entrar"]) .auth-logo{animation-delay:.08s}
+:where(html[data-pg="entrar"]) .auth-welcome{animation-delay:.16s}
+:where(html[data-pg="entrar"]) .af-field:nth-of-type(1){animation-delay:.24s}
+:where(html[data-pg="entrar"]) .af-field:nth-of-type(2){animation-delay:.3s}
+:where(html[data-pg="entrar"]) .af-row{animation-delay:.36s}
+:where(html[data-pg="entrar"]) .af-submit{animation-delay:.42s}
+:where(html[data-pg="entrar"]) .af-divider{animation-delay:.48s}
+:where(html[data-pg="entrar"]) .af-social{animation-delay:.54s}
+:where(html[data-pg="entrar"]) .af-social button{animation:fadeUp .5s cubic-bezier(.16,.8,.3,1) both}
+:where(html[data-pg="entrar"]) .af-social button:nth-child(1){animation-delay:.58s}
+:where(html[data-pg="entrar"]) .af-social button:nth-child(2){animation-delay:.63s}
+:where(html[data-pg="entrar"]) .af-social button:nth-child(3){animation-delay:.68s}
+:where(html[data-pg="entrar"]) .af-foot{animation-delay:.74s}
+@media(prefers-reduced-motion:reduce){
+:where(html[data-pg="entrar"]) .auth-page::before,:where(html[data-pg="entrar"]) .auth-topbar,:where(html[data-pg="entrar"]) .auth-logo,:where(html[data-pg="entrar"]) .auth-logo-mark,:where(html[data-pg="entrar"]) .auth-logo-mark::after,:where(html[data-pg="entrar"]) .auth-welcome,:where(html[data-pg="entrar"]) .af-field,:where(html[data-pg="entrar"]) .af-row,:where(html[data-pg="entrar"]) .af-submit,:where(html[data-pg="entrar"]) .af-divider,:where(html[data-pg="entrar"]) .af-social,:where(html[data-pg="entrar"]) .af-social button,:where(html[data-pg="entrar"]) .af-foot{animation:none}
+}
+:where(html[data-pg="entrar"]) .auth-topbar{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:18px 22px 0;position:relative;z-index:3;
+}
+:where(html[data-pg="entrar"]) .auth-back{position:static;display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:var(--t2);text-decoration:none}
+@media (hover:hover){
+:where(html[data-pg="entrar"]) .auth-back:hover{color:var(--b-600,var(--ac-0-184-55))}
+}
+:where(html[data-pg="entrar"]) .auth-lang{
+  display:flex;align-items:center;gap:6px;
+  background:none;border:none;cursor:pointer;
+  font-family:inherit;font-size:14px;font-weight:600;color:var(--t2);
+  padding:6px 4px;
+}
+:where(html[data-pg="entrar"]) .auth-lang svg{transition:transform .18s ease}
+:where(html[data-pg="entrar"]) .auth-lang[aria-expanded="true"] svg{transform:rotate(180deg)}
+:where(html[data-pg="entrar"]) .auth-main{
+  flex:1;display:flex;flex-direction:column;align-items:center;
+  padding:8px 26px 0;position:relative;z-index:2;
+}
+:where(html[data-pg="entrar"]) .auth-card-v3{width:100%;max-width:400px;margin:0 auto;padding-bottom:28px}
+:where(html[data-pg="entrar"]) .auth-logo{display:flex;flex-direction:column;align-items:center;margin:14px 0 26px}
+:where(html[data-pg="entrar"]) .auth-logo-mark{
+  width:76px;height:76px;border-radius:22px;
+  background:linear-gradient(160deg,var(--b-500,var(--ac-0-224-67)) 0%,var(--b-700,var(--ac-22-101-52)) 100%);
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 10px 26px rgba(var(--ac-0-224-67-rgb),0.28);position:relative;margin-bottom:14px;
+  overflow:hidden;
+}
+:where(html[data-pg="entrar"]) .auth-logo-mark svg{display:block;position:relative;z-index:1}
+:where(html[data-pg="entrar"]) .auth-logo-mark::after{
+  content:'';position:absolute;inset:0;border-radius:inherit;
+  background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.35) 48%,transparent 66%);
+  background-size:220% 220%;background-position:130% 0;
+}
+:where(html[data-pg="entrar"]) .auth-logo-name{font-size:22px;font-weight:800;letter-spacing:-.01em;color:var(--text)}
+:where(html[data-pg="entrar"]) .auth-logo-name span{color:var(--b-500,var(--ac-0-224-67))}
+:where(html[data-pg="entrar"]) .auth-logo-tag{font-size:13px;color:var(--t2);font-weight:500;margin-top:2px}
+:where(html[data-pg="entrar"]) .auth-welcome{text-align:center;margin-bottom:26px}
+:where(html[data-pg="entrar"]) .auth-welcome h1{font-size:20px;font-weight:800;color:var(--text);letter-spacing:-.01em;margin-bottom:6px}
+:where(html[data-pg="entrar"]) .auth-welcome p{font-size:14px;color:var(--t2)}
+:where(html[data-pg="entrar"]) .af-field{margin-bottom:14px}
+:where(html[data-pg="entrar"]) .af-inp{position:relative;display:flex;align-items:center}
+:where(html[data-pg="entrar"]) .af-inp svg{position:absolute;left:16px;color:var(--t3);pointer-events:none;flex-shrink:0}
+:where(html[data-pg="entrar"]) .af-inp input{
+  width:100%;padding:15px 16px 15px 46px;
+  border:1.5px solid var(--brd);border-radius:16px;
+  font-family:inherit;font-size:16px;color:var(--text);
+  background:var(--surf);transition:border-color .18s ease,box-shadow .18s ease;
+  outline:none;
+}
+:where(html[data-pg="entrar"]) #lpw{padding-right:44px}
+:where(html[data-pg="entrar"]) .af-inp input::placeholder{color:var(--t3)}
+:where(html[data-pg="entrar"]) .af-inp input:focus{border-color:var(--b-500,var(--ac-0-224-67));box-shadow:0 0 0 3px rgba(var(--ac-0-224-67-rgb),0.1)}
+:where(html[data-pg="entrar"]) .af-inp .af-pw-toggle{
+  position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:none;
+  color:var(--t3);cursor:pointer;padding:7px;width:32px;height:32px;
+  display:flex;align-items:center;justify-content:center;border-radius:50%;
+  transition:color .15s ease,background .15s ease;
+}
+:where(html[data-pg="entrar"]) .af-inp .af-pw-toggle svg{stroke-width:1.75}
+@media (hover:hover){
+:where(html[data-pg="entrar"]) .af-inp .af-pw-toggle:hover{color:var(--b-600,var(--ac-0-184-55));background:var(--b-50,var(--ac-240-253-244))}
+}
+:where(html[data-pg="entrar"]) .af-inp .af-pw-toggle:active{background:var(--b-100,var(--ac-220-252-231))}
+:where(html[data-pg="entrar"]) .af-row{display:flex;justify-content:center;margin:2px 0 20px}
+:where(html[data-pg="entrar"]) .af-forgot{font-size:13px;font-weight:600;color:var(--b-600,var(--ac-0-184-55));text-decoration:none}
+@media (hover:hover){
+:where(html[data-pg="entrar"]) .af-forgot:hover{text-decoration:underline}
+}
+:where(html[data-pg="entrar"]) .af-submit{
+  width:100%;padding:16px;border-radius:16px;font-size:16px;font-weight:700;
+  background:linear-gradient(135deg,var(--b-500,var(--ac-0-224-67)) 0%,var(--b-700,var(--ac-22-101-52)) 100%);
+  color:#fff;border:none;cursor:pointer;
+  box-shadow:0 8px 22px rgba(var(--ac-0-224-67-rgb),0.32);
+  transition:transform .18s ease,box-shadow .18s ease;
+}
+@media (hover:hover){
+:where(html[data-pg="entrar"]) .af-submit:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(var(--ac-0-224-67-rgb),0.4)}
+}
+:where(html[data-pg="entrar"]) .af-submit:active{transform:scale(.98)}
+:where(html[data-pg="entrar"]) .af-submit:disabled{opacity:.6;cursor:not-allowed;transform:none;box-shadow:none}
+:where(html[data-pg="entrar"]) .af-divider{
+  display:flex;align-items:center;gap:10px;
+  margin:22px 0;color:var(--t3);font-size:13px;font-weight:500;
+}
+:where(html[data-pg="entrar"]) .af-divider::before,:where(html[data-pg="entrar"]) .af-divider::after{content:'';flex:1;height:1px;background:var(--brd)}
+:where(html[data-pg="entrar"]) .af-social{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:24px}
+:where(html[data-pg="entrar"]) .af-social button{
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  padding:12px 6px;border:1.5px solid var(--brd);border-radius:14px;
+  background:var(--surf);font-size:13px;font-weight:600;color:var(--text);
+  cursor:pointer;transition:border-color .18s ease,box-shadow .18s ease,transform .18s ease;
+}
+@media (hover:hover){
+:where(html[data-pg="entrar"]) .af-social button:hover{border-color:var(--b-300,var(--ac-134-239-172));box-shadow:0 2px 10px rgba(var(--ac-0-224-67-rgb),0.12);transform:translateY(-1px)}
+}
+:where(html[data-pg="entrar"]) .af-foot{text-align:center;font-size:14px;color:var(--t2)}
+:where(html[data-pg="entrar"]) .af-foot a{color:var(--b-600,var(--ac-0-184-55));font-weight:700;text-decoration:none}
+@media (hover:hover){
+:where(html[data-pg="entrar"]) .af-foot a:hover{text-decoration:underline}
+}
+:where(html[data-pg="entrar"]) .af-alert{
+  border-radius:12px;padding:11px 14px;margin-bottom:16px;
+  font-size:13px;font-weight:500;display:flex;align-items:flex-start;gap:8px;
+  animation:slideUp .25s ease both;
+}
+:where(html[data-pg="entrar"]) .af-alert-err{background:var(--red-bg);border:1px solid var(--r-500);color:var(--r-600)}
+:where(html[data-pg="entrar"]) .af-alert-ok{background:var(--grn-bg);border:1px solid var(--b-500);color:var(--b-700)}
+@media(max-width:380px){
+:where(html[data-pg="entrar"]) .auth-logo-mark{width:64px;height:64px;border-radius:18px}
+}
