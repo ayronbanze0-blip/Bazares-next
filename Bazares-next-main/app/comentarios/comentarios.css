@@ -1,0 +1,6 @@
+.pg-cmts{max-width:640px;margin:0 auto}
+.pg-cmts .cmts-sheet{height:auto;max-height:none;min-height:70dvh;overflow:visible;border-radius:0;box-shadow:none;animation:none}
+.pg-cmts .cmts-grab{touch-action:auto;cursor:default}
+.pg-cmts .cmts-list{overflow:visible}
+.pg-cmts .cmts-foot{position:sticky;bottom:0;background:var(--surf);padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
+.pg-cmts .cmts-close{left:12px;right:auto}
