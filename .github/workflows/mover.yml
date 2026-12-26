@@ -7,10 +7,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Mover sokofy-next para a raiz
+      - name: Mover Bazares-next-main para a raiz
         run: |
-          cp -a sokofy-next/. .
-          rm -rf sokofy-next
+          cp -a Bazares-next-main/. .
+          rm -rf Bazares-next-main
           git config user.name "github-actions"
           git config user.email "actions@github.com"
           git add -A
