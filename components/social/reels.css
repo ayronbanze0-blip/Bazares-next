@@ -1,5 +1,0 @@
-/* O vanilla move a pista por JS; aqui usa-se scroll-snap nativo. */
-body.reels-fullscreen .reel-scroll{overflow-y:auto;touch-action:pan-y;scroll-snap-type:y mandatory}
-body.reels-fullscreen .reel-slide{scroll-snap-align:start;scroll-snap-stop:always}
-.reel-actions button{color:#fff}
-.reel-actions>span,.reel-actions>span>span{display:flex!important;flex-direction:column;align-items:center}
