@@ -1,0 +1,11 @@
+/* Computador: comentários num painel lateral, a publicação fica visível */
+@media (min-width:901px){
+  .cmts-bd{align-items:stretch;justify-content:flex-end}
+  .cmts-bd .cmts-sheet{width:420px;height:100dvh;max-height:100dvh;border-radius:0}
+  .cmts-bd .cmts-drag{display:none}
+}
+/* Telemóvel deitado: folhas a toda a altura */
+@media (max-height:480px) and (orientation:landscape){
+  .cmts-bd .cmts-sheet{height:100dvh;max-height:100dvh;border-radius:0}
+  .cmts-quick{display:none}
+}
