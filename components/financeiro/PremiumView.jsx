@@ -28,14 +28,15 @@ export default function PremiumView() {
     if (vivo.current && !parar.current) { setSub(null); setErro('Sem confirmação do operador. Se já pagou, a conta ativa-se sozinha quando chegar.'); }
   }
   async function correr(fn) { if (ocupado) return; setOcupado(true); setErro(''); setMsg(''); try { await fn(); } catch (e) { setErro(e?.message || 'Não foi possível concluir.'); } setOcupado(false); }
-  const assinar = async (ev) => { ev.preventDefault(); if (!metodoDe(tel)) return setErro('Use um número M-Pesa (84/85) ou e-Mola (86/87).'); if (!await perguntar(`Pagar ${mt(s.price)} pela Conta Premium?`)) return; correr(async () => { const r = await request('POST', '/premium/subscribe', { body: { msisdn: digitos(tel) } }); setSub(r?.data?.id || true); setMsg(r?.message || 'Pedido enviado para o telemóvel.'); esperar(); }); };
+  const [anual, setAnual] = useState(false);
+  const assinar = async (ev) => { ev.preventDefault(); if (!metodoDe(tel)) return setErro('Use um número M-Pesa (84/85) ou e-Mola (86/87).'); if (!await perguntar(`Pagar ${mt(anual ? s.annualPrice : s.price)} pela Conta Premium (${anual ? '1 ano' : '1 mês'})?`)) return; correr(async () => { const r = await request('POST', '/premium/subscribe', { body: { plan: anual ? 'anual' : 'mensal', msisdn: digitos(tel) } }); setSub(r?.data?.id || true); setMsg(r?.message || 'Pedido enviado para o telemóvel.'); esperar(); }); };
   const cancelar = () => correr(async () => { if (typeof sub === 'string') await request('POST', `/premium/subscriptions/${encodeURIComponent(sub)}/cancel`); parar.current = true; setSub(null); setMsg('Pedido cancelado.'); });
   const resgatar = (ev) => { ev.preventDefault(); if (!cod.trim()) return; correr(async () => { const r = await request('POST', '/premium/redeem', { body: { code: cod.trim() } }); setCod(''); setMsg(r?.message || 'Código resgatado!'); await ler(); }); };
   if (!s) return <div id="view" className="pg-body hm"><div className="loading-state-lg"><span className="spinner spinner-dark" /></div></div>;
   const ativo = !!s.isPremium, taxa = s.feeRate === 0 ? '0%' : `${s.feeRate ?? 0}%`;
   const B = [
     'Selo Premium visível no seu perfil e bazar', 'Produtos e bazar em destaque no topo da pesquisa',
-    s.feeRate === 0 ? 'Isenção total da taxa de comissão (0%)' : `Taxa de comissão reduzida para ${s.feeRate ?? 0}%`,
+    s.feeRate === 0 ? 'Isenção total da taxa de comissão (0%)' : `Comissão por venda: ${s.feeRate ?? 2}%`,
     'Dashboard de analytics avançado (vendas por dia, top produtos)', 'Banner promocional personalizado no seu bazar', 'Selo de Loja Verificada atribuído automaticamente',
     '"Destaque do dia" — fixe 1 produto no topo do bazar por 24h', 'Botão de contacto directo por WhatsApp na página do bazar', 'Exportação de relatórios de vendas e inventário em CSV',
     'Respostas rápidas personalizadas no chat', 'Assistente de IA: geração de descrições de produtos', 'Melhorador de fotografias com IA', 'Assistente de preços com IA', 'Assistente de atendimento ao cliente com IA no chat',
@@ -50,7 +51,7 @@ export default function PremiumView() {
         <section className="pm2-hero">
           <span className="pm2-pill"><Icone n="check" s={13} w={2.4} /> {ativo ? 'Conta ativa' : 'Premium'}</span>
           <h1>{ativo ? 'A sua conta Premium está ativa' : 'Venda mais, pague menos'}</h1>
-          <p>{ativo ? `Válida até ${dataLonga(s.premiumExpiresAt)}. Obrigado por apoiar a plataforma.` : 'Selo de confiança, destaque na pesquisa e comissão a 0%, por um valor fixo mensal.'}</p>
+          <p>{ativo ? `Válida até ${dataLonga(s.premiumExpiresAt)}. Obrigado por apoiar a plataforma.` : 'Selo de confiança, destaque na pesquisa e ferramentas de vendedor, por um valor fixo mensal.'}</p>
           {!ativo && <div className="pm2-price"><b>{mt(s.price ?? 2499)}</b><span>por mês</span></div>}
           <div className="pm2-cta">
             {sub ? <><span className="pm2-btn pm2-btn--ghost" role="status" aria-live="polite">A aguardar confirmação no telemóvel…</span>{typeof sub === 'string' && <button type="button" className="pm2-btn pm2-btn--ghost" disabled={ocupado} onClick={cancelar}>Cancelar pedido</button>}</>
@@ -70,10 +71,11 @@ export default function PremiumView() {
       {ativo && user?.bazar ? <PremiumAnalytics /> : null}
 
       {modal === 'pagar' && (
-        <Camada fechar={fecharModal} titulo={`${ativo ? 'Renovar' : 'Assinar'} Conta Premium`} sub={`${mt(s.price ?? 2499)} / mês via M-Pesa ou e-Mola`}>
+        <Camada fechar={fecharModal} titulo={`${ativo ? 'Renovar' : 'Assinar'} Conta Premium`} sub={anual ? `${mt(s.annualPrice)} / ano via M-Pesa ou e-Mola` : `${mt(s.price ?? 2499)} / mês via M-Pesa ou e-Mola`}>
           <form onSubmit={async (e) => { e.preventDefault(); const ok = metodoDe(tel); if (!ok) return setErro('Use um número M-Pesa (84/85) ou e-Mola (86/87).'); await assinar(e); setModal(''); }}>
             <Erro t={erro} />
             <p style={{ fontSize: 13, color: 'var(--t2)', lineHeight: 1.75, marginBottom: 16 }}>Confirme o seu número abaixo e enviamos um pedido de pagamento directamente para o seu telemóvel. Basta introduzir o seu PIN pessoal para activar a Conta Premium por 30 dias.</p>
+            {s.annualPrice > 0 && <label className="fg"><input type="checkbox" checked={anual} onChange={(e) => setAnual(e.target.checked)} /> Plano anual: {mt(s.annualPrice)} (2 meses grátis)</label>}
             <div className="fg"><label htmlFor="prem-msisdn">Número de telefone *</label><input id="prem-msisdn" inputMode="tel" placeholder="84xxxxxxx ou 86xxxxxxx" value={tel} onChange={(e) => setTel(e.target.value)} /></div>
             <button className="btn btn-terra btn-block" type="submit" disabled={ocupado}><Icone n="wallet" s={18} w={2} /> Confirmar e enviar pedido</button>
             <p style={{ fontSize: 11, color: 'var(--t4)', textAlign: 'center', marginTop: 10 }}>Pagamento processado com segurança. O Sokofy nunca vê nem guarda o seu PIN.</p>
