@@ -1,0 +1,98 @@
+/* Copiado do <style> de register.html (www, ronda 208c), com prefixo .pg-reg. */
+.pg-reg *,.pg-reg *::before,.pg-reg *::after{box-sizing:border-box}
+.pg-reg .auth-page{
+  min-height:100vh;min-height:100dvh;
+  display:flex;flex-direction:column;
+  background:var(--bg);
+  position:relative;overflow-x:hidden;isolation:isolate;
+}
+.pg-reg .auth-page::before{
+  content:'';position:absolute;top:-120px;left:50%;transform:translateX(-50%);
+  width:min(640px,140vw);height:420px;z-index:0;pointer-events:none;
+  background:radial-gradient(ellipse,rgba(var(--ac-0-224-67-rgb),0.16) 0%,transparent 70%);
+}
+.pg-reg .auth-page .auth-texture{
+  position:absolute;inset:-40px -40px auto -40px;height:520px;z-index:0;
+  background-image:var(--capulana-pattern);background-size:170px;
+  opacity:.05;
+  pointer-events:none;
+}
+.pg-reg [data-theme=dark] .auth-page .auth-texture{opacity:.07}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.pg-reg .auth-topbar,.pg-reg .auth-logo,.pg-reg .auth-welcome,.pg-reg .af-field,.pg-reg .af-row2,.pg-reg .af-submit,.pg-reg .af-foot{
+  animation:fadeUp .6s cubic-bezier(.16,.8,.3,1) both;
+}
+.pg-reg .auth-topbar{animation-delay:.02s}
+.pg-reg .auth-logo{animation-delay:.08s}
+.pg-reg .auth-welcome{animation-delay:.16s}
+.pg-reg .af-field:nth-of-type(1){animation-delay:.22s}
+.pg-reg .af-field:nth-of-type(2){animation-delay:.27s}
+.pg-reg .af-row2{animation-delay:.32s}
+.pg-reg .af-field.af-invite{animation-delay:.42s}
+.pg-reg .af-submit{animation-delay:.48s}
+.pg-reg .af-foot{animation-delay:.56s}
+@media(prefers-reduced-motion:reduce){.pg-reg .auth-page::before,.pg-reg .auth-topbar,.pg-reg .auth-logo,.pg-reg .auth-logo-mark,.pg-reg .auth-logo-mark::after,.pg-reg .auth-welcome,.pg-reg .af-field,.pg-reg .af-row2,.pg-reg .af-submit,.pg-reg .af-foot{animation:none}}
+.pg-reg .auth-topbar{display:flex;align-items:center;padding:18px 22px 0;position:relative;z-index:3}
+.pg-reg .auth-back{position:static;display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:var(--t2);text-decoration:none}
+@media (hover:hover){.pg-reg .auth-back:hover{color:var(--b-600,var(--ac-0-184-55))}}
+.pg-reg .auth-main{flex:1;display:flex;flex-direction:column;align-items:center;padding:8px 26px 0;position:relative;z-index:2}
+.pg-reg .auth-card-v3{width:100%;max-width:400px;margin:0 auto;padding-bottom:28px}
+.pg-reg .auth-logo{display:flex;flex-direction:column;align-items:center;margin:14px 0 22px}
+.pg-reg .auth-logo-mark{
+  width:76px;height:76px;border-radius:22px;
+  background:linear-gradient(160deg,var(--b-500,var(--ac-0-224-67)) 0%,var(--b-700,var(--ac-22-101-52)) 100%);
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 10px 26px rgba(var(--ac-0-224-67-rgb),0.28);position:relative;margin-bottom:14px;
+  overflow:hidden;
+}
+.pg-reg .auth-logo-mark svg{display:block;position:relative;z-index:1}
+.pg-reg .auth-logo-mark::after{
+  content:'';position:absolute;inset:0;border-radius:inherit;
+  background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.35) 48%,transparent 66%);
+  background-size:220% 220%;background-position:130% 0;
+}
+.pg-reg .auth-logo-name{font-size:22px;font-weight:800;letter-spacing:-.01em;color:var(--text)}
+.pg-reg .auth-logo-name span{color:var(--b-500,var(--ac-0-224-67))}
+.pg-reg .auth-logo-tag{font-size:13px;color:var(--t2);font-weight:500;margin-top:2px}
+.pg-reg .auth-welcome{text-align:center;margin-bottom:24px}
+.pg-reg .auth-welcome h1{font-size:20px;font-weight:800;color:var(--text);letter-spacing:-.01em;margin-bottom:6px}
+.pg-reg .auth-welcome p{font-size:14px;color:var(--t2)}
+.pg-reg .af-field{margin-bottom:14px}
+.pg-reg .af-field label{display:block;font-size:13px;font-weight:700;color:var(--t2);margin-bottom:6px}
+.pg-reg .af-inp{position:relative;display:flex;align-items:center}
+.pg-reg .af-inp svg{position:absolute;left:16px;color:var(--t3);pointer-events:none;flex-shrink:0}
+.pg-reg .af-inp input{
+  width:100%;padding:15px 16px 15px 46px;
+  border:1.5px solid var(--brd);border-radius:16px;
+  font-family:inherit;font-size:16px;color:var(--text);
+  background:var(--surf);transition:border-color .18s ease,box-shadow .18s ease;
+  outline:none;
+}
+.pg-reg .af-inp input::placeholder{color:var(--t3)}
+.pg-reg .af-inp input:focus{border-color:var(--b-500,var(--ac-0-224-67));box-shadow:0 0 0 3px rgba(var(--ac-0-224-67-rgb),0.1)}
+.pg-reg .af-inp .pw-eye{position:absolute;right:6px;left:auto}
+.pg-reg .af-inp input.pw-has-eye{padding-right:46px}
+.pg-reg .af-row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-bottom:14px}
+.pg-reg .af-row2 .af-field{margin-bottom:0}
+.pg-reg .af-invite .af-inp input{padding-left:16px}
+.pg-reg .af-submit{
+  width:100%;padding:16px;border-radius:16px;font-size:16px;font-weight:700;
+  background:linear-gradient(135deg,var(--b-500,var(--ac-0-224-67)) 0%,var(--b-700,var(--ac-22-101-52)) 100%);
+  color:#fff;border:none;cursor:pointer;
+  box-shadow:0 8px 22px rgba(var(--ac-0-224-67-rgb),0.32);
+  transition:transform .18s ease,box-shadow .18s ease;
+  animation:fadeUp .6s cubic-bezier(.16,.8,.3,1) both;
+  margin-top:4px;
+}
+@media (hover:hover){.pg-reg .af-submit:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(var(--ac-0-224-67-rgb),0.4)}}
+.pg-reg .af-submit:active{transform:scale(.98)}
+.pg-reg .af-submit:disabled{opacity:.6;cursor:not-allowed;transform:none;box-shadow:none}
+.pg-reg .af-legal{font-size:12px;color:var(--t3);text-align:center;margin-top:14px;line-height:1.6}
+.pg-reg .af-legal a{color:var(--b-600,var(--ac-0-184-55));font-weight:600}
+.pg-reg .af-foot{text-align:center;font-size:14px;color:var(--t2);margin-top:20px}
+.pg-reg .af-foot a{color:var(--b-600,var(--ac-0-184-55));font-weight:700;text-decoration:none}
+@media (hover:hover){.pg-reg .af-foot a:hover{text-decoration:underline}}
+@media(max-width:380px){.pg-reg .auth-logo-mark{width:64px;height:64px;border-radius:18px}
+.pg-reg .af-row2{grid-template-columns:minmax(0,1fr)}}
+.pg-reg .af-row2{grid-template-columns:minmax(0,1fr);gap:0}
+.pg-reg .af-row2 .af-field{margin-bottom:14px}
