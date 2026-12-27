@@ -31,7 +31,7 @@ export default function FeedParaTi({ aba: abaExt, semAbas = false }) {
   const [mais, setMais] = useState(false);
   const [estado, setEstado] = useState('a-carregar');
   const [erro, setErro] = useState('');
-  const servicos = useServicosNoFeed(pronto && aba === 'foryou', logado);
+  const servicos = useServicosNoFeed(false, logado) /* TESTE: cartões desligados para isolar o erro do Para si */;
   const vistos = useRef(new Set()), ocupado = useRef(false), fim = useRef(null);
 
   const carregar = useCallback(async (nova, cur) => {
