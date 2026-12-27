@@ -1,0 +1,6 @@
+.barra { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 10px; }
+.barra > a { flex: 0 0 auto; }
+@media (min-width: 1400px) {
+  .barra { position: fixed; top: 96px; left: 16px; width: 180px; max-height: calc(100dvh - 120px); flex-direction: column; overflow: hidden auto; }
+  .barra > a { justify-content: flex-start; }
+}
