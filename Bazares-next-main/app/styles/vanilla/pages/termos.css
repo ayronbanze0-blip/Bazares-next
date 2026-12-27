@@ -1,0 +1,7 @@
+/* terms.html → <style> limitado à rota */
+:where(html[data-pg="termos"]) .legal-doc{max-width:760px;margin:0 auto}
+:where(html[data-pg="termos"]) .legal-doc h2{font-size:15px;margin:0;display:flex;align-items:center;gap:10px}
+:where(html[data-pg="termos"]) .legal-doc h2 .n{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:8px;background:var(--b-100);color:var(--b-600);font-size:11px;font-weight:800;flex-shrink:0}
+:where(html[data-pg="termos"]) .legal-doc p,:where(html[data-pg="termos"]) .legal-doc li{font-size:14px;line-height:1.7;color:var(--t2)}
+:where(html[data-pg="termos"]) .legal-doc ul{margin:6px 0 6px 18px;display:flex;flex-direction:column;gap:4px}
+:where(html[data-pg="termos"]) .legal-doc .updated{font-size:12px;color:var(--t4);margin-bottom:4px}

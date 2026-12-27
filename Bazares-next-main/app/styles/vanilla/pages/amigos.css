@@ -1,0 +1,42 @@
+/* amigos.html → <style> limitado à rota */
+:where(html[data-pg="amigos"]) .fr-search{margin:0 0 14px}
+:where(html[data-pg="amigos"]) .fr-search input{width:100%;height:var(--input-h,48px);border:1.5px solid var(--brd);border-radius:var(--r);background:var(--surf);color:var(--text);padding:0 14px;font-size:var(--fs-body,15px)}
+:where(html[data-pg="amigos"]) .fr-tabs{display:flex;gap:20px;overflow-x:auto;border-bottom:1px solid var(--brd);margin:0 0 14px}
+:where(html[data-pg="amigos"]) .fr-tab{background:none;border:0;padding:10px 0;font:inherit;font-weight:600;color:var(--t3);white-space:nowrap;border-bottom:2px solid transparent;cursor:pointer}
+:where(html[data-pg="amigos"]) .fr-tab.on{color:var(--text);border-bottom-color:var(--b-600,var(--grn))}
+:where(html[data-pg="amigos"]) .fr-tab small{margin-left:6px;font-size:12px;color:var(--t3);font-weight:600}
+:where(html[data-pg="amigos"]) .fr-tab small.hot{background:var(--b-600,var(--grn));color:#fff;border-radius:999px;padding:1px 7px}
+:where(html[data-pg="amigos"]) .fr-sub{display:flex;gap:8px;margin:0 0 12px}
+:where(html[data-pg="amigos"]) .fr-chip{border:1.5px solid var(--brd);background:var(--surf);color:var(--t2);border-radius:999px;padding:6px 14px;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+:where(html[data-pg="amigos"]) .fr-chip.on{background:var(--b-50);border-color:var(--b-600,var(--grn));color:var(--b-700,var(--text))}
+:where(html[data-pg="amigos"]) .fr-list{display:flex;flex-direction:column;gap:10px}
+:where(html[data-pg="amigos"]) .fr-row{display:flex;align-items:center;gap:12px;background:var(--surf);border:1px solid var(--brd);border-radius:var(--r);padding:12px}
+:where(html[data-pg="amigos"]) .fr-who{display:flex;align-items:center;gap:12px;min-width:0;flex:1;cursor:pointer}
+:where(html[data-pg="amigos"]) .fr-txt{min-width:0}
+:where(html[data-pg="amigos"]) .fr-name{font-weight:700;color:var(--text);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;line-height:1.25}
+:where(html[data-pg="amigos"]) .fr-sub2{font-size:13px;color:var(--t3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+:where(html[data-pg="amigos"]) .fr-badge{display:inline-block;vertical-align:1px;margin-left:5px;font-size:11px;font-weight:700;line-height:1;padding:2px 6px;border-radius:999px;background:var(--b-50);color:var(--b-700,var(--text))}
+:where(html[data-pg="amigos"]) .fr-badge.pr{background:#FFF4D6;color:#8A5A00}
+:where(html[data-pg="amigos"]) .fr-shop{display:inline-block;max-width:100%;margin-top:4px;font-size:12px;font-weight:600;color:var(--b-700,var(--text));background:var(--b-50);border-radius:999px;padding:2px 9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+:where(html[data-pg="amigos"]) .fr-row{transition:background-color .15s,transform .12s}
+:where(html[data-pg="amigos"]) .fr-row:has(.fr-who[onclick]):active{background:var(--b-50);transform:scale(.995)}
+:where(html[data-pg="amigos"]) .fr-who:focus-visible{outline:2px solid var(--b-600,var(--grn));outline-offset:3px;border-radius:10px}
+:where(html[data-pg="amigos"]) .fr-act{display:flex;gap:6px;flex-shrink:0}
+:where(html[data-pg="amigos"]) .fr-note{font-size:13px;color:var(--t3);margin:0 0 10px}
+@media (max-width:420px){
+:where(html[data-pg="amigos"]) .fr-row{flex-wrap:wrap}
+:where(html[data-pg="amigos"]) .fr-act{width:100%}
+:where(html[data-pg="amigos"]) .fr-act .btn{flex:1}
+}
+:where(html[data-pg="amigos"]) .fr-row.big{align-items:flex-start;flex-wrap:wrap;padding:14px;gap:12px 14px;border-radius:16px}
+:where(html[data-pg="amigos"]) .fr-row.big .fr-who{align-items:flex-start}
+:where(html[data-pg="amigos"]) .fr-row.big .fr-name{font-size:16px}
+:where(html[data-pg="amigos"]) .fr-row.big .fr-act{width:100%}
+:where(html[data-pg="amigos"]) .fr-row.big .fr-act .btn{flex:1;justify-content:center;min-height:42px;border-radius:10px;font-weight:700}
+:where(html[data-pg="amigos"]) .fr-when{font-size:12px;color:var(--t4);margin-top:3px}
+:where(html[data-pg="amigos"]) .fr-hd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 2px 12px}
+:where(html[data-pg="amigos"]) .fr-hd h2{font:800 18px var(--f-display);margin:0;color:var(--text)}
+:where(html[data-pg="amigos"]) .fr-hd small{font:600 13px var(--f-body);color:var(--t3)}
+:where(html[data-pg="amigos"]) .fr-more{width:42px;min-width:42px;padding:0!important;justify-content:center}
+:where(html[data-pg="amigos"]) .fr-menu{display:flex;flex-direction:column;gap:6px}
+:where(html[data-pg="amigos"]) .fr-menu .cs-item{padding:13px;display:flex;align-items:center;gap:12px;font-weight:600}
