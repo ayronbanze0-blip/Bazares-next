@@ -1,4 +1,6 @@
 'use client';
+import CampoData from '@/components/ui/CampoData';
+import { pedePremium } from '@/lib/premium';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
@@ -21,7 +23,6 @@ const emPromo = (p) => !!(p.onSale || p.promotion);
 const fixado = (p) => !!(p.featured && p.featuredUntil && new Date(p.featuredUntil) > new Date());
 const casa = (p, f) => f === 'paused' ? p.active === false : f === 'out' ? p.active !== false && Number(p.stock) <= 0 : f === 'live' ? p.active !== false && Number(p.stock) > 0 : f === 'promo' ? emPromo(p) : true;
 const base = (p) => (p.onSale && p.originalPrice ? Number(p.originalPrice) : Number(p.price));
-const premiumErro = (e) => { const m = e?.message || ''; return m.includes('Premium') && m.includes('exclusiv'); };
 const hojeISO = () => new Date().toISOString().slice(0, 10);
 
 const Folha = ({ titulo, fechar, children }) => <Camada variante="sheet" titulo={titulo} fechar={fechar}>{children}</Camada>;
@@ -60,7 +61,7 @@ function Promocao({ p, fechar, aoGuardar }) {
       <div className="fg"><label htmlFor="pr-sale">Preço promocional (MT) *</label><input id="pr-sale" className="input" type="number" inputMode="decimal" min="0" step="0.01" value={venda} onChange={(e) => setVenda(e.target.value)} placeholder={`Ex: ${Math.max(1, Math.round(b * 0.8))}`} /></div>
       <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginBottom: 8 }}>{(Mente.promocao.sugestoes(b) || []).map((x) => <button key={x.pct} type="button" className="chip" style={{ cursor: 'pointer' }} onClick={() => setVenda(String(x.valor))}>-{x.pct}%</button>)}</div>
       <div id="pr-prev" className="u-caption u-mb-10" style={{ minHeight: 18, color: cor }} aria-live="polite">{msg}</div>
-      <div className="fg"><label htmlFor="pr-end">Termina em *</label><input id="pr-end" className="input" type="date" min={hojeISO()} value={fim} onChange={(e) => setFim(e.target.value)} /></div>
+      <div className="fg"><label htmlFor="pr-end">Termina em *</label><CampoData id="pr-end" min={hojeISO()} value={fim} onChange={setFim} /></div>
       <div className="fg"><label htmlFor="pr-label">Etiqueta <span style={{ fontWeight: 400, color: 'var(--t4)' }}>(opcional)</span></label><input id="pr-label" className="input" maxLength={30} placeholder="Ex: Black Friday" value={etiqueta} onChange={(e) => setEtiqueta(e.target.value)} /></div>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 9, marginTop: 6 }}>
         <button type="button" className="btn btn-primary btn-block" onClick={guardar} disabled={busy}>{activa ? 'Actualizar promoção' : 'Activar promoção'}</button>
@@ -98,7 +99,7 @@ export default function MeusProdutosView({ pagina = 1 }) {
   useEffect(() => { carregar(); }, [carregar]);
   useEffect(() => { try { setDica(localStorage.getItem('bz_tip_photos_dismissed') !== '1'); } catch {} return () => Object.values(timers.current).forEach(clearTimeout); }, []);
 
-  const acao = async (fn, ok) => { setErro(''); try { await fn(); if (ok) avisar(ok, 'ok'); await carregar(); } catch (e) { if (premiumErro(e)) setErro(e.message + ' Veja o Premium para activar.'); else setErro(e?.message || 'Não foi possível concluir.'); } };
+  const acao = async (fn, ok) => { setErro(''); try { await fn(); if (ok) avisar(ok, 'ok'); await carregar(); } catch (e) { if (pedePremium(e)) setErro(e.message + ' Veja o Premium para activar.'); else setErro(e?.message || 'Não foi possível concluir.'); } };
   const toggleStock = (p) => acao(() => request('PATCH', `/products/${encodeURIComponent(p.id)}/stock`, { body: {} }), p.stock > 0 ? 'Marcado como esgotado.' : 'Marcado como disponível.');
   const alternar = (p) => acao(() => request('PATCH', `/products/${encodeURIComponent(p.id)}/toggle`, { body: {} }));
   const destacar = (p) => acao(() => (fixado(p) ? request('DELETE', `/products/${encodeURIComponent(p.id)}/pin`) : request('POST', `/products/${encodeURIComponent(p.id)}/pin`, { body: {} })), fixado(p) ? 'Destaque removido.' : 'Produto destacado por 24h.');
@@ -220,6 +221,7 @@ export default function MeusProdutosView({ pagina = 1 }) {
           <button type="button" className="btn btn-ghost btn-block" onClick={() => { const p = menu; setMenu(null); setStock(p); }}><Icone n="box" s={17} w={1.8} /> Alterar stock</button>
           <button type="button" className="btn btn-ghost btn-block" onClick={() => { const p = menu; setMenu(null); toggleStock(p); }}><Icone n={menu.stock > 0 ? 'box' : 'check'} s={17} w={1.8} /> Marcar como {menu.stock > 0 ? 'esgotado' : 'disponível'}</button>
           <button type="button" className="btn btn-ghost btn-block" onClick={() => { const p = menu; setMenu(null); setPromo(p); }}><Icone n="percent" s={17} w={1.8} /> {emPromo(menu) ? 'Gerir promoção' : 'Pôr em promoção'}</button>
+          {[[1, 50], [3, 120], [7, 250]].map(([days, preco]) => <button key={days} type="button" className="btn btn-ghost btn-block" onClick={async () => { const p = menu; setMenu(null); if (!window.confirm(`Promover "${p.name}" por ${days} dia(s)? ${days === 1 ? `Custa ${preco} MT da carteira (grátis se tiveres promoções Pro).` : `Saem ${preco} MT da carteira.`}`)) return; acao(() => request('POST', '/boosts', { body: { productId: p.id, days, pedidoId: String(Date.now()) } }), 'Promoção paga activada.'); }}><Icone n="sparkle" s={17} w={1.8} /> Promover {days} dia(s): {preco} MT</button>)}
           {user?.isPremium && <button type="button" className="btn btn-ghost btn-block" onClick={() => { const p = menu; setMenu(null); destacar(p); }}><Icone n="sparkle" s={17} w={1.8} /> {fixado(menu) ? 'Remover destaque' : 'Destacar por 24h'}</button>}
           <button type="button" className="btn btn-ghost btn-block" onClick={() => { const p = menu; setMenu(null); alternar(p); }}>{menu.active === false ? 'Mostrar na loja' : 'Ocultar da loja'}</button>
           <button type="button" className="btn btn-danger btn-block" onClick={() => { const p = menu; setMenu(null); apagar([p]); }}><Icone n="close" s={17} w={2} /> Eliminar</button>
