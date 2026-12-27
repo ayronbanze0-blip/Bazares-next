@@ -31,7 +31,7 @@ export default function ProductCard({ p }) {
         {(disc || p.featured || premium) && (
           <div className="p-badges">
             {disc ? <span className="p-badge p-badge-disc">-{disc}%</span> : null}
-            {p.featured ? <span className="p-badge p-badge-feat">Destaque</span> : null}
+            {p.featured ? <span className="p-badge p-badge-feat">Patrocinado</span> : null}
             {premium ? <span className="p-badge p-badge-premium">Produto Premium</span> : null}
           </div>
         )}
