@@ -1,0 +1,32 @@
+/* Refino visual: controlos mais baixos, cantos discretos, sem sombras. Carregado por último. */
+html body .btn{min-height:36px;border-radius:8px;font-size:13.5px;font-weight:600;padding-top:0;padding-bottom:0;box-shadow:none}
+html body .btn-sm{min-height:32px;font-size:13px;padding-left:12px;padding-right:12px}
+html body .btn-xs{min-height:28px;font-size:12px}
+html body .btn-lg,html body .btn-primary.btn-block{min-height:42px;font-size:14px}
+html body .btn-primary,html body .pg-ps .ps-acts .btn-primary{background:var(--b-600);color:#fff!important;border-color:transparent;box-shadow:none}
+html body .btn-ghost{background:var(--surf2);border:1px solid transparent;color:var(--text)}
+
+/* Cartões: contorno fino em vez de blocos. */
+html body :is(.card,.hm-card,.st-card,.sv-card,.mk-caixa,.mk-lista,.mk-metrica,.mk-curso,.mk-opcao,.mk-aviso){border-radius:10px;box-shadow:none}
+html body :is(.sv-card,.mk-caixa){padding:11px 12px}
+html body .st-row{min-height:46px;padding-top:8px;padding-bottom:8px}
+
+/* Chips, pílulas e campos. */
+html body :is(.mk-pilula,.mk-chips button,.sv-chips button){min-height:30px;border-radius:8px;font-weight:600}
+html body .mk .mk-btn{min-height:38px;border-radius:8px;font-weight:600}
+html body .mk .mk-mini{min-height:30px}
+html body .mk-ico{width:40px;height:40px;border-radius:10px}
+html body :is(.mk-caixinha,.mk-procura,.fg input,.fg select,.fg textarea){border-radius:8px}
+
+/* Perfil e pessoa. */
+html body .pg-ps .ps-cover{border-radius:0;box-shadow:none}
+html body .pg-ps .ps-acts{gap:6px;margin-top:10px;flex-wrap:wrap}
+html body .pg-ps .ps-acts .btn{flex:1 1 0;min-width:max-content;min-height:36px;border-radius:8px;font-size:13px;font-weight:600;box-shadow:none;justify-content:center}
+html body .pg-ps .ps-acts .btn.ps-so-icone{flex:0 0 40px;min-width:40px;padding:0}
+html body .pg-ps .ps-tabs{gap:0;margin:12px 0 8px;padding:0;border-radius:0;background:none;border-bottom:1px solid var(--brd)}
+html body .pg-ps .ps-tab{min-height:38px;border-radius:0;border-bottom:2px solid transparent;background:none;box-shadow:none;font-weight:600}
+html body .pg-ps .ps-tab.on{border-bottom-color:var(--b-500);color:var(--b-600)}
+html body .pg-ps :is(.ps-box,.ps-post){margin:0 0 8px;border-width:1px 0;border-radius:0;box-shadow:none}
+html body .pg-ps .ps-comp-pill{padding:7px 14px}
+html body .pg-ps .ps-tabs{margin-left:0;margin-right:0;padding:0 8px}
+html body .pg-ps .ps-tabs .ps-tab{border-width:0 0 2px;padding:0 4px;box-shadow:none}

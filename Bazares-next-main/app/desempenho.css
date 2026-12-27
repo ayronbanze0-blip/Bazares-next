@@ -1,0 +1,3 @@
+/* Feed longo: o browser salta o layout e a pintura dos cartões fora do ecrã (equivalente moderno do virtual-feed do vanilla,
+   sem remover nós nem perder o estado de gosto/comentários). O tamanho reservado evita saltos na barra de scroll. */
+.nx-feed-item{content-visibility:auto;contain-intrinsic-size:auto 420px}
