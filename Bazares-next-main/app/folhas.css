@@ -1,0 +1,80 @@
+/* Folhas cheias em cadeia (Sokofy Business): sobem até ao topo e abrem umas dentro das outras. */
+html body .sheet-panel.mdl.sheet-panel--cheia{height:100dvh;max-height:100dvh;border-radius:0;border:0;max-width:640px;background:var(--surf)}
+html body .sheet-panel--cheia .sheet-drag-handle{display:none}
+html body .sheet-panel--cheia .modal-hd{padding:calc(10px + env(safe-area-inset-top,0px)) 12px 10px;border-bottom:1px solid var(--brd);margin:0;gap:10px}
+html body .sheet-panel--cheia .modal-hd h3{flex:1;font-size:17px}
+html body .sheet-panel--cheia .modal-hd h3::before{display:none}
+html body .sheet-panel--cheia .modal-voltar{margin:0}
+html body .sheet-panel--cheia .mdl-body{padding:14px 16px calc(28px + env(safe-area-inset-bottom,0px))}
+@media (min-width:768px){html body .sheet-bd:has(.sheet-panel--cheia){padding:0}}
+
+.fl-grupo{margin:0 0 18px}
+.fl-grupo>h4{margin:0 0 6px;font-size:13px;font-weight:700;color:var(--t2)}
+.fl-lista{border:1px solid var(--brd);border-radius:10px;background:var(--surf);overflow:hidden}
+.fl-item{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:10px 12px;border:0;background:none;color:var(--text);text-align:left;text-decoration:none;font:inherit;cursor:pointer}
+.fl-item+.fl-item{border-top:1px solid var(--brd)}
+div.fl-item{cursor:default}
+@media (hover:hover){button.fl-item:hover,a.fl-item:hover{background:var(--surf2)}}
+.fl-ico{width:34px;height:34px;flex:none;display:grid;place-items:center;border-radius:8px;background:var(--surf2);color:var(--b-600)}
+.fl-ico img{width:100%;height:100%;object-fit:cover;border-radius:8px}
+.fl-txt{flex:1;min-width:0;display:flex;flex-direction:column}
+.fl-txt b{font-size:14px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fl-txt small{font-size:12px;color:var(--t2);line-height:1.35}
+.fl-v{font-size:13px;font-weight:700;white-space:nowrap}
+.fl-item>svg{color:var(--t3);flex:none}
+.fl-nums{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-bottom:18px}
+.fl-num{border:1px solid var(--brd);border-radius:10px;padding:10px 12px;min-width:0}
+.fl-num b{display:block;font-size:18px;overflow-wrap:anywhere}
+.fl-num span{font-size:12px;color:var(--t2)}
+.fl-num:last-child:nth-child(odd){grid-column:1/-1}
+.fl-texto{font-size:14px;line-height:1.5;color:var(--t2);margin:0 0 14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.fl-vazio{font-size:13px;color:var(--t2);text-align:center;padding:24px 8px;margin:0}
+.fl-botoes{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.fl-botoes>.btn{flex:1;min-width:130px;justify-content:center}
+.fl-chips{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px;scrollbar-width:none}
+.fl-chips button{flex:none;border:1px solid var(--brd);background:var(--surf);color:var(--t2);border-radius:8px;padding:6px 12px;font-size:13px;font-weight:600}
+.fl-chips button[aria-pressed="true"]{background:var(--b-600);border-color:var(--b-600);color:#fff}
+.fl-campo{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;margin-bottom:12px}
+.fl-campo input,.fl-campo select{height:40px;border:1px solid var(--brd);border-radius:8px;padding:0 10px;background:var(--surf);color:var(--text);font-size:15px;width:100%}
+.fl-barra{height:6px;border-radius:3px;background:var(--surf2);overflow:hidden;margin:0 0 14px}
+.fl-barra i{display:block;height:100%;background:var(--b-600)}
+.fl-hub{max-width:640px;margin:0 auto}
+
+/* Páginas abertas como folha: a folha já dá título e margens. */
+.fl-rota .pg-body{padding:0;margin:0 auto;min-height:0}
+.fl-rota .pg-body>h1.nx-h{display:none}
+
+/* Refino das folhas: mesmos tokens da identidade (--surf, --brd, --b-600). */
+.fl-accao{position:fixed;right:12px;top:calc(64px + env(safe-area-inset-top,0px));z-index:100001;min-height:40px;border-radius:999px;box-shadow:0 4px 14px rgba(0,40,70,.22)}
+.fl-accao--baixo{top:auto;bottom:calc(78px + env(safe-area-inset-bottom,0px));z-index:40}
+html body .sheet-panel--cheia .modal-hd{position:relative;background:var(--surf)}
+html body .sheet-panel--cheia .mdl-body>label,html body .sheet-panel--cheia .mdl-body label{font-size:13px;font-weight:600;color:var(--t2)}
+html body .sheet-panel--cheia .mdl-body .input{min-height:46px;margin-top:4px;font-size:16px}
+html body .sheet-panel--cheia .mdl-body input[type=checkbox]{width:20px;height:20px;flex:none;accent-color:var(--b-600)}
+.fl-item{transition:background .12s}
+.fl-item:active{background:var(--surf2)}
+.fl-item:focus-visible{outline:2px solid var(--b-600);outline-offset:-2px}
+.fl-item em,.fl-item>span:last-child{font-variant-numeric:tabular-nums}
+.fl-txt b{white-space:normal;line-height:1.3}
+@media (prefers-reduced-motion:reduce){.fl-item{transition:none}}
+.fl-campo textarea{border:1px solid var(--brd);border-radius:8px;padding:8px 10px;background:var(--surf);color:var(--text);font:inherit;font-size:15px;font-weight:400;width:100%;resize:vertical}
+
+/* A folha já mostra o título: esconde o título repetido da página aberta lá dentro (mantém subtítulo e botões). */
+.fl-rota :is(.hm-head h1,.hm-head-main h1,.mp-head-txt h1,.xp-head-text h1,.sh-row h1,.np-header h1,.np-header [aria-label="Voltar"]){display:none}
+
+/* Cadeia: folhas com cara de página Sokofy */
+html body .sheet-panel--cheia{animation:sk-entra .18s ease-out}
+html body .sheet-panel--cheia .modal-hd h3{font-family:'Sora',system-ui,sans-serif}
+@keyframes sk-entra{from{opacity:0;transform:translateX(16px)}}
+html body .sheet-panel--cheia:has(.cd) .modal-x:not(.modal-voltar){display:none}
+.cd{font-family:'Inter',system-ui,sans-serif}.cd h4,html body .sheet-panel--cheia:has(.cd) h3{font-family:'Sora',system-ui,sans-serif}
+.cd-capa{width:100%;max-height:45dvh;object-fit:cover;border-radius:16px}.cd-preco{font:700 20px 'Sora',system-ui,sans-serif;color:#00A3F5}
+.cd-linha{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--brd)}
+.cd-linha>button:first-child{flex:1;min-width:0;display:flex;align-items:center;gap:12px;border:0;background:none;color:inherit;font:inherit;text-align:left;padding:0}
+.cd-linha img,.cd-ico{width:44px;height:44px;border-radius:50%;object-fit:cover;display:grid;place-items:center;background:var(--surf3)}
+.cd-linha small{display:block;color:#00A3F5}
+.cd-btn{border:0;border-radius:999px;padding:9px 16px;background:#00A3F5;color:#fff;font:600 14px 'Inter',system-ui,sans-serif}.cd-btn:disabled{opacity:.6}
+.cd-ir{display:block;text-align:center;margin:12px 0;padding:13px;border-radius:999px;background:#00A3F5;color:#fff;font-weight:600}
+.cd-linha button:disabled{color:inherit}
+.cd-entrada{display:flex;justify-content:space-between;align-items:center;width:100%;padding:14px 4px;border:0;border-bottom:1px solid var(--brd);background:none;color:var(--text);font:600 15px 'Inter',system-ui,sans-serif}
+.cd-entrada svg{color:#00A3F5}
