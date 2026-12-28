@@ -1,8 +1,0 @@
-/* my-orders.html → <style> limitado à rota */
-:where(html[data-pg="encomendas"]) .filter-scroll-wrap{position:relative}
-:where(html[data-pg="encomendas"]) .filter-scroll-wrap::after{
-  content:'';position:absolute;top:0;right:0;bottom:4px;width:34px;
-  background:linear-gradient(90deg,transparent,var(--bg,#F8FAFC) 78%);
-  pointer-events:none;
-}
-[data-theme=dark]:where([data-pg="encomendas"]) .filter-scroll-wrap::after{background:linear-gradient(90deg,transparent,var(--bg,#0A0F14) 78%)}
