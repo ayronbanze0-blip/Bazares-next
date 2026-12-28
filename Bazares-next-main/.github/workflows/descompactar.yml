@@ -1,0 +1,17 @@
+name: Descompactar zip
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Descompactar e guardar
+        run: |
+          for z in *.zip; do unzip -oq "$z" && rm "$z"; done
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add -A
+          git commit -m "Descompacta o zip" || echo "nada a fazer"
+          git push
