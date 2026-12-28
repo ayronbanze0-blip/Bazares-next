@@ -1,0 +1,18 @@
+/* Regras que só existem no Next (não vêm do style.css nem de nenhuma página vanilla). */
+
+/* Sub-páginas no telemóvel: o título já está na barra de topo; fica só para leitores de ecrã. */
+@media (max-width:899px){
+  body.has-subbar:not([data-x]) :where(.nx-wrap,.pg-body) > h1.nx-h,
+  body.has-subbar .hm-head > h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+}
+
+/* Página do produto: o título é h1 (SEO); o vanilla desenha-o como h2. */
+body .pd-grid h1.pd-nome{font-size:var(--ui-pd-title);font-weight:700;line-height:1.25;letter-spacing:-.01em;margin:0}
+@media (max-width:700px){
+  body.has-subbar #view .pg-hero--compact{display:none}
+}
+
+/* Títulos das páginas ainda não portadas: mesma tipografia do vanilla (.hm-head h1). */
+h1.nx-h{font-family:var(--f-display);font-size:clamp(20px,5vw,26px);font-weight:var(--fw-bold);letter-spacing:var(--ls-tight);line-height:1.2}
+h2.nx-sec{font-family:var(--f-display);font-size:15px;font-weight:var(--fw-bold)}
+.nx-sub{color:var(--t3);opacity:1;font-size:13px}
