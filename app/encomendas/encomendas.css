@@ -1,9 +1,0 @@
-/* my-orders.html + order-detail.html: regras que faltavam no Next (lote 16). */
-.filter-scroll-wrap{position:relative}
-.filter-scroll-wrap::after{content:'';position:absolute;top:0;right:0;bottom:4px;width:34px;background:linear-gradient(90deg,transparent,var(--bg,#F8FAFC) 78%);pointer-events:none}
-[data-theme=dark] .filter-scroll-wrap::after{background:linear-gradient(90deg,transparent,var(--bg,#0A0F14) 78%)}
-.od-grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:20px;align-items:start}
-@media (max-width:860px){.od-grid{grid-template-columns:minmax(0,1fr)}}
-.od-timeline{display:flex;flex-direction:column;gap:0}
-.hm .od-summary{margin-top:6px;padding-top:10px;border-top:1px solid var(--brd)}
-.hm .hm-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
