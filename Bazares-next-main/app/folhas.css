@@ -1,0 +1,167 @@
+/* Folhas cheias em cadeia (Sokofy Business): sobem até ao topo e abrem umas dentro das outras. */
+html body .sheet-panel.mdl.sheet-panel--cheia{height:100dvh;max-height:100dvh;border-radius:0;border:0;max-width:640px;background:var(--surf)}
+html body .sheet-panel--cheia .sheet-drag-handle{display:none}
+html body .sheet-panel--cheia .modal-hd{padding:calc(10px + env(safe-area-inset-top,0px)) 12px 10px;border-bottom:1px solid var(--brd);margin:0;gap:10px}
+html body .sheet-panel--cheia .modal-hd h3{flex:1;font-size:17px}
+html body .sheet-panel--cheia .modal-hd h3::before{display:none}
+html body .sheet-panel--cheia .modal-voltar{margin:0}
+html body .sheet-panel--cheia .mdl-body{padding:14px 16px calc(28px + env(safe-area-inset-bottom,0px))}
+@media (min-width:768px){html body .sheet-bd:has(.sheet-panel--cheia){padding:0}}
+
+.fl-grupo{margin:0 0 18px}
+.fl-grupo>h4{margin:0 0 6px;font-size:13px;font-weight:700;color:var(--t2)}
+.fl-lista{border:1px solid var(--brd);border-radius:10px;background:var(--surf);overflow:hidden}
+.fl-item{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:10px 12px;border:0;background:none;color:var(--text);text-align:left;text-decoration:none;font:inherit;cursor:pointer}
+.fl-item+.fl-item{border-top:1px solid var(--brd)}
+div.fl-item{cursor:default}
+@media (hover:hover){button.fl-item:hover,a.fl-item:hover{background:var(--surf2)}}
+.fl-ico{width:34px;height:34px;flex:none;display:grid;place-items:center;border-radius:8px;background:var(--surf2);color:var(--b-600)}
+.fl-ico img{width:100%;height:100%;object-fit:cover;border-radius:8px}
+.fl-txt{flex:1;min-width:0;display:flex;flex-direction:column}
+.fl-txt b{font-size:14px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fl-txt small{font-size:12px;color:var(--t2);line-height:1.35}
+.fl-v{font-size:13px;font-weight:700;white-space:nowrap}
+.fl-item>svg{color:var(--t3);flex:none}
+.fl-nums{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-bottom:18px}
+.fl-num{border:1px solid var(--brd);border-radius:10px;padding:10px 12px;min-width:0}
+.fl-num b{display:block;font-size:18px;overflow-wrap:anywhere}
+.fl-num span{font-size:12px;color:var(--t2)}
+.fl-num:last-child:nth-child(odd){grid-column:1/-1}
+.fl-texto{font-size:14px;line-height:1.5;color:var(--t2);margin:0 0 14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.fl-vazio{font-size:13px;color:var(--t2);text-align:center;padding:24px 8px;margin:0}
+.fl-botoes{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.fl-botoes>.btn{flex:1;min-width:130px;justify-content:center}
+.fl-chips{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px;scrollbar-width:none}
+.fl-chips button{flex:none;border:1px solid var(--brd);background:var(--surf);color:var(--t2);border-radius:8px;padding:6px 12px;font-size:13px;font-weight:600}
+.fl-chips button[aria-pressed="true"]{background:var(--b-600);border-color:var(--b-600);color:#fff}
+.fl-campo{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;margin-bottom:12px}
+.fl-campo input,.fl-campo select{height:40px;border:1px solid var(--brd);border-radius:8px;padding:0 10px;background:var(--surf);color:var(--text);font-size:15px;width:100%}
+.fl-barra{height:6px;border-radius:3px;background:var(--surf2);overflow:hidden;margin:0 0 14px}
+.fl-barra i{display:block;height:100%;background:var(--b-600)}
+.fl-hub{max-width:640px;margin:0 auto}
+
+/* Páginas abertas como folha: a folha já dá título e margens. */
+.fl-rota .pg-body{padding:0;margin:0 auto;min-height:0}
+.fl-rota .pg-body>h1.nx-h{display:none}
+
+/* Refino das folhas: mesmos tokens da identidade (--surf, --brd, --b-600). */
+.fl-accao{position:fixed;right:12px;top:calc(64px + env(safe-area-inset-top,0px));z-index:100001;min-height:40px;border-radius:999px;box-shadow:0 4px 14px rgba(0,40,70,.22)}
+.fl-accao--baixo{top:auto;bottom:calc(78px + env(safe-area-inset-bottom,0px));z-index:40}
+html body .sheet-panel--cheia .modal-hd{position:relative;background:var(--surf)}
+html body .sheet-panel--cheia .mdl-body>label,html body .sheet-panel--cheia .mdl-body label{font-size:13px;font-weight:600;color:var(--t2)}
+html body .sheet-panel--cheia .mdl-body .input{min-height:46px;margin-top:4px;font-size:16px}
+html body .sheet-panel--cheia .mdl-body input[type=checkbox]{width:20px;height:20px;flex:none;accent-color:var(--b-600)}
+.fl-item{transition:background .12s}
+.fl-item:active{background:var(--surf2)}
+.fl-item:focus-visible{outline:2px solid var(--b-600);outline-offset:-2px}
+.fl-item em,.fl-item>span:last-child{font-variant-numeric:tabular-nums}
+.fl-txt b{white-space:normal;line-height:1.3}
+@media (prefers-reduced-motion:reduce){.fl-item{transition:none}}
+.fl-campo textarea{border:1px solid var(--brd);border-radius:8px;padding:8px 10px;background:var(--surf);color:var(--text);font:inherit;font-size:15px;font-weight:400;width:100%;resize:vertical}
+
+/* A folha já mostra o título: esconde o título repetido da página aberta lá dentro (mantém subtítulo e botões). */
+.fl-rota :is(.hm-head h1,.hm-head-main h1,.mp-head-txt h1,.xp-head-text h1,.sh-row h1,.np-header h1,.np-header [aria-label="Voltar"]){display:none}
+
+/* Cadeia: folhas com cara de página Sokofy */
+html body .sheet-panel--cheia{animation:sk-entra .18s ease-out}
+html body .sheet-panel--cheia .modal-hd h3{font-family:'Sora',system-ui,sans-serif}
+@keyframes sk-entra{from{opacity:0;transform:translateX(16px)}}
+html body .sheet-panel--cheia:has(.cd) .modal-x:not(.modal-voltar){display:none}
+.cd{font-family:'Inter',system-ui,sans-serif}.cd h4,html body .sheet-panel--cheia:has(.cd) h3{font-family:'Sora',system-ui,sans-serif}
+.cd-capa{width:100%;max-height:45dvh;object-fit:cover;border-radius:16px}.cd-preco{font:700 20px 'Sora',system-ui,sans-serif;color:#00A3F5}
+.cd-linha{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--brd)}
+.cd-linha>button:first-child{flex:1;min-width:0;display:flex;align-items:center;gap:12px;border:0;background:none;color:inherit;font:inherit;text-align:left;padding:0}
+.cd-linha img,.cd-ico{width:44px;height:44px;border-radius:50%;object-fit:cover;display:grid;place-items:center;background:var(--surf3)}
+.cd-linha small{display:block;color:#00A3F5}
+.cd-btn{border:0;border-radius:999px;padding:9px 16px;background:#00A3F5;color:#fff;font:600 14px 'Inter',system-ui,sans-serif}.cd-btn:disabled{opacity:.6}
+.cd-ir{display:block;text-align:center;margin:12px 0;padding:13px;border-radius:999px;background:#00A3F5;color:#fff;font-weight:600}
+.cd-linha button:disabled{color:inherit}
+.cd-entrada{display:flex;justify-content:space-between;align-items:center;width:100%;padding:14px 4px;border:0;border-bottom:1px solid var(--brd);background:none;color:var(--text);font:600 15px 'Inter',system-ui,sans-serif}
+.cd-entrada svg{color:#00A3F5}
+
+/* Folhas: a animação deixa de prender o transform (arrastar e fechar voltam a mexer o painel) */
+html body .sheet-panel{animation-fill-mode:backwards}
+html body .sheet-panel:focus{outline:none}
+html body .sheet-panel.mdl:not(.sheet-panel--cheia){border-radius:24px 24px 0 0;transition:height .22s ease}
+html body .sheet-panel.mdl.sheet-panel--alta{height:92dvh;max-height:92dvh}
+html body .sheet-panel.mdl:not(.sheet-panel--cheia) .mdl-body{padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))}
+
+/* Cartões: menos caixa, mais conteúdo */
+html body .card,html body .sv-card{border:0;border-radius:18px;box-shadow:0 1px 2px rgba(16,24,40,.05),0 8px 24px -18px rgba(16,24,40,.22)}
+html body .p-card{border:0;background:transparent;box-shadow:none;border-radius:0}
+html body .p-card .p-img{border-radius:16px}
+html body .p-card.sel-picked{border-radius:16px;box-shadow:0 0 0 2px var(--b-500)}
+@media (hover:hover){html body .p-card:hover{box-shadow:none;transform:none}}
+html body .p-card:active{box-shadow:none;transform:scale(.98)}
+@media (prefers-color-scheme:dark){html body .card,html body .sv-card{box-shadow:none}}
+html body .p-card .p-body{padding:8px 4px 4px}
+
+/* Páginas em folha alta: listas abertas em vez de blocos */
+html body .fl-lista{border:0;border-radius:0;background:transparent;overflow:visible}
+html body .fl-item{position:relative;padding:11px 2px;min-height:60px}
+html body .fl-item+.fl-item{border-top:0}
+html body .fl-item+.fl-item::before{content:'';position:absolute;top:0;left:48px;right:0;height:1px;background:var(--brd)}
+html body .fl-ico{width:36px;height:36px;border-radius:50%}
+html body .fl-ico img{border-radius:50%}
+html body .fl-grupo{margin-bottom:24px}
+html body .fl-grupo>h4{font-size:15px;color:var(--text)}
+.fl-grafico{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;text-align:center}
+.fl-grafico span{display:flex;align-items:flex-end;height:96px;border-bottom:1px solid var(--brd)}
+.fl-grafico i{display:block;width:100%;background:var(--b-500);border-radius:6px 6px 0 0}
+.fl-grafico small{font-size:11px;color:var(--t2)}
+.fl-peso{display:block;height:4px;margin-top:6px;border-radius:2px;background:var(--surf2);overflow:hidden}
+.fl-peso>i{display:block;height:100%;background:var(--b-500)}
+/* Ajustes vistos nas capturas */
+html body .sheet-panel.mdl .modal-hd h3::before{display:none}
+html body .fl-nums .fl-num{border:0;background:transparent;border-radius:0;padding:4px 0}
+html body .fl-nums .fl-num+.fl-num{border-left:1px solid var(--brd);padding-left:14px}
+html body .fl-num b{font-size:22px}
+html body .fl-ico{background:color-mix(in srgb,var(--b-600) 10%,transparent)}
+/* Vistos nas 73 capturas: filtros cortados, 3 números partidos, divisórias desalinhadas, vazios soltos */
+html body .sheet-panel .fl-chips{flex-wrap:wrap;overflow:visible}
+html body .fl-nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:12px}
+html body .fl-nums .fl-num{min-width:0;overflow-wrap:anywhere}
+html body .fl-item:not(:has(>.fl-ico))::before{left:0}
+html body .sheet-panel .fl-vazio{padding:48px 24px;border:0;background:transparent;text-align:center;color:var(--t2)}
+html body .sheet-panel.mdl .mdl-body .fl-nums{display:grid!important;grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:minmax(0,1fr)}
+html body .sheet-panel.mdl .mdl-body .fl-num{min-width:0}
+html body .sheet-panel.mdl .mdl-body .fl-num:nth-child(3):last-child b{font-size:19px}
+html body .sheet-panel.mdl .mdl-body .fl-nums .fl-num{grid-column:auto!important;grid-row:1!important}
+html body .sheet-panel.mdl .mdl-body .fl-nums:has(>:nth-child(4)){grid-auto-flow:row;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+html body .sheet-panel.mdl .mdl-body .fl-nums:has(>:nth-child(4))>.fl-num{grid-row:auto!important}
+html body .sheet-panel input[type=file]{width:100%;font-size:13px;color:var(--t2)}
+html body .sheet-panel input[type=file]::file-selector-button{height:40px;margin-right:12px;padding:0 14px;border:0;border-radius:8px;background:var(--surf2);color:var(--text);font-weight:600}
+/* Folha puxada para cima: a lista de reacções ganha o espaço */
+html body .sheet-panel--alta .rx-lista{max-height:calc(92dvh - 150px)!important}
+.fl-banner{display:flex;align-items:center;gap:12px;margin-bottom:20px;padding:18px 16px;border-radius:20px;background:color-mix(in srgb,var(--b-600) 9%,var(--surf))}
+.fl-banner>div{flex:1;min-width:0}
+.fl-banner h1{margin:0 0 4px}
+.fl-banner p{margin:0;font-size:13px;color:var(--t2)}
+.fl-banner>svg{flex:none}
+html body .sheet-panel .fl-vazio p{margin:12px 0 0}
+html body .sheet-panel .fl-lista:has(>figure){overflow:visible}
+/* Denunciar e bloquear: motivos num toque e botões ao alcance do polegar */
+.md-motivos{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.md-motivos button{min-height:40px;padding:0 14px;border:1px solid var(--brd);border-radius:20px;background:transparent;color:var(--text);font:inherit;font-size:14px}
+.md-motivos button[aria-pressed=true]{border-color:var(--b-600);background:color-mix(in srgb,var(--b-600) 12%,transparent);font-weight:700}
+.md-accoes{display:flex;flex-direction:column;gap:8px}
+html body .md-accoes .btn{width:100%;min-height:48px;justify-content:center}
+/* A carregar (42 sítios): esqueleto em vez de caixa tracejada. O texto continua para leitores de ecrã. */
+html body .empty[aria-busy="true"]{display:block;border:0;background:none;padding:16px;min-height:220px;font-size:0;color:transparent}
+html body .empty[aria-busy="true"]::before,html body .empty[aria-busy="true"]::after{content:'';display:block;border-radius:14px;background:linear-gradient(90deg,var(--surf2) 25%,color-mix(in srgb,var(--surf2) 40%,var(--surf)) 37%,var(--surf2) 63%);background-size:400% 100%;animation:fl-brilho 1.4s ease infinite}
+html body .empty[aria-busy="true"]::before{height:96px;margin-bottom:12px}
+html body .empty[aria-busy="true"]::after{height:14px;width:62%;box-shadow:0 0 0 0 transparent}
+@keyframes fl-brilho{from{background-position:100% 0}to{background-position:0 0}}
+@media (prefers-reduced-motion:reduce){html body .empty[aria-busy="true"]::before,html body .empty[aria-busy="true"]::after{animation:none}}
+html body .empty[aria-busy="true"]::before,html body .empty[aria-busy="true"]::after{content:''!important;display:block!important;position:static!important;opacity:1!important;background:linear-gradient(90deg,var(--brd) 25%,color-mix(in srgb,var(--brd) 45%,var(--surf)) 37%,var(--brd) 63%)!important;background-size:400% 100%!important}
+html body .empty[aria-busy="true"]::before{width:100%!important;height:96px!important;margin:0 0 12px!important;border-radius:14px!important;transform:none!important}
+html body .empty[aria-busy="true"]::after{width:62%!important;height:14px!important;border-radius:7px!important}
+/* Estados vazios: sem caixa tracejada, como no resto do app */
+html body .empty:not([aria-busy="true"]){border:0;background:transparent;box-shadow:none}
+
+/* Quem pede menos movimento não recebe as entradas das folhas. */
+@media (prefers-reduced-motion:reduce){html body .sheet-panel,html body .sheet-panel--cheia{animation:none}}
+
+/* Transição única para níveis seguintes da cadeia: entram de lado. */
+@media (prefers-reduced-motion:no-preference){html body .sheet-panel.sheet-panel--nivel{animation:sk-nivel .22s ease-out}}
+@keyframes sk-nivel{from{transform:translateX(24px);opacity:.4}to{transform:none;opacity:1}}
