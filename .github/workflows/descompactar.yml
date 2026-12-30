@@ -6,12 +6,18 @@ jobs:
   unzip:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Descompactar e guardar
         run: |
-          for z in *.zip; do unzip -oq "$z" && rm "$z"; done
+          shopt -s nullglob
+          # .github fica de fora: o GitHub não deixa um workflow alterar workflows
+          for z in *.zip; do
+            unzip -oq "$z" -x '.github/*' '*/.github/*'
+            rm "$z"
+          done
           git config user.name "github-actions"
           git config user.email "actions@github.com"
           git add -A
-          git commit -m "Descompacta o zip" || echo "nada a fazer"
+          git diff --cached --quiet && { echo "nada a fazer"; exit 0; }
+          git commit -m "Descompacta o zip"
           git push
