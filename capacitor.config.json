@@ -1,0 +1,10 @@
+{
+  "appId": "com.sokofy.app",
+  "appName": "Sokofy",
+  "webDir": "public",
+  "server": {
+    "url": "https://SEU-DOMINIO-DO-NEXT",
+    "cleartext": false,
+    "androidScheme": "https"
+  }
+}
