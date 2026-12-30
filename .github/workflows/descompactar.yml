@@ -26,7 +26,7 @@ jobs:
           git config user.name "github-actions"
           git config user.email "actions@github.com"
 
-          git add -A -- . ':!.github/workflows/mover.yml'
+          git add -A -- . ':!.github/workflows/descompactar.yml' ':!.env.production'
 
           git commit -m "Descompacta o zip" || echo "Nada a fazer"
 
