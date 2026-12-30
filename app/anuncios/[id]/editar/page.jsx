@@ -1,0 +1,5 @@
+import RequireAuth from '@/components/auth/RequireAuth';
+import AnuncioEditor from '@/components/forms/AnuncioEditor';
+import '../../novo/vanilla.css';
+export const metadata = { title: 'Editar post', robots: { index: false, follow: false } };
+export default async function Page({ params }) { const { id } = await params; return <RequireAuth><div className="pg-an pg-body hm"><AnuncioEditor id={id} /></div></RequireAuth>; }
