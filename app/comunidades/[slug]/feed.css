@@ -1,0 +1,51 @@
+/* Feed do grupo com a identidade Sokofy: tons da marca, cantos de 10px, sem sombras. */
+.pg-com #view.fbg-page .fbg-cover{aspect-ratio:16/8}
+.pg-com .fbg-info{padding:12px}
+.pg-com .fbg-name{font-size:20px;margin-bottom:4px}
+.pg-com .gf-sub{display:flex;align-items:center;flex-wrap:wrap;gap:4px;margin:0;font-size:13px;color:var(--t3)}
+.pg-com .gf-sub b{color:var(--text)}
+.pg-com .gf-linha{display:flex;align-items:center;gap:8px;margin-top:10px}
+.pg-com .gf-caras{display:flex;flex:none;padding:0;border:0;background:none;cursor:pointer}
+.pg-com .gf-caras>*{border:2px solid var(--surf);border-radius:50%;margin-left:-10px}
+.pg-com .gf-caras>*:first-child{margin-left:0}
+.pg-com #view .gf-cta{flex:1;justify-content:center;min-height:38px;border-radius:10px}
+.pg-com #view .gf-sair{flex:none;justify-content:center;min-height:38px;border-radius:10px}
+.pg-com .fbg-tabs{gap:6px;padding:8px 12px;margin-bottom:6px}
+.pg-com .fbg-tab{flex:0 0 auto;padding:6px 13px;border:1px solid var(--brd);border-radius:999px;font-size:13px;color:var(--text);background:var(--surf)}
+.pg-com .fbg-tab.active{background:var(--b-600);border-color:var(--b-600);color:#fff}
+.pg-com #cm-posts-list{gap:6px}
+.pg-com .fbg-panel{gap:6px}
+.pg-com #view .gf-novo{padding:10px 12px}
+.pg-com .gf-novo .mn-wrap{flex:1;min-width:0}
+.pg-com .gf-novo textarea{display:block;width:100%;box-sizing:border-box}
+.pg-com .gf-foto{display:flex;flex-direction:column;align-items:center;gap:1px;flex:none;margin:0;color:var(--b-700);font-size:11px;font-weight:600;cursor:pointer;text-transform:none;letter-spacing:0}
+.pg-com #view .gf-publicar{width:100%;justify-content:center;margin-top:8px;border-radius:10px}
+.pg-com #view .gf-aviso{padding:12px;text-align:center;font-size:13px;color:var(--t3)}
+.pg-com #view .gf-pend{display:flex;align-items:center;gap:10px;padding:10px 12px}
+.pg-com .gf-pend>span:nth-child(2){flex:1;min-width:0}
+.pg-com .gf-pend b{display:block;font-size:14px}
+.pg-com .gf-pend small{color:var(--t3)}
+.pg-com .gf-pend-ico{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--b-50);color:var(--b-700);flex:none}
+.pg-com #view .gf-post{padding:0;overflow:hidden}
+.pg-com .gf-post header{display:flex;align-items:center;gap:10px;padding:10px 12px 6px}
+.pg-com .gf-post header>div:not(.avatar){flex:1;min-width:0}
+.pg-com .gf-post header>.avatar{flex:none}
+.pg-com .gf-post header b{display:block;font-size:14px;color:var(--text)}
+.pg-com .gf-post header a{text-decoration:none}
+.pg-com .gf-post header small{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--t3)}
+.pg-com .gf-post header em{font-style:normal;font-size:11px;font-weight:700;padding:1px 7px;border-radius:999px;background:var(--b-50);color:var(--b-700)}
+.pg-com .gf-mais{border:0;background:none;color:var(--t3);font-size:14px;letter-spacing:1px;min-width:36px;min-height:36px;cursor:pointer}
+.pg-com .gf-opcoes{display:flex;gap:6px;flex-wrap:wrap;padding:0 12px 8px}
+.pg-com .gf-txt{margin:0;padding:0 12px 10px;font-size:14px;line-height:1.45;white-space:pre-line;overflow-wrap:anywhere}
+.pg-com .gf-fotos{display:grid;gap:2px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.pg-com .gf-fotos button{position:relative;padding:0;border:0;background:var(--surf2);cursor:pointer;min-width:0;aspect-ratio:1}
+.pg-com .gf-fotos img{display:block;width:100%;height:100%;object-fit:cover}
+.pg-com .gf-fotos.n1{grid-template-columns:minmax(0,1fr)}
+.pg-com .gf-fotos.n1 button{aspect-ratio:4/3}
+.pg-com .gf-fotos.n3 button:first-child{grid-column:1/-1;aspect-ratio:16/9}
+.pg-com .gf-fotos span{position:absolute;inset:0;display:grid;place-items:center;background:rgba(0,0,0,.5);color:#fff;font-size:22px;font-weight:700}
+.pg-com .gf-acc{border-top:1px solid var(--brd);padding:2px 6px}
+.pg-com #view .gf-acc .fc-react{margin:0!important}
+.pg-com #view .gf-acc .fc-react .btn{flex:1;justify-content:center;border:0}
+:root[data-theme="dark"] .pg-com :is(.gf-pend-ico,.gf-post header em){background:color-mix(in srgb,var(--b-500) 16%,var(--surf));color:var(--b-400)}
+:root[data-theme="dark"] .pg-com .gf-foto{color:var(--b-400)}

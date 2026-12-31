@@ -1,0 +1,70 @@
+/* Menu por categorias, identidade Sokofy: tons da marca (seguem o tema de cor escolhido), Sora nos títulos,
+   cartões compactos como no resto do app (10px, borda fina, sem sombra). O prefixo #main vence os raios de refino.css. */
+html body #main .pg-mn{--mn-r:10px;--mn-sh:none;--mn-hero:radial-gradient(120% 90% at 100% -10%,rgba(255,255,255,.24),rgba(255,255,255,0) 55%),linear-gradient(135deg,var(--b-600),var(--b-800));background:var(--surf2)}
+html body #main .pg-mn .mn{padding:12px 12px max(28px,env(safe-area-inset-bottom,0px));min-height:calc(100dvh - var(--tb-h,56px))}
+html body #main .pg-mn .mn button{font-family:var(--f-body);text-align:left;color:var(--text)}
+html body #main .pg-mn .mn-card{display:flex;align-items:center;gap:12px;width:100%;background:var(--surf);border:1px solid var(--brd);border-radius:var(--mn-r);box-shadow:var(--mn-sh);padding:10px 12px}
+
+/* Perfil: cartão-herói da marca */
+html body #main .pg-mn .mn-me-row{display:flex;gap:8px;align-items:stretch}
+html body #main .pg-mn .mn button.mn-me{flex:1;min-width:0;background:var(--mn-hero);border:0;color:#fff}
+html body #main .pg-mn .mn-me .avatar,html body #main .pg-mn .mn-me>:first-child{border-radius:50%;box-shadow:0 0 0 3px rgba(255,255,255,.5);flex:none}
+html body #main .pg-mn .mn-me b{display:block;font:700 15px/1.25 var(--f-display);color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html body #main .pg-mn .mn-me small{display:block;font-size:13px;color:rgba(255,255,255,.88)}
+html body #main .pg-mn .mn-me .mn-go{color:#fff}
+html body #main .pg-mn .mn button.mn-gear{flex:none;width:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;border-radius:var(--mn-r);border:1px solid var(--brd);background:var(--surf);box-shadow:var(--mn-sh);color:var(--b-700)}
+html body #main .pg-mn .mn-gear em{font:700 11px/1 var(--f-body);font-style:normal;color:var(--t2)}
+.pg-mn .mn-go{margin-left:auto;color:var(--t4);display:inline-flex;flex:none}
+
+/* Pesquisa */
+.pg-mn .mn-find{position:relative;display:block;margin:12px 0 0;padding:0;text-transform:none;letter-spacing:0}
+.pg-mn .mn-find>span{position:absolute;left:16px;width:18px;height:18px;margin:0;top:50%;transform:translateY(-50%);color:var(--b-600);display:flex;pointer-events:none}
+html body #main .pg-mn .mn-find input{box-sizing:border-box;width:100%;height:40px;border-radius:var(--mn-r);border:1px solid var(--brd);background:var(--surf);box-shadow:var(--mn-sh);padding:0 16px 0 44px!important;font:500 14px var(--f-body);color:var(--text)}
+
+/* Atalhos de categoria, presos por baixo do topo */
+.pg-mn .mn-chips{position:sticky;top:var(--tb-h,56px);z-index:5;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:6px -12px 0;padding:8px 12px;background:var(--surf2)}
+.pg-mn .mn-chips::-webkit-scrollbar{display:none}
+html body #main .pg-mn .mn .mn-chips button{flex:none;display:flex;align-items:center;gap:6px;height:32px;padding:0 11px;border-radius:999px;border:1px solid var(--brd);background:var(--surf);font-size:13px;font-weight:600}
+.pg-mn .mn-chips svg{color:var(--b-600)}
+html body #main .pg-mn .mn .mn-chips button:active{background:var(--b-600);border-color:var(--b-600);color:#fff}
+.pg-mn .mn-chips button:active svg{color:#fff}
+
+/* Categorias */
+.pg-mn .mn-cat{scroll-margin-top:calc(var(--tb-h,56px) + 52px)}
+html body #main .pg-mn .mn-sec{display:flex;align-items:center;gap:9px;font:700 14px/1.2 var(--f-display);color:var(--text);margin:12px 2px 7px;letter-spacing:0;text-transform:none}
+.pg-mn .mn-sec i{width:24px;height:24px;border-radius:50%;background:var(--b-600);color:#fff;display:grid;place-items:center;flex:none}
+.pg-mn .mn-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+html body #main .pg-mn .mn button.mn-tile{position:relative;display:flex;align-items:center;gap:9px;min-width:0;min-height:46px;padding:7px 9px;background:var(--surf);border:1px solid var(--brd);border-radius:var(--mn-r);box-shadow:var(--mn-sh);font-size:13px;font-weight:600;line-height:1.2}
+.pg-mn .mn-ico{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;flex:none;background:var(--b-50);color:var(--b-700);transition:transform .12s ease}
+:root[data-theme="dark"] .pg-mn .mn-ico{background:color-mix(in srgb,var(--b-500) 16%,var(--surf));color:var(--b-400)}
+.pg-mn .mn-nome small{display:block;margin-top:3px;font-size:12px;font-weight:500}
+html body #main .pg-mn .mn button.mn-destaque{grid-column:1/-1;min-height:0;padding:9px;border:0;background:var(--mn-hero);color:#fff;font:700 14px/1.25 var(--f-display)}
+.pg-mn .mn-destaque .mn-nome small{font-family:var(--f-body);color:rgba(255,255,255,.88)}
+html body #main .pg-mn .mn-destaque .mn-ico{background:rgba(255,255,255,.2);color:#fff}
+.pg-mn .mn-tile em{flex:none;margin-left:auto;min-width:18px;height:18px;padding:0 6px;border-radius:10px;background:var(--red);color:#fff;font-style:normal;font-size:11px;font-weight:700;display:grid;place-items:center}
+.pg-mn .mn-tile:active .mn-ico,.pg-mn .mn-row:active .mn-ico{transform:scale(.92)}
+
+html body #main .pg-mn .mn-invite{margin-top:12px}
+.pg-mn .mn-invite b{display:block;font:700 15px/1.3 var(--f-display)}
+.pg-mn .mn-invite small{display:block;font-size:12px;color:var(--t3)}
+
+/* Grupos fechados */
+.pg-mn .mn-folds{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-top:8px}
+html body #main .pg-mn .mn-fold{background:var(--surf);border:1px solid var(--brd);border-radius:var(--mn-r);box-shadow:var(--mn-sh);overflow:hidden;padding:0}
+html body #main .pg-mn .mn button.mn-fold-t{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:8px 12px;background:none;border:0;font:700 14px/1.3 var(--f-display)}
+.pg-mn .mn-fold-t>svg{color:var(--b-600);flex:none}
+.pg-mn .mn-fold-t .mn-go svg{transition:transform .15s ease;transform:rotate(90deg)}
+.pg-mn .mn-fold-t[aria-expanded=true] .mn-go svg{transform:rotate(-90deg)}
+.pg-mn .mn-grplist{position:static;max-height:none;box-shadow:none;margin:0;background:none;border:0;border-top:1px solid var(--brd)}
+html body #main .pg-mn .mn button.mn-row{display:flex;align-items:center;gap:12px;width:100%;background:none;border:0;padding:10px 14px;font-size:14px;font-weight:500}
+.pg-mn .mn-row+.mn-row{border-top:1px solid var(--brd)!important}
+.pg-mn .mn-row .mn-ico{width:32px;height:32px;border-radius:10px}
+
+.pg-mn .mn-empty{text-align:center;color:var(--t3);padding:36px 12px}
+.pg-mn .mn-empty b{display:block;color:var(--text);font-size:15px;margin-bottom:2px}
+html body #main .pg-mn .mn button.mn-out{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:10px;padding:11px;border-radius:var(--mn-r);background:var(--surf);border:1px solid var(--brd);font-size:15px;font-weight:700;color:var(--red)}
+.pg-mn .mn-marca{display:flex;flex-direction:column;align-items:center;gap:2px;margin-top:20px;color:var(--t3)}
+.pg-mn .mn-marca img{object-fit:contain}
+.pg-mn .mn-marca small{font-size:11px;font-weight:600}
+.pg-mn .mn [hidden]{display:none!important}
+@media (min-width:640px){html body #main .pg-mn .mn{max-width:560px;margin:0 auto}}
