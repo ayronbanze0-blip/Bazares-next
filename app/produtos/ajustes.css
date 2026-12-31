@@ -1,0 +1,9 @@
+/* O vanilla abre os filtros com JS; aqui é um <details>, para funcionar sem JavaScript. */
+.pp-tools{flex-wrap:wrap}
+.pp-tools .nx-avanc{flex:0 0 auto}
+.pp-tools .nx-avanc[open]{flex:1 1 100%}
+.pp-tools .nx-avanc>summary{list-style:none}
+.pp-tools .nx-avanc>summary::-webkit-details-marker{display:none}
+.pp-tools .pp-search>div{flex:1;min-width:0}
+.pp-tools .pp-search-ic{z-index:1;pointer-events:none}
+.pp-tools label.pp-ai{margin:0;color:var(--b-700);background:var(--b-50);font-weight:700}
