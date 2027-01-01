@@ -1,0 +1,733 @@
+/* ═══════════════════════════════════════════════════════════════════
+   BAZAR / PRODUTO DE VENDEDOR PREMIUM — tema dourado visível para
+   QUALQUER visitante (ao contrário de html[data-premium], que só muda
+   a app do PRÓPRIO utilizador logado quando ele é premium). Aplicado
+   via classes --premium adicionadas nos templates quando
+   bazar.seller.isPremium / product.bazar.seller.isPremium é verdadeiro.
+   Usa só a escala dourada/âmbar (--a-*) — sem nenhum verde,
+   nem mesmo nos glows/sombras.
+   ═══════════════════════════════════════════════════════════════════ */
+@keyframes premiumShine{
+  0%{background-position:160% 0}
+  100%{background-position:-60% 0}
+}
+
+/* Hero do próprio bazar (bazar.html) */
+.pg-hero.pg-hero--premium{
+  background-image:
+    linear-gradient(100deg,transparent 35%,rgba(255,255,255,.30) 48%,rgba(255,255,255,.46) 50%,rgba(255,255,255,.30) 52%,transparent 65%),
+    linear-gradient(155deg,var(--a-500) 0%,var(--a-600) 38%,var(--a-700) 68%,#7A3300 100%);
+  background-size:260% 100%,100% 100%;
+  background-position:160% 0,0 0;
+  animation:premiumShine 4.2s ease-in-out infinite;
+}
+.pg-hero.pg-hero--premium::after{
+  background:radial-gradient(ellipse at 82% 20%,rgba(255,255,255,.24) 0%,transparent 60%);
+}
+
+/* Cartão do bazar em listas (bazars.html) */
+.baz-card.baz-card--premium{
+  border-color:var(--a-400);
+  box-shadow:0 0 0 1px rgba(245,158,11,.22),var(--sh-gold);
+}
+.baz-head.baz-head--premium{
+  background-image:
+    linear-gradient(100deg,transparent 35%,rgba(255,255,255,.28) 48%,rgba(255,255,255,.42) 50%,rgba(255,255,255,.28) 52%,transparent 65%),
+    linear-gradient(135deg,var(--a-600) 0%,var(--a-700) 100%);
+  background-size:260% 100%,100% 100%;
+  background-position:160% 0,0 0;
+  animation:premiumShine 4.2s ease-in-out infinite;
+}
+.baz-head.baz-head--premium::after{
+  background:radial-gradient(ellipse at 80% 50%,rgba(255,255,255,.24) 0%,transparent 70%);
+}
+
+/* Cartão de produto de vendedor premium (grelhas em toda a app) */
+.p-card.p-card--premium{
+  border:1.5px solid var(--a-400);
+  box-shadow:0 0 0 1px rgba(245,158,11,.18),var(--sh0);
+}
+@media (hover:hover){.p-card.p-card--premium:hover{ border-color:var(--a-500); box-shadow:var(--sh-gold); }}
+
+/* Badge "Produto Premium" — mesmo padrão dos outros p-badge, com brilho */
+.p-badge.p-badge-premium{
+  background:var(--g-gold);color:var(--n-900);position:relative;overflow:hidden;
+}
+.p-badge.p-badge-premium::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(100deg,transparent 25%,rgba(255,255,255,.75) 50%,transparent 75%);
+  background-size:220% 100%;background-position:160% 0;
+  animation:premiumShine 2.6s ease-in-out infinite;
+}
+
+@media(prefers-reduced-motion:reduce){
+  .pg-hero.pg-hero--premium,.baz-head.baz-head--premium,.p-badge.p-badge-premium::after{ animation:none; background-position:0 0; }
+}
+
+/* Cartão de produto marcado como Destaque (p.featured — curadoria/
+   admin, diferente de vendedor Premium acima: aqui é o produto que é
+   promovido, não a loja). Faixa no topo em vez de contorno inteiro,
+   para não se confundir visualmente com o dourado do Premium — as
+   duas coisas podem coexistir no mesmo cartão (loja premium E produto
+   em destaque), por isso têm de ser distinguíveis lado a lado. */
+.p-card.p-card--featured{ border-top:3px solid transparent; background-image:linear-gradient(var(--surf),var(--surf)),linear-gradient(90deg,#7C3AED,#DB2777); background-origin:border-box; background-clip:padding-box,border-box; }
+@media (hover:hover){.p-card.p-card--featured:hover{ box-shadow:0 0 0 1px rgba(124,58,237,.22),var(--sh2); }}
+
+/* ── Banner de pedido de notificações push (js/push-notifications.js) ── */
+.push-prompt{
+  position:fixed;left:12px;right:12px;bottom:12px;z-index:100500;
+  max-width:420px;margin:0 auto;
+  background:var(--surf);border:1px solid var(--brd);border-radius:16px;
+  box-shadow:var(--sh1,0 8px 24px rgba(0,0,0,.14));
+  padding:14px 16px;display:flex;align-items:center;gap:12px;
+  animation:pushPromptIn .32s ease-out;
+}
+@keyframes pushPromptIn{
+  from{opacity:0;transform:translateY(16px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.push-prompt__icon{
+  flex:0 0 auto;width:40px;height:40px;border-radius:12px;
+  background:var(--b-50);display:flex;align-items:center;justify-content:center;
+  color:var(--b-700);
+}
+.push-prompt__body{flex:1 1 auto;min-width:0}
+.push-prompt__title{font-weight:var(--fw-bold);font-size:var(--fs-body);color:var(--text);margin:0 0 2px}
+.push-prompt__text{font-size:var(--fs-sm);color:var(--t2);margin:0;line-height:var(--lh-normal)}
+.push-prompt__actions{flex:0 0 auto;display:flex;flex-direction:column;gap:6px}
+.push-prompt__btn{
+  border:none;border-radius:10px;padding:7px 14px;font-size:var(--fs-body-sm);font-weight:var(--fw-bold);
+  cursor:pointer;white-space:nowrap;
+}
+.push-prompt__btn--ok{background:var(--b-600);color:#fff}
+@media (hover:hover){.push-prompt__btn--ok:hover{background:var(--b-700)}}
+.push-prompt__btn--dismiss{background:transparent;color:var(--t3);font-weight:var(--fw-semibold)}
+@media (hover:hover){.push-prompt__btn--dismiss:hover{color:var(--t2)}}
+@media(max-width:420px){
+  .push-prompt{flex-direction:column;align-items:stretch;text-align:center}
+  .push-prompt__actions{flex-direction:row;justify-content:center}
+}
+
+/* ── Interruptor (toggle switch) — substitui botões de texto
+   "Activo/Desligado" em preferências e opções on/off ── */
+.switch{
+  position:relative;display:inline-block;flex:0 0 auto;
+  width:44px;height:26px;
+}
+.switch input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer;z-index:1}
+.switch__track{
+  position:absolute;inset:0;border-radius:999px;
+  background:var(--g-200);transition:background .18s ease;
+}
+.switch__thumb{
+  position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;
+  background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);
+  transition:transform .18s ease;
+}
+.switch input:checked ~ .switch__track{background:var(--b-600)}
+.switch input:checked ~ .switch__thumb{transform:translateX(18px)}
+.switch input:disabled ~ .switch__track{opacity:.5;cursor:not-allowed}
+.switch input:focus-visible ~ .switch__track{box-shadow:0 0 0 3px var(--b-100)}
+
+/* ── Reações compactas nos cartões de produto (Explorar, bazar, favoritos) ── */
+.p-engage{
+  display:flex;align-items:center;gap:10px;margin-top:7px;min-height:15px;
+  padding-top:7px;border-top:1px solid var(--brd);
+}
+.p-engage--empty{display:none}
+.p-engage-item{
+  display:inline-flex;align-items:center;gap:3px;font-size:var(--fs-meta);color:var(--t4);
+  cursor:pointer;user-select:none;
+}
+.p-engage-item.active{color:var(--b-600);font-weight:var(--fw-bold)}
+
+/* ══════════════════════════════════════════════════════════════
+   REDES SOCIAIS — cartões do feed, carrossel, coração de duplo-toque,
+   histórias (progresso) e Reels. Partilhado por home.html,
+   explorar.html e reels.html.
+   ══════════════════════════════════════════════════════════════ */
+
+/* Vista de post em ecrã inteiro (ao tocar numa foto do feed) — fundo
+   preto, foto grande no topo, e por baixo o cabeçalho/legenda/reações
+   clonados do cartão, ao estilo do visualizador de fotos do Facebook. */
+.post-viewer{position:fixed;inset:0;background:#0B0E13;z-index:99999;display:flex;flex-direction:column;animation:fadeIn .15s ease;overflow-y:auto}
+.pv-topbar{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;padding:12px 14px;background:linear-gradient(rgba(0,0,0,.55),transparent)}
+.pv-icon-btn{width:38px;height:38px;border-radius:50%;background:transparent;border:none;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}
+.pv-icon-btn:active{opacity:.7}
+.pv-stage{position:relative;background:#000;min-height:38vh;max-height:78vh;flex:1;overflow:hidden}
+/* Várias fotos: arrasta horizontalmente para ver as seguintes (em vez
+   de setas) — mesmo padrão scroll-snap já usado no carrossel do
+   cartão do feed (.fc-carousel-track), para o gesto ser consistente
+   em toda a app. */
+.pv-track{display:flex;width:100%;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.pv-track::-webkit-scrollbar{display:none}
+.pv-slide{flex:0 0 100%;scroll-snap-align:center;display:flex;align-items:center;justify-content:center;height:100%}
+/* max-width/max-height (em vez de width:100%) para a foto encolher
+   preservando a proporção e ficar sempre centrada no espaço
+   disponível, nunca encostada a um canto. */
+.pv-slide img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block}
+.pv-count{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);color:#fff;font-size:var(--fs-sm);font-weight:var(--fw-bold);background:rgba(255,255,255,.16);padding:4px 12px;border-radius:99px}
+.pv-info{
+  background:#0B0E13;border-radius:0;margin-top:0;position:relative;z-index:1;padding-bottom:22px;
+  /* Sobrepõe as variáveis de cor de texto/superfície só aqui dentro, para
+     que o cabeçalho/legenda/reações clonados do cartão (que usam var(--t2),
+     var(--text), var(--surf2), etc. em estilo inline) fiquem sempre a
+     preceito num fundo escuro — independente do tema claro/escuro da app,
+     tal como o resto do visualizador de fotos (.pv-stage) já é sempre preto. */
+  --text:#EAF1F6;--t2:#9DACBE;--t3:#64748C;--t4:#6F829F;
+  --surf:#111111;--surf2:#161616;--surf3:#1C1C1C;
+  --brd:#202B3A;--brd2:#2C3A4D;
+  color:var(--text);
+}
+.pv-info .fc-post-header{padding-top:14px}
+.pv-info .online-dot{border-color:#0B0E13}
+
+/* Duplo-toque para gostar (estilo Instagram) */
+.heart-burst{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) scale(0);
+  filter:drop-shadow(0 2px 10px rgba(0,0,0,.35));
+  pointer-events:none;z-index:5;animation:heart-pop .9s ease forwards;
+}
+@keyframes heart-pop{
+  0%{transform:translate(-50%,-50%) scale(0);opacity:0}
+  15%{transform:translate(-50%,-50%) scale(1.15);opacity:1}
+  30%{transform:translate(-50%,-50%) scale(1);opacity:1}
+  75%{transform:translate(-50%,-50%) scale(1);opacity:1}
+  100%{transform:translate(-50%,-50%) scale(1.05);opacity:0}
+}
+
+/* Barra de progresso das histórias */
+@keyframes story-fill{from{width:0%}to{width:100%}}
+@keyframes storyViewerIn{from{opacity:0;transform:scale(.95)}to{opacity:1;transform:scale(1)}}
+
+/* Premir e segurar para pausar — esbate ligeiramente o cabeçalho/rodapé
+   como sinal visual de que a história está parada. */
+.story-is-paused #story-progress,
+.story-is-paused > div:nth-child(2),
+.story-is-paused #story-footer{opacity:.4;transition:opacity .15s}
+
+/* Reacções rápidas nas histórias */
+.story-quick-react-row{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-bottom:9px;padding-bottom:1px}
+.story-quick-react-row::-webkit-scrollbar{display:none}
+.story-quick-react{
+  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:50%;
+  width:38px;height:38px;font-size:var(--fs-h2);line-height:1;display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;cursor:pointer;transition:transform .15s;
+}
+.story-quick-react:active{transform:scale(.82)}
+.story-quick-react.sent{transform:scale(1.35)}
+@keyframes pulseSuccessKf{0%{transform:scale(1)}35%{transform:scale(1.08)}60%{transform:scale(.97)}100%{transform:scale(1)}}
+.pulse-success{animation:pulseSuccessKf .38s cubic-bezier(.34,1.56,.64,1)}
+
+/* Botão de gosto único (sem "dislike"), ao estilo redes sociais */
+.feed-like-btn .rx-emoji{transition:transform .15s ease}
+.feed-like-btn.liked{color:#E1306C}
+
+/* Emoji das reações (nativos do telefone — não SVG desenhado à mão),
+   cada um com a sua animaçãozinha engraçada. No botão pequeno da barra
+   do feed e na fila de comentários corre só 2 voltas quando a reacção
+   é escolhida (classe .rx-live); nos botões do selector (por escolher)
+   fica parada e só corre ao passar o dedo/rato — assim o feed não fica
+   todo a mexer sozinho ao fazer scroll. */
+.rx-emoji{display:inline-flex;line-height:1;transform-origin:50% 60%;animation-play-state:paused}
+.rx-emoji.rx-live{animation-play-state:running;animation-iteration-count:2}
+.fc-reaction-opt:active .rx-emoji,.cmts-qr-btn:active .rx-emoji{animation-play-state:running}@media (hover:hover){.fc-reaction-opt:hover .rx-emoji,
+.cmts-qr-btn:hover .rx-emoji{animation-play-state:running}}
+.fc-reaction-opt:active .rx-anim-5.rx-emoji::after,.cmts-qr-btn:active .rx-anim-5.rx-emoji::after,.fc-reaction-opt:active .rx-anim-5.rx-emoji::before,.cmts-qr-btn:active .rx-anim-5.rx-emoji::before{animation-play-state:running}@media (hover:hover){.fc-reaction-opt:hover .rx-anim-5.rx-emoji::after,
+.cmts-qr-btn:hover .rx-anim-5.rx-emoji::after,
+.fc-reaction-opt:hover .rx-anim-5.rx-emoji::before,
+.cmts-qr-btn:hover .rx-anim-5.rx-emoji::before{animation-play-state:running}}
+
+/* 1 · Adoro — coração a bater */
+@keyframes rxHeartbeat{0%,100%{transform:scale(1)}15%{transform:scale(1.22)}30%{transform:scale(1)}45%{transform:scale(1.15)}60%{transform:scale(1)}}
+.rx-anim-1{animation:rxHeartbeat 1.3s ease-in-out infinite}
+
+/* 2 · Like — polegar a acenar */
+@keyframes rxNod{0%,100%{transform:rotate(0)}25%{transform:rotate(-14deg)}50%{transform:rotate(0)}75%{transform:rotate(-8deg)}}
+.rx-anim-2{animation:rxNod 1.6s ease-in-out infinite}
+
+/* 3 · Riso — a rir às gargalhadas (sacode com força, como quem se
+   ri mesmo, e "respira" o tamanho a cada gargalhada) */
+@keyframes rxLaugh{
+  0%,100%{transform:translateY(0) rotate(0) scale(1)}
+  15%{transform:translateY(-3px) rotate(-11deg) scale(1.08)}
+  30%{transform:translateY(0) rotate(10deg) scale(.96)}
+  45%{transform:translateY(-3px) rotate(-11deg) scale(1.08)}
+  60%{transform:translateY(0) rotate(9deg) scale(.97)}
+  75%{transform:translateY(-2px) rotate(-7deg) scale(1.05)}
+  88%{transform:translateY(0) rotate(4deg) scale(1)}
+}
+.rx-anim-3{animation:rxLaugh .85s ease-in-out infinite}
+
+/* 4 · Uau — sobressalto de espanto: salta, estica, e treme um pouco
+   ao aterrar (como quem leva um choque) */
+@keyframes rxWow{
+  0%,100%{transform:translateY(0) scale(1) rotate(0)}
+  18%{transform:translateY(-7px) scale(1.2,.86) rotate(0)}
+  34%{transform:translateY(0) scale(.92,1.12) rotate(0)}
+  46%{transform:translateY(-2px) scale(1.05) rotate(-4deg)}
+  56%{transform:translateY(0) scale(1) rotate(4deg)}
+  66%{transform:translateY(-1px) scale(1) rotate(-2deg)}
+  76%{transform:translateY(0) scale(1) rotate(0)}
+}
+.rx-anim-4{animation:rxWow 1.35s cubic-bezier(.36,.07,.19,.97) infinite}
+
+/* 5 · Triste — entristece-se aos poucos (vai "murchando" — baixa e
+   encolhe ligeiramente) e larga uma lágrima atrás da outra */
+@keyframes rxDroop{0%{transform:translateY(0) scale(1)}50%{transform:translateY(3px) scale(.94)}100%{transform:translateY(0) scale(1)}}
+.rx-anim-5{position:relative;animation:rxDroop 2.4s ease-in-out infinite}
+/* Excepção: ao contrário das outras 6 reações (que correm só 2 voltas e
+   páram — ver .rx-emoji.rx-live acima), a reacção de Triste continua a
+   animar-se sem parar depois de escolhida/mostrada num post. Especificidade
+   de 3 classes vence a regra .rx-emoji.rx-live (2 classes) que fixa 2 voltas. */
+.rx-emoji.rx-live.rx-anim-5{animation-iteration-count:infinite}
+.rx-anim-5::after,.rx-anim-5::before{content:'💧';position:absolute;top:52%;font-size:.4em;opacity:0;animation:rxTear 2.4s ease-in infinite;animation-play-state:inherit}
+.rx-anim-5::after{left:60%}
+.rx-anim-5::before{left:32%;animation-delay:1.1s}
+@keyframes rxTear{0%{opacity:0;transform:translateY(0) scale(.6)}10%{opacity:1}55%{opacity:0;transform:translateY(11px) scale(.9)}100%{opacity:0}}
+
+/* 6 · Grr — treme de raiva, com um "aro" vermelho a pulsar por trás
+   (como fumo/calor a sair) */
+@keyframes rxShake{0%,100%{transform:translateX(0) rotate(0) scale(1)}20%{transform:translateX(-3px) rotate(-6deg) scale(1.05)}40%{transform:translateX(3px) rotate(6deg) scale(1.05)}60%{transform:translateX(-3px) rotate(-5deg) scale(1.03)}80%{transform:translateX(3px) rotate(5deg) scale(1.03)}}
+.rx-anim-6{animation:rxShake .38s ease-in-out infinite;filter:drop-shadow(0 0 3px rgba(233,113,15,.6))}
+
+/* 7 · Aplaudir — a aplaudir */
+@keyframes rxClap{0%,100%{transform:scale(1) rotate(0)}25%{transform:scale(1.18) rotate(-10deg)}50%{transform:scale(1) rotate(0)}75%{transform:scale(1.18) rotate(10deg)}}
+.rx-anim-7{animation:rxClap .9s ease-in-out infinite}
+
+/* Barra de reações — cada acção (reagir/comentar/partilhar/guardar) é
+   o seu próprio pill, mesmo tamanho, os 4 a dividir 100% da largura
+   entre si (flex:1 em todos — nenhum fica maior/mais pequeno consoante
+   o texto/número que mostra). Usa os mesmos onclick/atributos data-*
+   de sempre (reactFeed/shareFeed/toggleFeedComments), só muda a
+   apresentação.
+   Ronda 67 (pedido com print de referência) — antes cada botão tinha
+   o tamanho do seu próprio conteúdo (ícone+número), por isso reagir/
+   comentar/partilhar/guardar ficavam todos com larguras diferentes e
+   sobrava espaço vazio à direita antes do "guardar". Agora os 4 usam
+   flex:1 dentro de .fc-reactions-row — ocupam sempre a largura toda
+   do cartão, por igual, sem espaço morto. */
+/* Ronda 69 (pedido com print de referência) — reagir/comentar/
+   partilhar/guardar passam a esticar de parede a parede do cartão,
+   tal como a imagem por cima (sem o padding lateral de 14px que só o
+   resumo/legenda mantêm) — "Adoro" cola à margem esquerda, "Guardar"
+   à direita. Ovais 40% mais baixas (padding vertical/fonte/gap
+   reduzidos) e a legenda passa a vir logo a seguir, sem gap grande. */
+.fc-reactions-row{display:flex;align-items:stretch;gap:8px;padding:0 0 6px}
+/* Ronda 70 — mesmo sem nenhuma reacção/comentário ainda (.fc-summary-row
+   não é gerada nesse caso), tem de sobrar espaço entre a imagem e os
+   botões Adoro/Comentar/Partilhar/Guardar — antes colavam-se directamente
+   à imagem quando o post ainda não tinha interações. */
+.fc-reactions-wrap{margin:12px 0 4px}
+.fc-r-summary{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--surf2);border:1px solid var(--brd);margin:0 0 6px;padding:0;cursor:pointer}
+.fc-r-summary-ico{display:inline-flex;transform:scale(1.05)}
+/* .fc-summary-row e classes associadas (.fc-reaction-summary,
+   .fc-rs-icons, .fc-rs-badge, .fc-rs-comments) — linha-resumo com os
+   emblemas de reação sobrepostos + "N comentários", usada antes de os
+   próprios botões Adoro/Comentar/Partilhar passarem a mostrar a
+   contagem directamente (pedido: sem texto nos cartões, só ícone +
+   número). Ficou sem uso, mantido caso volte a fazer sentido. */
+.fc-summary-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 14px 6px}
+.fc-reaction-summary{display:flex;align-items:center;gap:6px;background:none;border:none;padding:0;font-size:var(--fs-sm);font-weight:var(--fw-semibold);color:var(--t3);cursor:pointer;font-family:var(--f-body)}
+.fc-rs-icons{display:inline-flex;align-items:center}
+.fc-rs-badge{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:17px;height:17px;border-radius:50%;font-size:11px;line-height:1;
+  border:1.5px solid var(--surf);box-shadow:0 0 0 .5px var(--brd);
+  background:var(--surf2);
+}
+.fc-rs-badge--heart{background:var(--red);color:#fff;z-index:2}
+.fc-rs-badge--like{background:#0866FF;color:#fff;margin-left:-6px;z-index:1}
+.fc-rs-comments{background:none;border:none;padding:0;font-size:var(--fs-sm);font-weight:var(--fw-semibold);color:var(--t3);cursor:pointer;font-family:var(--f-body)}
+/* Ronda 71 — cartões de reagir/comentar/partilhar/guardar +30% de
+   altura (pedido explícito): padding vertical 5px→6.5px, alinhado ao
+   ícone/fonte também aumentados (ver app.js e .fc-r-save).
+   Ronda seguinte (pedido do Darwin) — -20% de altura a partir daí:
+   padding vertical 6.5px→5.2px. */
+.fc-r-item{
+  display:flex;align-items:center;justify-content:center;gap:4px;
+  flex:1;min-width:0;box-sizing:border-box;
+  background:var(--surf2);border:1px solid var(--brd);border-radius:var(--pill);
+  padding:5.2px 6px;font-size:var(--fs-md);font-weight:var(--fw-bold);color:var(--t2);
+  cursor:pointer;font-family:var(--f-body);
+  transition:background .15s ease,border-color .15s ease,transform .1s ease;
+}
+.fc-r-item:active{transform:scale(.95)}
+.fc-r-item svg{flex-shrink:0;transition:transform .15s ease}
+.fc-r-item span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* Reagir/aplaudir com reacção activa — pill preenchido, como na
+   referência (verde), em vez de só mudar a cor do texto. */
+.fc-r-item.liked{background:var(--b-500);border-color:var(--b-500);color:#fff}
+.fc-r-save{
+  flex:1;min-width:0;box-sizing:border-box;gap:4px;
+  display:flex;align-items:center;justify-content:center;
+  background:var(--surf2);border:1px solid var(--brd);border-radius:var(--pill);
+  padding:5.2px 6px;font-size:var(--fs-md);font-weight:var(--fw-bold);color:var(--t3);cursor:pointer;
+  transition:background .15s ease,border-color .15s ease,transform .1s ease;
+}
+.fc-r-save:active{transform:scale(.95)}
+.fc-r-save.saved{background:var(--surf);border-color:var(--text);color:var(--text)}
+
+
+/* .fc-pill — redesign alternativo anterior (pill isolado, largura ao
+   conteúdo); mantido sem uso, ver histórico acima caso volte a fazer
+   sentido no futuro. */
+.fc-pill{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  min-height:38px;min-width:64px;box-sizing:border-box;
+  background:var(--surf2);border:1px solid var(--brd);border-radius:var(--pill);
+  padding:8px 13px;font-size:var(--fs-body-sm);font-weight:var(--fw-bold);color:var(--t2);
+  cursor:pointer;font-family:var(--f-body);transition:background .15s ease,border-color .15s ease,transform .1s ease;
+}
+.fc-pill:active{transform:scale(.95)}
+.fc-pill-ico{display:inline-flex;flex-shrink:0}
+.fc-pill-ico svg{display:block}
+.fc-pill-ico-emoji{font-size:15px;line-height:1}
+.fc-pill-reaction.on{color:#fff;border-color:transparent}
+.fc-pill-reaction.on .fc-pill-count{color:#fff}
+.fc-pill-count{font-weight:var(--fw-black)}
+.fc-pill-save{margin-left:auto;width:38px;min-width:38px;padding:0}
+.fc-pill-save.on{color:var(--text);border-color:var(--text)}
+
+/* Separadores da folha "Quem reagiu" (Todas/❤️/👍/…) */
+.rx-tab{flex-shrink:0;display:flex;align-items:center;gap:5px;padding:7px 13px;border-radius:var(--pill);border:1px solid var(--brd);background:var(--surf2);color:var(--t3);font-size:var(--fs-body-sm);font-weight:var(--fw-bold);cursor:pointer;white-space:nowrap}
+.rx-tab.on{background:var(--surf);border-color:var(--text);color:var(--text)}
+.rx-tab b{font-weight:var(--fw-bold)}
+
+/* Selector de reacções (premir e segurar) — fila flutuante com as 7
+   reacções, ancorada por cima do botão que foi premido. Cartões +30%
+   (era padding 6px / ícone 26px / passo de 40px por opção). */
+.fc-reaction-picker{
+  position:fixed;z-index:200;display:flex;gap:3px;padding:8px;
+  background:var(--surf);border-radius:var(--pill);box-shadow:var(--sh3,var(--sh2));
+  border:1px solid var(--brd);opacity:0;transform:translateY(8px) scale(.9);
+  transition:opacity .16s ease,transform .16s cubic-bezier(.34,1.56,.64,1);pointer-events:none;
+}
+.fc-reaction-picker.on{opacity:1;transform:translateY(0) scale(1);pointer-events:auto}
+.fc-reaction-opt{background:none;border:none;padding:8px;border-radius:50%;cursor:pointer;display:flex;transition:transform .12s ease,background .12s ease}
+.fc-reaction-opt:active{transform:scale(1.3);background:var(--surf2)}
+@media(hover:hover){.fc-reaction-opt:hover{transform:scale(1.25);background:var(--surf2)}}
+
+
+/* Carrossel de imagens no cartão do feed */
+.fc-carousel{position:relative;width:100%}
+.fc-carousel-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.fc-carousel-track::-webkit-scrollbar{display:none}
+.fc-carousel-track img{flex:0 0 100%;scroll-snap-align:center;width:100%;aspect-ratio:1/1;object-fit:cover}
+.fc-carousel-track .fc-img-frame{flex:0 0 100%;scroll-snap-align:center}
+/* Ronda 70 — cartões do feed 40% mais altos (era 1/1, quadrado): a
+   imagem é quem domina a altura do cartão, por isso sobe-se a proporção
+   dela para 1/1.4. Só afecta o feed (.feed-card) — outros usos futuros
+   de .fc-img-frame fora do feed ficam no 1/1 original. */
+.fc-img-frame{position:relative;width:100%;aspect-ratio:1/1;overflow:hidden;background:#000}
+.feed-card .fc-img-frame{aspect-ratio:1/1.4}
+.fc-img-bg{display:none}
+.fc-img-fg{position:relative;z-index:1;width:100%;height:100%;object-fit:cover;display:block;filter:saturate(1.08) contrast(1.04)}
+.fc-carousel-dots{position:absolute;bottom:8px;left:0;right:0;display:flex;justify-content:center;gap:5px}
+.fc-carousel-dots span{width:5.5px;height:5.5px;border-radius:50%;background:rgba(255,255,255,.55)}
+.fc-carousel-dots span.on{background:#fff}
+.fc-carousel-count{position:absolute;top:8px;right:8px;background:rgba(0,0,0,.55);color:#fff;font-size:var(--fs-2xs);font-weight:var(--fw-bold);padding:2px 7px;border-radius:var(--pill)}
+
+/* Ronda 72 — Sondagens (esquema próprio inspirado no do YouTube:
+   resultados só depois de votar). */
+.poll-card2{padding:14px;display:flex;flex-direction:column;gap:10px}
+.poll2-q{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:800;color:var(--text);font-family:var(--f-display)}
+.poll2-q svg{color:var(--a-500);flex-shrink:0}
+.poll2-options{display:flex;flex-direction:column;gap:8px}
+.poll2-opt{
+  position:relative;width:100%;text-align:left;border:1.5px solid var(--brd);border-radius:var(--pill);
+  padding:12px 16px;background:var(--surf2);overflow:hidden;cursor:pointer;min-height:44px;
+  transition:border-color .15s ease,background .15s ease;
+}
+.poll2-opt:active{background:var(--surf3)}
+.poll2-opt:disabled{cursor:default}
+.poll2-opt.is-mine{border-color:var(--a-500)}
+.poll2-fill{position:absolute;inset:0;background:linear-gradient(90deg,var(--a-100,var(--ac-232-245-236)),var(--a-100,var(--ac-232-245-236)));z-index:0;transition:width .3s ease}
+.poll2-opt.is-mine .poll2-fill{background:linear-gradient(90deg,rgba(212,175,55,.22),rgba(212,175,55,.22))}
+.poll2-opt-row{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14px;font-weight:600;color:var(--text)}
+.poll2-opt-text{display:flex;align-items:center;gap:7px}
+.poll2-check{width:18px;height:18px;border-radius:50%;background:var(--a-500);color:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.poll2-pct{font-weight:800;color:var(--t3);flex-shrink:0}
+.poll2-meta{font-size:12px;color:var(--t4);display:flex;justify-content:space-between;padding:0 2px}
+
+/* Etiqueta de tipo no cartão do feed — usada na Home e em Meus Anúncios */
+.fc-type-tag{font-size:var(--fs-3xs);font-weight:var(--fw-bold);padding:2px 7px;border-radius:var(--pill);letter-spacing:var(--ls-normal)}
+.fc-type-tag--product{background:var(--b-50);color:var(--b-700)}
+.fc-type-tag--post{background:#FFF4C6;color:#BD5200}
+.fc-tag-badges{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 10px}
+.fc-tag-badge{display:inline-flex;align-items:center;gap:4px;font-size:var(--fs-meta);font-weight:var(--fw-bold);padding:3px 9px 3px 7px;border-radius:var(--pill)}
+.fc-tag-badge svg{width:12px;height:12px;flex-shrink:0}
+.fc-verified{display:inline-flex;color:var(--b-600);flex-shrink:0}
+/* Anúncios do feed: sem cantos arredondados nem borda lateral —
+   ocupam toda a largura do ecrã, como no Instagram. Só uma linha
+   fina a separar um anúncio do seguinte. */
+/* content-visibility:auto (Set 2026) — poupa layout/pintura para
+   cartões fora do ecrã, complementando o windowing de virtual-feed.js
+   (que só substitui cartões MUITO longe por marcadores; isto ajuda
+   também os que ficam só um pouco fora da vista). contain-intrinsic-
+   size dá uma estimativa de altura para esses cartões nunca pintados
+   ainda — depois de um cartão já ter sido mostrado uma vez, os
+   browsers modernos guardam o tamanho real ("remembered size"), por
+   isso VirtualFeed.prune() (que só mede cartões já vistos/scrollados,
+   nunca os que ainda não apareceram) continua a medir a altura
+   verdadeira, não esta estimativa — sem isso, o marcador ficava com
+   altura errada e o scroll saltava. */
+.feed-card{border-radius:0;box-shadow:none;border-left:none;border-right:none;border-top:none;border-bottom:1px solid var(--brd);content-visibility:auto;contain-intrinsic-size:0 620px}
+.feed-card::before{display:none}
+/* Em computador o feed deixa de ter coluna própria — acompanha a
+   mesma largura do .pg-body/topbar (com ou sem o menu lateral
+   aberto), em vez de ficar preso a uma coluna de 560px. */
+@media(min-width:901px){
+  #feed-list{max-width:none;margin:0}
+}
+/* Em computador, o cartão inteiro da publicação (cabeçalho "Loja +
+   Seguir" incluído) ocupa 100% da largura disponível — a mesma que
+   o topbar usa — em vez de ficar preso a uma coluna estreita.
+   Usa largura relativa ao próprio contentor (não vw), por isso
+   acompanha correctamente o deslocamento quando o menu lateral abre.
+   A foto mantém sempre a sua proporção original (sem cortar/esticar);
+   se sobrar espaço nas laterais, preenche-se com uma cópia desfocada
+   e ampliada da própria foto, para nunca haver espaço em branco. */
+@media(min-width:901px){
+  .feed-card .fc-img-frame{
+    aspect-ratio:unset;height:min(72vh,640px)
+  }
+  .feed-card .fc-img-bg{
+    display:block;position:absolute;inset:0;background-size:cover;background-position:center;
+    filter:blur(35px) brightness(.55);transform:scale(1.15)
+  }
+  .feed-card .fc-img-fg{object-fit:contain}
+}
+@media(max-width:640px){
+  #feed-list{gap:0!important}
+  #feed-list .feed-card{margin-left:-14px;margin-right:-14px;width:calc(100% + 28px)}
+}
+
+/* Barra de compra — produto associado a um Post/História: preço à
+   esquerda, botão "Comprar" à direita, mesma leitura visual dos Reels.
+   Fica sempre no fundo da publicação, por cima da legenda/descrição. */
+.fc-buy-bar{
+  position:absolute;left:0;right:0;bottom:0;z-index:1;
+  display:flex;align-items:flex-end;justify-content:space-between;gap:10px;
+  padding:26px 12px 4px;
+  background:linear-gradient(0deg,rgba(0,0,0,.72) 0%,rgba(0,0,0,.32) 65%,transparent 100%);
+}
+.fc-buy-price{color:var(--b-400);font-size:var(--fs-lg);font-weight:var(--fw-black);text-shadow:0 1px 3px rgba(0,0,0,.5);letter-spacing:var(--ls-snug)}
+/* Sem fundo — ícone em cima, "Comprar" por baixo (mesma linguagem dos
+   botões da barra lateral dos Reels, não um botão preenchido). */
+.fc-buy-btn{
+  display:flex;flex-direction:column;align-items:center;gap:2px;
+  background:none;border:none;color:#fff;
+  font-size:var(--fs-meta);font-weight:var(--fw-black);letter-spacing:var(--ls-normal);
+  flex-shrink:0;cursor:pointer;padding:0;transition:var(--tr-vis);
+}
+.fc-buy-btn svg{filter:drop-shadow(0 1px 3px rgba(0,0,0,.5))}
+.fc-buy-btn:active{transform:scale(.9)}
+/* Variante sem imagem — barra "plana", sem gradiente escuro, cores do tema */
+.fc-buy-bar--inline{position:static;background:none;padding:0 0 10px;margin:0;align-items:center}
+.fc-buy-bar--inline .fc-buy-price{color:var(--b-700);text-shadow:none}
+.fc-buy-bar--inline .fc-buy-btn{color:var(--b-700)}
+.fc-buy-bar--inline .fc-buy-btn svg{filter:none}
+/* Variante para Histórias — sem barra/sombra de fundo própria (essa
+   sombra entrava em conflito visual com a legenda e com a faixa de
+   reações rápidas + responder, logo abaixo). A legibilidade do preço
+   e do botão "Comprar" vem só do text-shadow/drop-shadow de cada um. */
+.fc-buy-bar--story{padding:10px 14px}
+
+/* Legenda truncada com "Ver mais" */
+.fc-caption.truncated{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.fc-caption-more{background:none;border:none;padding:0;color:var(--t4);font-size:var(--fs-sm);font-weight:var(--fw-bold);cursor:pointer}
+/* Ronda 73 — mesma ideia do "Ver mais" do feed, mas para blocos de
+   texto mais longos e fora do feed (descrição de produto, bio da
+   loja): 4 linhas em vez de 2, e o botão a verde (cor de destaque)
+   em vez de cinzento, porque aqui não está ao lado de outras acções
+   sociais a competir por atenção. */
+.ig-desc.truncated{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.ig-desc-more{background:none;border:none;padding:0;margin-top:2px;color:var(--b-600);font-size:13px;font-weight:700;cursor:pointer}
+
+/* Composer estilo Facebook no topo do feed */
+.fc-composer{transition:background .15s ease}
+.fc-composer:active{background:var(--surf3)}
+
+/* ── Reels (vertical, ecrã inteiro, ao estilo TikTok) ─────────────── */
+.reel-scroll{
+  height:100vh;height:100dvh;
+  overflow:hidden;background:#000;position:relative;
+  touch-action:none;
+}
+/* Pista com todos os reels empilhados na vertical — a posição é
+   controlada inteiramente por JS (translateY em px), não por scroll
+   nativo. É isto que garante "um gesto = um reel", em vez do
+   scroll-snap nativo que em ecrãs rápidos/trackpads pode saltar vários
+   de uma vez. */
+.reel-track{width:100%;will-change:transform}
+.reel-track.dragging{transition:none}
+.reel-track:not(.dragging){transition:transform var(--rt,.32s) cubic-bezier(.22,.68,0,1)}
+.reel-slide{
+  position:relative;width:100%;height:100vh;height:100dvh;
+  display:flex;align-items:center;justify-content:center;overflow:hidden;
+}
+.reel-media{position:relative;width:100%;height:100%;overflow:hidden;background:#000}
+.reel-tap-icon{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) scale(.7);width:64px;height:64px;border-radius:50%;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;color:#fff;pointer-events:none;opacity:0;z-index:3}
+.reel-tap-icon.show{animation:reelTapFlash .55s ease forwards}
+@keyframes reelTapFlash{0%{opacity:0;transform:translate(-50%,-50%) scale(.6)}18%{opacity:1;transform:translate(-50%,-50%) scale(1)}75%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.06)}}
+/* .reel-bg já vem desfocado do próprio Cloudinary (e_blur:1200 no
+   URL) — o filter:blur(30px) aqui era um SEGUNDO desfoque em cima
+   disso: além de pesado para o telemóvel repintar em cada slide,
+   turvava mais a imagem já de si em baixa qualidade, dando um ar
+   "granulado"/estranho na moldura. Mantém-se só o escurecer. */
+.reel-bg{position:absolute;inset:-8%;width:116%;height:116%;object-fit:cover;opacity:.55;transform:scale(1.02)}
+.reel-fg{position:relative;z-index:1;display:block;width:100%;height:100%;object-fit:contain}
+.reel-gradient{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.75) 0%,rgba(0,0,0,0) 38%,rgba(0,0,0,.35) 100%);pointer-events:none}
+.reel-info{position:absolute;left:14px;right:78px;bottom:calc(86px + env(safe-area-inset-bottom));color:#fff;z-index:2}
+.reel-actions{position:absolute;right:10px;bottom:calc(86px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:21px;z-index:2}
+/* Barra de progresso do reel — arrastável para avançar/recuar no
+   vídeo, ao estilo TikTok/Instagram. A área de toque (.reel-progress)
+   é bem maior que a linha visível (.reel-progress-track), para não
+   obrigar a acertar num traço fino de 3px num ecrã de telemóvel. */
+.reel-progress{position:absolute;left:12px;right:12px;bottom:calc(60px + env(safe-area-inset-bottom));height:22px;display:flex;align-items:center;z-index:4;touch-action:none}
+.reel-progress-track{position:relative;width:100%;height:3px;border-radius:3px;background:rgba(255,255,255,.3)}
+.reel-progress-fill{position:absolute;left:0;top:0;height:100%;border-radius:3px;background:#fff;width:0%}
+.reel-progress-thumb{position:absolute;top:50%;width:12px;height:12px;border-radius:50%;background:#fff;transform:translate(-50%,-50%) scale(0);box-shadow:0 1px 5px rgba(0,0,0,.45);left:0%;transition:transform .12s ease}
+.reel-progress.active .reel-progress-thumb{transform:translate(-50%,-50%) scale(1)}
+.reel-progress.active .reel-progress-track{height:4px}
+.reel-action-btn{background:none;border:none;color:#fff;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:var(--fs-meta);font-weight:var(--fw-bold);cursor:pointer}
+.reel-action-btn svg{filter:drop-shadow(0 1px 3px rgba(0,0,0,.4))}
+.reel-action-btn.liked{color:#E1306C}
+.reel-action-btn.faved{color:#F5C518}
+.reel-action-btn--disabled{opacity:.45}
+/* Cada ícone ganha o seu próprio "cartão" — um círculo translúcido por
+   trás, em vez de flutuar sozinho sobre o vídeo. Mesma família visual
+   (redondo, com fundo) dos pills do feed, adaptada ao contexto de
+   overlay sobre vídeo. */
+.reel-ico-badge{
+  width:42px;height:42px;border-radius:50%;
+  background:rgba(0,0,0,.32);backdrop-filter:blur(2px);
+  display:flex;align-items:center;justify-content:center;
+  transition:background .15s ease,transform .1s ease;
+}
+.reel-action-btn:active .reel-ico-badge{transform:scale(.88);background:rgba(0,0,0,.46)}
+.reel-action-btn.liked .reel-ico-badge{background:rgba(225,48,108,.28)}
+.reel-action-btn.faved .reel-ico-badge{background:rgba(245,197,24,.24)}
+.reel-ico-badge--buy{background:var(--b-600);box-shadow:0 3px 10px rgba(var(--ac-0-184-55-rgb),0.45)}
+
+/* Barra superior flutuante (substitui o #topbar, escondido nesta página) */
+.reel-topbar{
+  position:fixed;top:0;left:0;right:0;z-index:60;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:calc(10px + env(safe-area-inset-top)) 14px 32px;
+  background:linear-gradient(to bottom,rgba(0,0,0,.65),transparent);
+  pointer-events:none;
+}
+.reel-topbar>*{pointer-events:auto}
+/* Separador "Para ti" / "A seguir", ao estilo TikTok, no centro da
+   barra superior dos Reels. */
+.reel-tabs{display:flex;gap:20px}
+.reel-tab-btn{background:none;border:none;color:rgba(255,255,255,.62);font-weight:var(--fw-bold);font-size:var(--fs-body);padding:4px 0;cursor:pointer;position:relative;text-shadow:0 1px 3px rgba(0,0,0,.4)}
+.reel-tab-btn.active{color:#fff}
+.reel-tab-btn.active::after{content:'';position:absolute;left:2px;right:2px;bottom:-7px;height:2.5px;background:#fff;border-radius:2px}
+.reel-back-btn{
+  width:36px;height:36px;border-radius:50%;background:rgba(0,0,0,.35);
+  border:none;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;
+}
+.reel-mute-btn{
+  position:absolute;top:calc(66px + env(safe-area-inset-top));right:14px;z-index:2;
+  width:34px;height:34px;border-radius:50%;background:rgba(0,0,0,.35);
+  border:none;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;
+}
+/* Ronda 72 — cartão-anúncio de Reel dentro do feed misto: já não
+   auto-reproduz vídeo nenhum, é só um cartaz estático (poster/1ª foto)
+   com altura limitada (330px, bem menor que o antigo tecto de 640px
+   pensado para vídeo a tocar) a expor que o Reel existe — clicar em
+   qualquer parte leva para reels.html, onde o vídeo de facto toca. */
+.fc-reel-teaser{position:relative;width:100%;height:330px;overflow:hidden;background:#000;cursor:pointer}
+.fc-reel-teaser img{width:100%;height:100%;object-fit:cover;display:block}
+.fc-reel-teaser-scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 55%,rgba(0,0,0,.55) 100%)}
+.fc-reel-teaser-play{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:2;
+  width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.45);
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 0 0 2px rgba(255,255,255,.5);
+}
+.fc-reel-teaser-badge{position:absolute;top:10px;left:10px;z-index:2;background:rgba(0,0,0,.55);color:#fff;font-size:11px;font-weight:700;padding:3px 9px;border-radius:10px;display:flex;align-items:center;gap:4px}
+.fc-reel-teaser-count{position:absolute;top:10px;right:10px;z-index:2;background:rgba(0,0,0,.55);color:#fff;font-size:11px;font-weight:700;padding:2px 8px;border-radius:10px}
+.fc-reel-teaser-cta{position:absolute;bottom:10px;left:10px;z-index:2;color:#fff;font-size:12px;font-weight:700;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+
+/* Modo ecrã inteiro: esconde o topbar normal, remove margens/padding
+   reservados para o layout habitual, e transforma a bottom-nav numa
+   barra flutuante translúcida por cima do conteúdo (em vez de empurrar
+   o conteúdo para cima e desperdiçar altura de ecrã). */
+html:has(body.reels-fullscreen){overflow:hidden}
+@supports not selector(:has(*)){body.reels-fullscreen{overflow:hidden}}
+body.reels-fullscreen #topbar{display:none}
+body.reels-fullscreen #main{margin-left:0!important}
+body.reels-fullscreen #view,
+body.reels-fullscreen .pg-body{padding:0!important;max-width:none!important;margin:0!important}
+body.reels-fullscreen.has-bottom-nav #view,
+body.reels-fullscreen.has-bottom-nav #main{padding-bottom:0!important}
+body.reels-fullscreen .bottom-nav{
+  background:rgba(0,0,0,.32);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border-top:1px solid rgba(255,255,255,.1);box-shadow:none;
+}
+body.reels-fullscreen .bn-item{color:rgba(255,255,255,.75)}
+body.reels-fullscreen .bn-item.active{color:#fff}
+body.reels-fullscreen .bn-item-main-ico{border-color:rgba(0,0,0,.32)}
+@media(min-width:901px){
+  body.reels-fullscreen #sidebar{display:none}
+  body.reels-fullscreen #main{margin-left:0!important}
+}
+
+/* ── Drawer de comentários dos Reels (estilo TikTok) ─────────────────
+   Folha que sobe do fundo: cabeçalho com contagem + fechar, lista de
+   comentários (avatar / nome / texto / hora + Responder / gosto à
+   direita), respostas indentadas por baixo de "Ver N respostas", e uma
+   barra de composição fixa em baixo com foto/emoji/@ ao lado do input. */
+.cmts-bd{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:100000;display:flex;align-items:flex-end}
+.cmts-sheet{background:var(--surf);width:100%;height:75vh;max-height:75vh;display:flex;flex-direction:column;border-radius:var(--rxl) var(--rxl) 0 0;box-shadow:0 -8px 30px rgba(0,0,0,.28)}
+.cmts-drag{width:36px;height:4px;border-radius:2px;background:var(--brd2);margin:10px auto 2px;flex-shrink:0}
+.cmts-hd{display:flex;align-items:center;justify-content:center;position:relative;padding:12px 16px;flex-shrink:0}
+.cmts-hd b{font-size:var(--fs-body);font-weight:var(--fw-black);display:flex;align-items:center;gap:7px}
+.cmts-hd .modal-x{position:absolute;right:12px;top:6px}
+.cmts-count-badge{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 6px;border-radius:var(--pill);background:var(--grn);color:#fff;font-size:var(--fs-meta);font-weight:var(--fw-black)}
+.cmts-tabs{display:flex;align-items:center;gap:4px;padding:0 12px;border-bottom:1px solid var(--brd);flex-shrink:0}
+.cmts-tab{background:none;border:none;padding:10px 10px 9px;font-size:var(--fs-sm);font-weight:var(--fw-bold);color:var(--t4);cursor:pointer;border-bottom:2px solid transparent;display:flex;align-items:center;gap:4px}
+.cmts-tab svg{width:11px;height:11px;transform:rotate(90deg)}
+.cmts-tab.on{color:var(--grn);border-bottom-color:var(--grn)}
+.cmts-sort-btn{margin-left:auto;background:none;border:none;padding:8px;color:var(--t4);cursor:pointer;display:flex}
+.cmts-list{flex:1;overflow-y:auto;padding:6px 16px 10px;-webkit-overflow-scrolling:touch}
+.cmt-row{display:flex;gap:10px;padding:12px 0}
+.cmt-row.is-reply{padding-left:0}
+.cmt-avatar{flex-shrink:0}
+.cmt-body{flex:1;min-width:0}
+.cmt-name-line{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.cmt-name{font-size:var(--fs-sm);font-weight:var(--fw-bold);color:var(--t3)}
+.cmt-creator-tag{font-size:var(--fs-2xs);font-weight:var(--fw-bold);color:var(--grn)}
+.cmt-role-badge{font-size:var(--fs-2xs);font-weight:var(--fw-bold);padding:1px 7px;border-radius:var(--pill);background:var(--surf3);color:var(--t3)}
+.cmt-role-badge--buyer{background:var(--b-50);color:var(--b-600)}
+.cmt-role-badge--seller{background:var(--g-100);color:var(--grn)}
+.cmt-text{font-size:var(--fs-body-sm);color:var(--text);margin:3px 0 0;line-height:var(--lh-normal);word-break:break-word;white-space:pre-wrap}
+.cmt-meta{display:flex;align-items:center;gap:16px;margin-top:7px}
+.cmt-meta span, .cmt-meta button{font-size:var(--fs-meta);color:var(--t4);background:none;border:none;padding:0;cursor:pointer;font-weight:var(--fw-semibold)}
+.cmt-like{display:flex;flex-direction:column;align-items:center;gap:3px;flex-shrink:0;background:none;border:none;color:var(--t4);cursor:pointer;padding:2px 0 0}
+.cmt-like span{font-size:var(--fs-2xs);font-weight:var(--fw-semibold)}
+.cmt-like.liked{color:#E1306C}
+.cmt-replies-toggle{display:flex;align-items:center;gap:6px;margin-top:10px;background:none;border:none;color:var(--t4);font-size:var(--fs-sm);font-weight:var(--fw-bold);cursor:pointer;padding:0}
+.cmt-replies-toggle::before{content:'';display:block;width:22px;height:1px;background:var(--brd2)}
+.cmt-replies{margin-top:4px}
+.cmt-replies .cmt-row{padding-top:10px;padding-bottom:10px}
+.cmts-input-bar{display:flex;align-items:center;gap:10px;padding:10px 14px;border-top:1px solid var(--brd);background:var(--surf);flex-shrink:0}
+.cmts-input-bar input{flex:1;border-radius:var(--pill);background:var(--surf2);border:1px solid var(--brd);padding:9px 16px;font-size:var(--fs-body-sm)}
+.cmts-input-icons{display:flex;align-items:center;gap:14px;color:var(--t4);flex-shrink:0}
+.cmts-input-icons button{background:none;border:none;color:inherit;cursor:pointer;display:flex;padding:0}
+.cmts-quick{padding:2px 16px calc(env(safe-area-inset-bottom,0px) + 12px);flex-shrink:0}
+.cmts-quick-label{display:block;font-size:var(--fs-meta);font-weight:var(--fw-bold);color:var(--t4);margin-bottom:8px}
+.cmts-quick-row{display:flex;align-items:center;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:2px}
+.cmts-qr-btn{flex-shrink:0;width:36px;height:36px;border-radius:50%;border:none;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .12s ease}
+.cmts-qr-btn svg{width:18px;height:18px}
+.cmts-qr-btn.on{box-shadow:0 0 0 2px currentColor}
+.cmts-qr-btn:active{transform:scale(1.15)}
+.cmts-empty{display:flex;flex-direction:column;align-items:center;text-align:center;color:var(--t4);padding:44px 30px}
+.cmts-empty-ico{width:64px;height:64px;border-radius:50%;background:var(--g-100);color:var(--grn);display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.cmts-empty h3{font-size:var(--fs-body);font-weight:var(--fw-black);color:var(--text);margin:0 0 4px}
+.cmts-empty p{font-size:var(--fs-sm);color:var(--t4);margin:0}
+

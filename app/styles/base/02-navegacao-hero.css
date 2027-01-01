@@ -1,0 +1,457 @@
+/* ══════════════════════════════════════
+   BADGES
+══════════════════════════════════════ */
+.badge{
+  display:inline-flex;align-items:center;gap:4px;
+  font-family:var(--f-display);
+  padding:3px 10px;border-radius:var(--pill);
+  font-size:var(--fs-2xs);font-weight:var(--fw-bold);letter-spacing:var(--ls-wider);text-transform:uppercase;
+}
+.b-grn{background:var(--grn-bg);color:var(--b-600)}
+.b-red{background:var(--red-bg);color:var(--r-500)}
+.b-amb{background:var(--amb-bg);color:var(--amb)}
+.b-blu{background:var(--blu-bg);color:var(--blu)}
+.b-gld{background:rgba(245,158,11,.14);color:var(--a-600)}
+.b-terra{background:var(--c-100);color:var(--c-600)}
+.b-gray{background:var(--surf3);color:var(--t3)}
+.b-dark{background:var(--n-700);color:#fff}
+
+/* ══════════════════════════════════════
+   CARDS
+══════════════════════════════════════ */
+.card{
+  background:var(--surf);border-radius:var(--rl);border:1px solid var(--brd);
+  padding:22px;box-shadow:var(--sh0);position:relative;overflow:hidden;
+  transition:box-shadow var(--ease),border-color var(--ease),transform var(--ease);
+}
+.card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:var(--g-green);transform:scaleX(0);transform-origin:left;
+  transition:transform .25s cubic-bezier(.25,.46,.45,.94);
+}
+.card-sm{padding:14px 16px}
+.card-hover{cursor:pointer}
+@media (hover:hover){.card-hover:hover{box-shadow:var(--sh2);border-color:var(--b-200);transform:translateY(-3px)}}
+@media (hover:hover){.card-hover:hover::before{transform:scaleX(1)}}
+.card-hover:active{transform:translateY(-1px) scale(.99)}
+.card-hover:focus-visible{outline:2.5px solid var(--a-500);outline-offset:2px}
+/* Cartões tocáveis que não usam .card-hover (ex.: FAQ, cartões
+   legais/documentos) — press scale subtil na mesma, sem precisar de
+   mudar a classe em cada sítio que já tem onclick no HTML. */
+.card[onclick]:active{transform:scale(.985)}
+
+/* ══════════════════════════════════════
+   TOPBAR
+══════════════════════════════════════ */
+#topbar{
+  height:var(--tb-h);background:var(--surf);
+  display:flex;align-items:center;padding:0 22px;gap:16px;
+  position:sticky;top:0;z-index:300;
+  border-bottom:1px solid var(--brd);
+  box-shadow:0 1px 0 rgba(15,23,42,.02),0 6px 20px -14px rgba(15,23,42,.18);
+  max-width:100vw;
+}
+#topbar > *{flex-shrink:0}
+.tb-logo{min-width:0}
+.tb-logo-text{min-width:0;overflow:hidden}
+.tb-actions{min-width:0}
+#topbar::before{display:none}
+
+/* Home pública (visitante): o topbar deixa de ter fundo sólido e
+   passa a flutuar, transparente, sobre a própria foto do hero — como se
+   fosse a mesma imagem a continuar por baixo da barra. Só se aplica
+   quando não há sessão activa (ver isLandingHero em buildTopbar). Por
+   estar sobre uma foto escura, mantém o texto/ícones brancos mesmo com
+   o resto do topbar agora branco por padrão. */
+body.pg-landing #topbar{
+  position:absolute;top:0;left:0;right:0;z-index:100;
+  background:transparent;border-bottom:none;box-shadow:none;
+}
+body.pg-landing .tb-logo-tagline{color:rgba(255,255,255,.55)}
+body.pg-landing .tb-logo-name{color:#fff}
+body.pg-landing .tb-logo-name span{color:var(--a-400)}
+body.pg-landing .tb-btn{color:rgba(255,255,255,.75)}
+@media (hover:hover){body.pg-landing .tb-btn:hover{background:rgba(255,255,255,.12);color:#fff}}
+body.pg-landing .tb-search input{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.1);color:#fff}
+body.pg-landing .tb-search input::placeholder{color:rgba(255,255,255,.35)}
+body.pg-landing .tb-search .si{color:rgba(255,255,255,.4)}
+body.pg-landing .tb-div{background:rgba(255,255,255,.2)}
+body.pg-landing .hero-content{padding-top:calc(var(--tb-h) + 26px)}
+
+.tb-logo{display:flex;align-items:center;gap:11px;border:none;background:none;cursor:pointer;flex-shrink:0;transition:opacity var(--ease)}
+@media (hover:hover){.tb-logo:hover{opacity:.85}}
+.tb-logo-text{display:flex;flex-direction:column}
+.tb-logo-name{font-family:var(--f-display);font-size:var(--fs-h2);font-weight:var(--fw-black);color:var(--text);letter-spacing:var(--ls-snug);line-height:1}
+[data-theme=dark] .tb-logo-name{color:var(--text)}
+.tb-logo-name span{color:var(--b-600)}
+[data-theme=dark] .tb-logo-name span{color:var(--b-400)}
+.tb-logo-sub,.tb-logo-tagline{font-size:var(--fs-3xs);color:var(--t3);text-transform:uppercase;letter-spacing:var(--ls-wider);margin-top:3px;font-weight:var(--fw-semibold)}
+
+.tb-search{flex:1;max-width:460px;position:relative}
+.tb-spacer{flex:1}
+.tb-search-back{
+  display:none;background:none;border:none;color:var(--t3);cursor:pointer;
+  position:absolute;left:2px;top:50%;transform:translateY(-50%);
+  width:32px;height:32px;border-radius:50%;align-items:center;justify-content:center;z-index:1;
+}
+/* Pesquisa expansível — pedido: em vez de navegar para uma página à
+   parte, tocar na pesquisa faz a barra crescer até às margens do
+   topbar (o logo e os ícones ao lado escondem-se), com as sugestões/
+   pesquisas recentes a aparecer logo por baixo, no mesmo ecrã. */
+#topbar.tb-search-active .tb-logo,
+#topbar.tb-search-active .tb-spacer,
+#topbar.tb-search-active .tb-actions{display:none}
+#topbar.tb-search-active .tb-search{max-width:none;flex:1}
+#topbar.tb-search-active .tb-search-back{display:flex}
+#topbar.tb-search-active .tb-search input{padding-left:46px}
+#topbar.tb-search-active .tb-search .si{display:none}
+.tb-search input{
+  border-radius:var(--pill);background:var(--surf2);
+  border:1.5px solid var(--brd);color:var(--text);
+  padding:9px 16px 9px 42px;font-size:var(--fs-body-sm);width:100%;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  transition:padding var(--ease);
+}
+.tb-search input::placeholder{color:var(--t4)}
+.tb-search input:focus{background:var(--surf);border-color:var(--b-500);box-shadow:0 0 0 3px rgba(var(--ac-0-224-67-rgb),0.12)}
+.tb-search .si{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--t3);pointer-events:none;display:flex;align-items:center}
+#search-dd{
+  position:absolute;top:calc(100% + 6px);left:0;right:0;
+  background:var(--surf);border:1px solid var(--brd);
+  border-radius:var(--rl);overflow:hidden;
+  box-shadow:var(--sh3);z-index:9999;max-height:320px;overflow-y:auto;display:none;
+}
+.tb-actions{display:flex;align-items:center;gap:3px;margin-left:auto}
+.tb-btn{background:none;border:none;color:var(--t2);cursor:pointer;padding:9px;border-radius:10px;position:relative;transition:var(--tr-vis);display:flex;align-items:center;justify-content:center}
+@media (hover:hover){.tb-btn:hover{background:var(--surf2);color:var(--text)}}
+.tb-div{width:1px;height:22px;background:var(--brd);margin:0 6px;flex-shrink:0}
+.tb-profile-btn{padding:4px;border-radius:var(--pill)}
+@media (hover:hover){.tb-profile-btn:hover{background:var(--surf2)}}
+
+/* Indicador "online" — pontinho verde sobre um avatar, ao estilo
+   WhatsApp/Instagram. Aplica-se num wrapper posicionado; usa-se em
+   qualquer avatar do próprio utilizador autenticado. */
+.online-dot{position:absolute;bottom:1px;right:1px;width:9px;height:9px;border-radius:50%;background:var(--g-green);border:2px solid var(--surf);z-index:2;display:none}
+.online-dot.is-online{display:block}
+.ci-online{position:absolute;bottom:0;right:0;width:10px;height:10px;border-radius:50%;background:var(--g-green);border:2px solid var(--surf);z-index:2;display:none}
+.ci-online.is-online{display:block}
+.tb-profile-btn .online-dot{bottom:2px;right:2px;width:8px;height:8px}
+.tb-btn .dot{position:absolute;top:6px;right:6px;width:7px;height:7px;border-radius:50%;background:var(--r-500);border:2px solid var(--surf)}
+.tb-badge{position:absolute;top:2px;right:2px;min-width:16px;height:16px;padding:0 4px;border-radius:10px;background:var(--a-500);color:#fff;
+  font-size:var(--fs-2xs);font-weight:var(--fw-black);line-height:16px;text-align:center;border:2px solid var(--surf)}
+
+/* ══════════════════════════════════════
+   SIDEBAR
+══════════════════════════════════════ */
+#sidebar{
+  width:268px;background:var(--surf);border-right:1px solid var(--brd);
+  position:fixed;top:var(--tb-h);left:0;height:calc(100vh - var(--tb-h));
+  overflow-y:auto;z-index:200;transition:transform var(--ease);
+  box-shadow:var(--sh2);
+  /* Escondido por omissão em QUALQUER largura de ecrã (antes só existia
+     esta regra via a classe .closed; em desktop nada a removia quando
+     .open era adicionada, por isso o menu nunca abria — só o overlay
+     escuro aparecia por cima da página, dando o efeito "assombrado"). */
+  transform:translateX(-100%);
+}
+#sidebar.open{transform:translateX(0)}
+.overlay{display:none;position:fixed;inset:0;top:var(--tb-h);background:rgba(0,0,0,.55);z-index:150;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.overlay.show{display:block}
+/* Ronda 72 — o overlay escuro por trás do menu (3 barras) só o
+   escurecia visualmente; nada impedia o dedo de continuar a fazer
+   scroll do conteúdo por baixo dele (o overlay não tem conteúdo
+   próprio para "roubar" o gesto de scroll, por isso o touch passava
+   direto para o body). Bloqueado a sério em mobile — em computador
+   (min-width:901px, menu fixo empurrando o conteúdo) fica sem efeito,
+   ver a regra que o reverte mais abaixo. */
+@media(max-width:900px){html:has(body.sidebar-open){overflow:hidden}}
+@supports not selector(:has(*)){@media(max-width:900px){body.sidebar-open{overflow:hidden}}}
+/* Ver Bazares.ScrollLock (core.js) — trava partilhada por Modal/Sheet/
+   Sidebar; a classe é reforço da regra inline em documentElement (caso
+   algum código troque style.overflow directamente sem passar por ela). */
+html:has(body.bz-scroll-locked){overflow:hidden}
+@supports not selector(:has(*)){body.bz-scroll-locked{overflow:hidden}}
+
+.sb-user{
+  padding:18px 16px;border-bottom:1px solid var(--brd);
+  display:flex;align-items:center;gap:12px;
+  background:linear-gradient(135deg,var(--b-50),var(--g-0));
+}
+[data-theme=dark] .sb-user{background:linear-gradient(135deg,var(--grn-bg),var(--surf2))}
+.sb-name{font-size:var(--fs-body-sm);font-weight:var(--fw-bold);color:var(--text)}
+.sb-role{font-size:var(--fs-2xs);color:var(--b-500);text-transform:uppercase;letter-spacing:var(--ls-wider);font-weight:var(--fw-bold)}
+.sb-nav{padding:10px 8px 20px}
+.sb-sec{font-size:var(--fs-3xs);font-weight:var(--fw-black);text-transform:uppercase;letter-spacing:var(--ls-wider);color:var(--t4);padding:14px 12px 5px}
+.sb-lnk{
+  display:flex;align-items:center;gap:10px;padding:9px 12px;
+  border-radius:var(--r);color:var(--t2);cursor:pointer;width:100%;
+  background:none;border:none;text-align:left;font-family:inherit;font-size:var(--fs-body-sm);font-weight:var(--fw-medium);transition:var(--tr-vis);
+  position:relative;
+}
+@media (hover:hover){.sb-lnk:hover{background:var(--b-50);color:var(--b-600)}}
+.sb-lnk.active{background:var(--g-green);color:#fff;font-weight:var(--fw-bold);box-shadow:0 2px 10px rgba(var(--ac-0-224-67-rgb),0.2)}
+.sb-lnk.active::before{
+  content:'';position:absolute;left:-8px;top:50%;transform:translateY(-50%);
+  width:4px;height:60%;border-radius:var(--pill);background:var(--a-500);
+}
+.sb-lnk .ico{width:20px;height:20px;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:inherit;opacity:.8}
+.sb-lnk.active .ico{opacity:1}@media (hover:hover){.sb-lnk:hover .ico{opacity:1}}
+.sb-lnk .cnt{margin-left:auto;background:var(--r-500);color:#fff;font-size:var(--fs-2xs);font-weight:var(--fw-bold);padding:1px 7px;border-radius:var(--pill)}
+/* Grupos do menu lateral (seta abre/fecha as opções da mesma natureza) */
+.sb-grp{margin:2px 0}
+.sb-grp-h{display:flex;align-items:center;gap:10px;width:100%;padding:9px 12px;border-radius:var(--r);background:none;border:0;color:var(--text);cursor:pointer;text-align:left;font-family:inherit;font-size:var(--fs-body-sm);font-weight:var(--fw-bold);transition:var(--tr-vis)}
+@media (hover:hover){.sb-grp-h:hover{background:var(--b-50);color:var(--b-600)}}
+.sb-grp-h .ico{width:20px;height:20px;display:flex;align-items:center;justify-content:center;flex-shrink:0;opacity:.85}
+.sb-grp-t{flex:1;min-width:0}
+.sb-grp-n{font-size:var(--fs-2xs);font-weight:var(--fw-bold);color:var(--t4);background:var(--surf2);padding:1px 7px;border-radius:var(--pill)}
+.sb-grp-chev{display:flex;color:var(--t4);transition:transform .22s ease}
+.sb-grp.open>.sb-grp-h .sb-grp-chev{transform:rotate(180deg)}
+.sb-grp.open>.sb-grp-h{color:var(--b-700)}
+.sb-grp-b{display:grid;grid-template-rows:0fr;transition:grid-template-rows .24s ease}
+.sb-grp.open>.sb-grp-b{grid-template-rows:1fr}
+.sb-grp-b>div{overflow:hidden;min-height:0;margin-left:19px;padding-left:6px;border-left:2px solid var(--brd)}
+.sb-grp-b .sb-lnk{padding-left:10px}
+.sb-grp:not(.open) .sb-lnk{visibility:hidden}
+:root[data-theme="dark"] .sb-grp.open>.sb-grp-h{color:var(--b-400)}
+@media (prefers-reduced-motion:reduce){.sb-grp-b,.sb-grp-chev{transition:none}}
+
+/* ══════════════════════════════════════
+   MAIN LAYOUT
+══════════════════════════════════════ */
+#main{transition:margin var(--ease)}
+.pg-body{padding:16px 24px 24px;max-width:1200px;margin:0 auto}
+
+/* Breadcrumbs — injectadas por Bazares.Breadcrumbs (core.js) como
+   primeiro filho de #main, em cerca de 40 páginas diferentes. Verde só
+   no hover, como o resto da UI (regra: verde reservado para
+   acção/selecção).
+   Ronda 66 — antes disto era só texto solto directamente sobre o
+   fundo da página (sem background nenhum) em TODAS essas páginas —
+   não era um problema de uma página em concreto, era o componente em
+   si que nunca teve cartão. Ganha agora uma faixa própria.
+   Una (fusão style.css + style-4.css, pedido de D4rw1n) — a
+   enumeração tipo "Início/xxx" deixou de aparecer em toda a app.
+   A regra .bz-crumbs{display:none} no fim esconde-a globalmente sem
+   precisar de mexer em core.js nem em nenhuma das páginas (é injectada
+   centralmente, por isso uma única regra CSS chega ao app inteiro). Se
+   um dia quiseres trazê-la de volta, basta apagar essa última regra —
+   o resto do estilo (cartão, cores, hover) já fica pronto por baixo. */
+.bz-crumbs{
+  display:flex;align-items:center;gap:6px;
+  max-width:1200px;margin:0 auto 4px;padding:11px 24px;
+  background:var(--surf2);border-bottom:1px solid var(--brd);
+  font-size:13px;font-weight:var(--fw-semibold);color:var(--t4);
+  overflow-x:auto;white-space:nowrap;scrollbar-width:none;
+}
+.bz-crumbs::-webkit-scrollbar{display:none}
+.bz-crumb-link{color:var(--t4);text-decoration:none;transition:color var(--ease)}
+@media (hover:hover){.bz-crumb-link:hover{color:var(--b-600)}}
+.bz-crumb-sep{color:var(--brd2);font-size:var(--fs-meta)}
+.bz-crumb-current{color:var(--text);font-weight:var(--fw-bold)}
+@media(max-width:900px){
+  .bz-crumbs{padding:9px 14px;font-size:var(--fs-sm)}
+}
+/* Escondida globalmente (pedido de Ago 2026) — ver nota acima. */
+.bz-crumbs{display:none}
+
+/* ══════════════════════════════════════
+   PAGE HEADERS
+══════════════════════════════════════ */
+.sh{margin-bottom:var(--space-4)}
+.sh h2{margin-bottom:var(--space-1)}
+.sh p{font-size:var(--fs-body-sm);color:var(--t4)}
+.sh-row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:var(--space-3);margin-bottom:var(--space-4)}
+.section-pill{
+  display:inline-flex;align-items:center;gap:6px;
+  background:var(--b-50);color:var(--b-600);border:1px solid var(--b-100);
+  padding:4px 14px;border-radius:var(--pill);font-size:var(--fs-2xs);font-weight:var(--fw-bold);
+  text-transform:uppercase;letter-spacing:var(--ls-wider);margin-bottom:var(--space-2);
+}
+
+/* ══════════════════════════════════════
+   PAGE HERO BANNER (páginas internas)
+══════════════════════════════════════ */
+/* Pedido: sem cartão branco, sem o padrão de losangos por trás, e sem
+   o selo tipo "Catálogo" por cima do título — em 28 páginas do app
+   este cabeçalho não trazia nada, só ocupava espaço e adicionava
+   ruído visual antes do conteúdo real da página. Passa a ser só o
+   título e a descrição, sem fundo/moldura. */
+.pg-hero{
+  padding:0 clamp(2px,1vw,4px);
+  margin-bottom:var(--space-4);position:relative;
+}
+.pg-hero-content{position:relative;z-index:1}
+.pg-hero-content .section-pill{display:none}
+.pg-hero h1{color:var(--text);font-family:var(--f-display);letter-spacing:var(--ls-tight);font-size:clamp(20px,3.5vw,30px)}
+.pg-hero p{color:var(--t3);font-size:var(--fs-body);margin-top:6px}
+.pg-hero-actions{margin-top:16px;display:flex;gap:10px;flex-wrap:wrap}
+
+/* Variante compacta — banner de apresentação ~50% mais baixo, para
+   páginas de listagem onde o essencial é o conteúdo abaixo dele. */
+.pg-hero.pg-hero--compact{padding:0 clamp(2px,1vw,4px) clamp(6px,1vw,10px)}
+.pg-hero.pg-hero--compact h1{font-size:clamp(16px,2.8vw,21px)}
+.pg-hero.pg-hero--compact p{font-size:var(--fs-sm);margin-top:3px}
+.pg-hero.pg-hero--compact .trust-strip{gap:12px;font-size:var(--fs-2xs)}
+
+/* Variante escura — reservada às páginas onde o banner mostra uma foto
+   de capa opcional (bannerUrl) ou botões/textos brancos fixos por cima
+   dela: bazar.html (não-premium), my-bazar.html, meufeed.html, e o
+   painel do vendedor em dashboard.html. Mesmo tom verde do .mf-hero
+   (meufeed.html), para o dashboard do vendedor ficar visualmente
+   consistente com o resto da app. */
+.pg-hero.pg-hero--dark{
+  background:var(--g-green);border-color:transparent;box-shadow:none;
+}
+.pg-hero.pg-hero--dark::before{
+  background:var(--capulana-pattern);opacity:.14;
+}
+.pg-hero.pg-hero--dark::after{
+  background:none;
+  height:100%;
+}
+.pg-hero.pg-hero--dark h1{color:#fff}
+.pg-hero.pg-hero--dark p{color:rgba(255,255,255,.92)}
+
+/* ══════════════════════════════════════
+   HERO PÁGINA INICIAL
+══════════════════════════════════════ */
+.hero{
+  position:relative;overflow:hidden;border-radius:var(--rxxl);
+  margin-bottom:36px;min-height:520px;
+  display:flex;flex-direction:column;justify-content:flex-end;isolation:isolate;
+}
+.hero-flag{
+  position:absolute;inset:0;
+  background-image:var(--capulana-pattern);background-size:96px 96px;
+  opacity:.16;z-index:0;border-radius:var(--rxxl);
+}
+/* Ronda 65 — texto comprimido e empurrado para o fundo do hero
+   (justify-content:flex-end acima), para sobrar espaço no topo onde
+   a foto de fundo agora fica bem mais visível: o preto começava a
+   62% de opacidade logo no topo antes, escondendo a imagem quase por
+   completo; agora começa quase transparente e só escurece de facto
+   na zona onde o texto se senta, para continuar legível. */
+.hero-bg{
+  position:absolute;inset:0;z-index:1;border-radius:var(--rxxl);
+  background:
+    var(--bz-grad,linear-gradient(140deg,var(--b-800),var(--b-500)));
+}
+.hero-glow-green{position:absolute;bottom:-80px;left:30%;width:min(600px,90vw);height:280px;background:radial-gradient(ellipse,rgba(var(--ac-0-224-67-rgb),0.22) 0%,transparent 70%);z-index:2;pointer-events:none}
+.hero-glow-gold{position:absolute;top:-60px;right:-60px;width:min(480px,80vw);height:380px;background:radial-gradient(ellipse,rgba(245,184,0,.08) 0%,transparent 65%);z-index:2;pointer-events:none}
+.hero-glow-terra{display:none}
+.hero-dots{
+  position:absolute;inset:0;z-index:2;opacity:.025;
+  background-image:radial-gradient(circle,#fff 1px,transparent 1px);
+  background-size:28px 28px;border-radius:var(--rxxl);pointer-events:none;
+}
+.hero-content{position:relative;z-index:3;padding:clamp(28px,5vw,44px) clamp(28px,6vw,80px) clamp(40px,7vw,68px);color:#fff;max-width:600px}
+/* Linha de saudação — pequena e discreta (estilo "localização"), não um
+   título — o texto/idioma muda conforme a saudação Avuxeni resolvida,
+   mas o peso visual fica sempre subtil, para não competir com o h1
+   nem tapar a foto do hero. O ícone (svg solto, sem width/height no
+   próprio HTML) TEM de ter tamanho fixo aqui — sem isto, o browser
+   desenha-o ao tamanho nativo (ficou gigante, a cobrir o hero inteiro,
+   Ago 2026). */
+.hero-greet{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:8px;font-size:var(--fs-sm)}
+.hero-greet svg{flex-shrink:0;width:14px;height:14px;color:var(--a-400)}
+.hero-greet-word{font-family:var(--f-body);font-weight:var(--fw-semibold);font-size:inherit;color:rgba(255,255,255,.85);letter-spacing:var(--ls-normal)}
+.hero-greet-sub{font-size:inherit;color:rgba(255,255,255,.62);font-weight:var(--fw-medium);opacity:0;transform:translateY(-2px);transition:opacity .4s ease,transform .4s ease}
+.hero-greet-sub.on{opacity:1;transform:translateY(0)}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:9px;
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);
+  color:rgba(255,255,255,.92);padding:6px 16px 6px 13px;border-radius:var(--pill);
+  font-size:var(--fs-sm);font-weight:var(--fw-semibold);letter-spacing:.01em;
+  margin-bottom:18px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)
+}
+.hero-badge svg{width:14px;height:14px;flex-shrink:0;border-radius:2px;overflow:hidden}
+.hero h1{
+  font-family:var(--f-display);letter-spacing:var(--ls-tight);
+  font-size:clamp(36px,6vw,58px);font-weight:var(--fw-black);line-height:var(--lh-tight);
+  margin-bottom:18px;text-shadow:0 4px 40px rgba(0,0,0,.45);
+}
+.hero h1 em{
+  color:var(--a-400);font-style:normal;
+  text-shadow:0 0 12px rgba(255,193,32,.85),0 0 30px rgba(255,193,32,.55),0 4px 30px rgba(0,0,0,.4);
+}
+.hero-desc{color:rgba(255,255,255,.9);font-size:var(--fs-lg);max-width:460px;line-height:var(--lh-relaxed);margin-bottom:32px;text-shadow:0 2px 16px rgba(0,0,0,.35)}
+.hero-btns{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:40px}
+.hero-btn-main{font-size:var(--fs-h3) !important;padding:16px 32px !important;border-radius:var(--rxl) !important;box-shadow:0 10px 30px -8px rgba(var(--ac-0-224-67-rgb),0.5) !important}
+.hero-btn-sec{
+  font-size:var(--fs-body);padding:14px 6px;border-radius:0;
+  background:none;color:rgba(255,255,255,.88);
+  border:none;border-bottom:1.5px solid rgba(255,255,255,.3);cursor:pointer;
+  font-family:inherit;font-weight:var(--fw-semibold);transition:var(--tr-vis);
+}
+@media (hover:hover){.hero-btn-sec:hover{color:#fff;border-color:#fff}}
+.hero-stats{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:32px}
+.hero-stat{
+  background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.28);
+  border-radius:var(--rl);padding:14px 22px;text-align:center;min-width:120px;
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);transition:var(--tr-vis);
+}
+@media (hover:hover){.hero-stat:hover{background:rgba(255,255,255,.11);border-color:rgba(245,184,0,.3)}}
+.hero-stat .n{font-family:var(--f-body);letter-spacing:var(--ls-tight);font-size:var(--fs-4xl);font-weight:var(--fw-heavy);color:var(--a-400);line-height:1}
+.hero-stat .l{font-size:var(--fs-2xs);color:rgba(255,255,255,.9);text-transform:uppercase;letter-spacing:var(--ls-wider);margin-top:5px}
+.hero-chips{display:flex;gap:10px;flex-wrap:wrap}
+.hero-chip{
+  display:flex;align-items:center;gap:8px;
+  background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);
+  border-radius:var(--pill);padding:6px 15px 6px 6px;
+  font-size:var(--fs-sm);color:rgba(255,255,255,.97);font-weight:var(--fw-semibold);transition:var(--tr-vis);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+}
+@media (hover:hover){.hero-chip:hover{background:rgba(var(--ac-0-224-67-rgb),0.2);border-color:rgba(var(--ac-0-224-67-rgb),0.4);color:#fff}}
+.hero-chip-ico{
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  width:24px;height:24px;border-radius:50%;
+  background:rgba(245,184,0,.16);color:var(--a-400);
+}
+.hero-chip-ico svg{width:13px;height:13px}
+
+/* Barra única de estatísticas (substitui os 3 cartões soltos) */
+.hero-stats-bar{
+  display:inline-flex;align-items:stretch;gap:0;margin-bottom:0;
+  background:rgba(20,20,20,.42);border:1px solid rgba(255,255,255,.16);
+  border-radius:var(--rl);padding:14px 26px;
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  max-width:100%;overflow-x:auto;
+}
+.hero-stat2{display:flex;align-items:center;gap:10px;padding:0 18px;white-space:nowrap}
+.hero-stat2-ico{
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  width:34px;height:34px;border-radius:50%;
+  background:rgba(var(--ac-0-224-67-rgb),0.16);color:var(--b-400);
+}
+.hero-stat2:nth-child(3) .hero-stat2-ico{background:rgba(245,184,0,.16);color:var(--a-400)}
+.hero-stat2-ico svg{width:18px;height:18px}
+.hero-stat2 .n{font-family:var(--f-body);letter-spacing:var(--ls-tight);font-size:var(--fs-h1);font-weight:var(--fw-heavy);color:#fff;line-height:1}
+.hero-stat2 .l{font-size:var(--fs-2xs);color:rgba(255,255,255,.75);text-transform:uppercase;letter-spacing:var(--ls-wide);margin-top:2px}
+.hero-stat2-div{width:1px;background:rgba(255,255,255,.16);flex-shrink:0}
+
+/* Ronda 63 — destaques + faixa final, a imitar o mockup (imagem 1):
+   em 3 colunas por omissão (mesmo em mobile — o pedido era ficar
+   compacto como o mockup, não empilhado), sem cartão próprio — vivem
+   sobre a mesma foto/overlay do hero. A partir de 640px ganham mais
+   respiro (ver media query abaixo). */
+.hero-features{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 8px;margin-top:24px;padding-top:20px;border-top:1px solid rgba(255,255,255,.14)}
+.hero-feature{display:flex;flex-direction:column;gap:5px}
+.hero-feature-ico{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:var(--rl);background:rgba(var(--ac-0-224-67-rgb),0.16);color:var(--b-400);margin-bottom:2px}
+.hero-feature h4{margin:0;color:#fff;font-size:12px;font-weight:var(--fw-black);font-family:var(--f-display);line-height:1.2}
+.hero-feature p{margin:0;color:rgba(255,255,255,.72);font-size:11px;line-height:1.3}
+.hero-heart-banner{
+  display:flex;align-items:center;flex-wrap:wrap;gap:8px;
+  margin-top:22px;padding:14px 18px;border-radius:var(--rl);
+  background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.14);
+  color:rgba(255,255,255,.85);font-size:var(--fs-body-sm);font-weight:var(--fw-semibold);
+}
+.hero-heart-banner svg{color:var(--b-400);flex-shrink:0}
+.hero-heart-banner b{color:var(--b-400);font-weight:var(--fw-black)}
+@media(min-width:640px){
+  .hero-features{gap:14px 28px;margin-top:36px;padding-top:32px}
+  .hero-feature-ico{width:38px;height:38px}
+  .hero-feature h4{font-size:var(--fs-h3)}
+  .hero-feature p{font-size:var(--fs-body-sm);line-height:var(--lh-relaxed);max-width:420px}
+  .hero-heart-banner{margin-top:28px}
+}
+

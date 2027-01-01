@@ -1,0 +1,39 @@
+/* Acabamento comum: formulários das páginas Soko, toque, foco e imagens. */
+html body .mk-caixa .fg{display:flex;flex-direction:column;gap:6px;width:100%;margin:0 0 12px;text-align:left}
+html body .mk-caixa .fg label{font-size:13px;font-weight:600}
+html body .mk-caixa .fg :is(input,select,textarea){width:100%;box-sizing:border-box;min-height:48px;padding:12px 14px;border:1.5px solid var(--brd);border-radius:12px;background:var(--surf);color:var(--text);font:inherit;font-size:16px}
+html body .mk-caixa .fg textarea{min-height:110px;resize:vertical}
+html body .mk-caixa .fg :is(input,select,textarea):focus-visible{border-color:var(--b-600);outline:3px solid rgba(var(--ac-0-224-67-rgb,0,224,67),.25);outline-offset:0}
+html body .mk-caixa input[type=radio]{width:20px;height:20px;accent-color:var(--b-600);flex-shrink:0}
+html body .mk-caixa details>summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600}
+html body .mk-caixa p{overflow-wrap:anywhere}
+html body img.mk-banner{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:14px}
+html body :is(.mk-btn,.btn):disabled{opacity:.55;cursor:not-allowed}
+html body :is(.mk-btn,.btn,.mk-curso,.pm-item):focus-visible{outline:3px solid var(--b-600);outline-offset:2px}
+@media (pointer:coarse){
+  html body :is(.mk-btn,.btn):not(.btn-xs,.mk-mini){min-height:44px}
+  html body :is(input:not([type=checkbox],[type=radio],[type=range]),select,textarea){font-size:max(16px,1em)}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Todo o app: elementos que se repetem em muitas páginas. */
+html{-webkit-tap-highlight-color:transparent}
+html body .pg-body{overflow-wrap:break-word}
+html body .pg-body :is(h1,h2,h3){text-wrap:balance}
+html body .pg-body img{max-width:100%}
+html body .empty{padding:32px 20px;text-align:center}
+html body .empty h3{margin:10px 0 6px;font-size:16px}
+html body .empty p{max-width:36ch;margin-inline:auto;line-height:1.55;color:var(--t3)}
+html body .empty .btn{margin-top:12px}
+html body .alert{border-radius:12px;line-height:1.5;overflow-wrap:anywhere}
+html body :is(.card,.sv-card){border-radius:16px}
+html body .sv-card :is(h2,h3){line-height:1.3}
+html body .badge{white-space:nowrap}
+html body .p-grid>*{min-width:0}
+html body :is(.btn,.mk-btn,a.card-hover,.pm-item){touch-action:manipulation}
+@media (pointer:coarse){
+  html body :is(.btn,.mk-btn):not(:disabled):active{transform:scale(.98)}
+  html body .btn-sm:not(.btn-icon){min-height:40px}
+}
+@media (prefers-reduced-motion:reduce){html body :is(.btn,.mk-btn):active{transform:none}}
+@supports (padding:env(safe-area-inset-bottom)){html body .sheet-panel form:last-child{padding-bottom:env(safe-area-inset-bottom,0px)}}

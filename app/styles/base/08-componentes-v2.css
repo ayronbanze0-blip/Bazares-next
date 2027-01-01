@@ -1,0 +1,705 @@
+/* ══════════════════════════════════════
+   FASE 4A — DRAWERS, BOTTOM SHEETS,
+   DROPDOWNS, TOOLTIPS
+   (Bazares.Drawer / Bazares.Sheet /
+   Bazares.Dropdown / Bazares.Tooltip —
+   ver js/app.js e js/runtime.js)
+══════════════════════════════════════ */
+
+/* DRAWER — desliza de um dos lados, ocupa a altura toda do ecrã.
+   Usa a mesma "família" do .modal-bd (fundo escuro, z-index) — só a
+   posição e a forma do painel mudam. */
+.drawer-bd{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:100000;display:flex;-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);animation:overlayIn .16s ease both}
+.drawer-bd.drawer-left{justify-content:flex-start}
+.drawer-bd.drawer-right{justify-content:flex-end}
+.drawer-panel{background:var(--surf);height:100%;width:86%;max-width:340px;overflow-y:auto;padding:22px;box-shadow:0 0 44px rgba(0,0,0,.32);will-change:transform}
+.drawer-left .drawer-panel{animation:drawerInLeft .2s cubic-bezier(.32,.72,0,1) both;border-radius:0 var(--rxxl) var(--rxxl) 0}
+.drawer-right .drawer-panel{animation:drawerInRight .2s cubic-bezier(.32,.72,0,1) both;border-radius:var(--rxxl) 0 0 var(--rxxl)}
+@keyframes drawerInLeft{from{transform:translateX(-100%)}to{transform:translateX(0)}}
+@keyframes drawerInRight{from{transform:translateX(100%)}to{transform:translateX(0)}}
+
+/* BOTTOM SHEET — sobe do fundo do ecrã; puxador no topo arrasta-se
+   para fechar (ver Bazares.Modal._attachSheetDrag em app.js). */
+.sheet-bd{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:100000;display:flex;align-items:flex-end;justify-content:center;-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);animation:overlayIn .16s ease both}
+.sheet-panel{background:var(--surf);width:100%;max-width:560px;max-height:88vh;overflow-y:auto;border-radius:var(--rxxl) var(--rxxl) 0 0;padding:8px 20px 26px;box-shadow:0 -24px 60px rgba(0,0,0,.35);animation:sheetIn .22s cubic-bezier(.32,.72,0,1) both;will-change:transform}
+.sheet-drag-handle{width:36px;height:4px;border-radius:2px;background:var(--brd);margin:0 auto 14px;cursor:grab;touch-action:none}
+@keyframes sheetIn{from{transform:translateY(100%)}to{transform:translateY(0)}}
+
+/* PEEK BOTTOM SHEET — abre só ~42vh (mostra que há mais conteúdo
+   abaixo, em vez de saltar logo para o ecrã cheio). Arrastar o
+   puxador para cima, ou tocar nele, expande para a altura normal do
+   sheet (remove esta classe via JS, ver _attachSheetDrag). */
+.sheet-panel--peek{max-height:42vh;display:flex;flex-direction:column;position:relative}
+.sheet-panel--peek .sheet-peek-scroll{overflow:hidden;flex:1;position:relative}
+.sheet-peek-fade{
+  position:absolute;left:0;right:0;bottom:0;height:34px;pointer-events:none;
+  background:linear-gradient(to bottom,transparent,var(--surf));border-radius:0 0 var(--rxxl) var(--rxxl);
+}
+
+/* DROPDOWN — pequeno painel ancorado a um botão/trigger, sem fundo
+   escuro por trás; ver Bazares.Dropdown (runtime.js). */
+.dropdown-panel{position:absolute;z-index:100050;background:var(--surf);border:1px solid var(--brd);border-radius:var(--rl);box-shadow:0 14px 34px rgba(0,0,0,.2);padding:6px;min-width:170px;animation:ddIn .15s ease both}
+@keyframes ddIn{from{opacity:0;transform:translateY(-4px) scale(.98)}to{opacity:1;transform:none}}
+.dropdown-item{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:9px 10px;background:none;border:none;font-size:var(--fs-body-sm);font-weight:var(--fw-semibold);color:var(--text);cursor:pointer;border-radius:var(--r)}
+.dropdown-item:active{background:var(--surf3)}@media (hover:hover){.dropdown-item:hover{background:var(--surf3)}}
+.dropdown-item--danger{color:var(--red)}
+.dropdown-divider{height:1px;background:var(--brd);margin:5px 2px}
+
+/* TOOLTIP — ver Bazares.Tooltip (runtime.js), activa-se com
+   data-tooltip="texto" em qualquer elemento, sem precisar de
+   registar nada à mão. */
+.bz-tooltip{position:absolute;z-index:100060;background:var(--n-800,#27272A);color:#fff;font-size:var(--fs-meta);font-weight:var(--fw-semibold);padding:6px 10px;border-radius:var(--r);pointer-events:none;box-shadow:0 6px 18px rgba(0,0,0,.25);max-width:220px;line-height:var(--lh-snug);animation:ttIn .12s ease both}
+@keyframes ttIn{from{opacity:0;transform:translateY(2px)}to{opacity:1;transform:none}}
+
+/* ── ACCORDION — padrão de altura animada (CSS grid-rows trick, sem
+   JS a medir scrollHeight). Reutilizável em qualquer FAQ/secção
+   expansível — ver toggleFaq() em support.html para o uso de
+   referência. .faq-ico roda ligeiramente ao abrir, em vez de só
+   trocar de carácter a seco. */
+.faq-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .28s cubic-bezier(.25,.46,.45,.94)}
+.faq-body.open{grid-template-rows:1fr}
+.faq-body-inner{overflow:hidden;min-height:0}
+.faq-ico{display:inline-block;transition:transform .28s cubic-bezier(.34,1.56,.64,1),color .18s ease}
+.card:has(.faq-body.open) .faq-ico{transform:rotate(180deg)}
+
+/* NUMBER TRANSITION — ver animateNumberChange() em app.js (curtidas,
+   reacções). Sobe/desce consoante o valor aumenta ou diminui. */
+@keyframes numPopUp{0%{opacity:.4;transform:translateY(5px) scale(.9)}55%{transform:translateY(-1.5px) scale(1.1)}100%{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes numPopDown{0%{opacity:.4;transform:translateY(-5px) scale(.9)}55%{transform:translateY(1.5px) scale(1.06)}100%{opacity:1;transform:translateY(0) scale(1)}}
+.num-pop-up{display:inline-block;animation:numPopUp .28s cubic-bezier(.34,1.56,.64,1) both}
+.num-pop-down{display:inline-block;animation:numPopDown .28s cubic-bezier(.34,1.56,.64,1) both}
+
+/* SUCCESS CHECK — ver successCheck() em app.js. */
+.success-check-badge{position:fixed;z-index:100200;width:46px;height:46px;transform:translate(-50%,-50%);pointer-events:none;animation:successCheckPop .55s cubic-bezier(.34,1.56,.64,1) both}
+.success-check-badge svg{width:100%;height:100%;filter:drop-shadow(0 6px 16px rgba(var(--ac-0-224-67-rgb),0.4))}
+.success-check-path{stroke-dasharray:18;stroke-dashoffset:18;animation:successCheckDraw .22s ease .14s both}
+@keyframes successCheckPop{0%{opacity:0;transform:translate(-50%,-50%) scale(.4)}18%{opacity:1;transform:translate(-50%,-50%) scale(1.1)}30%{transform:translate(-50%,-50%) scale(1)}78%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-50%) scale(1)}}
+@keyframes successCheckDraw{to{stroke-dashoffset:0}}
+
+@media (prefers-reduced-motion: reduce){
+  .drawer-bd,.drawer-panel,.sheet-bd,.sheet-panel,.dropdown-panel,.bz-tooltip{animation:none !important}
+  ::view-transition-old(root),::view-transition-new(root){animation:none !important}
+  .faq-body{transition:none !important}
+  .num-pop-up,.num-pop-down{animation:none !important}
+  .success-check-badge,.success-check-path{animation:none !important;display:none}
+}
+
+/* ── VIEW TRANSITIONS (navegação SPA) — ver spa-router.js ────────────
+   Por omissão, a View Transitions API já faz crossfade sozinha; aqui
+   só acrescentamos uma leve direcção (avançar desliza da direita,
+   voltar desliza da esquerda) para a navegação parecer ter sentido de
+   percurso, não só "conteúdo novo apareceu". Curta (--dur-base, .28s)
+   e sem decoração a mais — pedido explícito do Darwin. */
+::view-transition-group(root){animation-duration:.28s;animation-timing-function:cubic-bezier(.25,.46,.45,.94)}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.28s;mix-blend-mode:normal}
+
+html.vt-forward::view-transition-old(root){animation-name:vt-slide-out-left}
+html.vt-forward::view-transition-new(root){animation-name:vt-slide-in-right}
+html.vt-back::view-transition-old(root){animation-name:vt-slide-out-right}
+html.vt-back::view-transition-new(root){animation-name:vt-slide-in-left}
+
+@keyframes vt-slide-out-left{to{opacity:0;transform:translateX(-3%)}}
+@keyframes vt-slide-in-right{from{opacity:0;transform:translateX(3%)}}
+@keyframes vt-slide-out-right{to{opacity:0;transform:translateX(3%)}}
+@keyframes vt-slide-in-left{from{opacity:0;transform:translateX(-3%)}}
+
+/* ============================================================
+   Utilitários de organização (Ago 2026) — classes partilhadas para
+   padrões de texto/espaçamento que se repetiam como style="" inline
+   e ligeiramente diferentes de página para página (ex.: bloco de
+   loading a 40px numa página, 38px noutra). Consolidados aqui como
+   fonte única: mudar aqui muda em todo o app de uma vez, garantindo
+   a mesma margem/alinhamento/proporção em qualquer sítio que use a
+   mesma classe. Não substitui os tokens (--space-*, --fs-*) acima;
+   são a "cola" entre esses tokens e o HTML.
+============================================================ */
+.loading-state{text-align:center;padding:40px}
+.loading-state-lg{text-align:center;padding:60px}
+.loading-state-sm{text-align:center;padding:30px}
+.u-flex-col-g9{display:flex;flex-direction:column;gap:9px}
+.u-pad-40{padding:40px}
+.u-pad-16{padding:16px}
+.u-avatar-caption{font-size:var(--fs-meta);font-weight:var(--fw-bold);color:var(--text);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:74px}
+.u-meta{font-size:var(--fs-meta);color:var(--t4)}
+.u-caption{font-size:var(--fs-sm);color:var(--t3)}
+.u-label-sm{font-weight:var(--fw-semibold);font-size:var(--fs-body-sm)}
+.u-accent-strong{color:var(--b-600);font-weight:var(--fw-semibold)}
+.u-fw-600{font-weight:var(--fw-semibold)}
+.u-fw-700{font-weight:var(--fw-bold)}
+.u-flex1{flex:1}
+.u-flex1-min0{flex:1;min-width:0}
+.u-col-span{grid-column:1/-1}
+.u-flex-g9{display:flex;gap:9px}
+.u-flex-col-g8{display:flex;flex-direction:column;gap:8px}
+.u-maxw-420{max-width:420px}
+.u-m0{margin:0}
+.u-relative{position:relative}
+.u-nowrap{white-space:nowrap}
+.u-mb-4{margin-bottom:4px} .u-mb-6{margin-bottom:6px} .u-mb-8{margin-bottom:8px}
+.u-mb-10{margin-bottom:10px} .u-mb-12{margin-bottom:12px} .u-mb-14{margin-bottom:14px}
+.u-mb-16{margin-bottom:16px} .u-mb-18{margin-bottom:18px} .u-mb-20{margin-bottom:20px}
+.u-mb-22{margin-bottom:22px} .u-mb-24{margin-bottom:24px}
+.u-mt-4{margin-top:4px} .u-mt-8{margin-top:8px} .u-mt-10{margin-top:10px}
+.u-mt-12{margin-top:12px} .u-mt-14{margin-top:14px} .u-mt-16{margin-top:16px}
+.u-mt-18{margin-top:18px} .u-mt-20{margin-top:20px} .u-mt-24{margin-top:24px}
+
+/* Ronda 70 (Set 2026) — substitui as Rondas 64-69 acima, que se
+   foram empilhando em patches sucessivos com !important sobre
+   !important e acabaram por deixar o topo do hero desorganizado (a
+   saudação "Avuxeni!" pequena e de baixo contraste, quase invisível
+   sobre a foto). Consolidado num único bloco: (1) a secção .hero
+   ocupa sempre o ecrã inteiro na primeira dobra — 100svh a sério,
+   sem subtrair a altura do topbar, porque em página de visitante
+   (body.pg-landing) o topbar é position:absolute e flutua por cima
+   da foto, não ocupa espaço no fluxo; (2) a saudação vira um "selo"
+   com fundo escuro semi-transparente + blur, para se manter legível
+   seja qual for a zona da foto por trás; (3) já não mostra a legenda
+   de idioma ("Saudação em Xichangana") — só a palavra da saudação,
+   que é o que interessa ao visitante; ver JS em index.html, que
+   deixou de preencher #hero-greet-sub. Fica no fim do ficheiro de
+   propósito, para vencer as regras de hero mais acima. */
+.hero{min-height:100svh !important}
+.hero-content{
+  position:absolute !important;left:0;right:0;
+  top:auto !important;bottom:0;padding-top:0 !important;
+  padding-bottom:clamp(28px,6vw,48px) !important;
+}
+.hero-content .hero-greet{
+  display:inline-flex !important;width:auto !important;
+  background:rgba(0,0,0,.4) !important;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  border:1px solid rgba(255,255,255,.18) !important;
+  border-radius:999px !important;padding:8px 16px 8px 12px !important;
+  margin-top:clamp(56px,12vh,110px) !important;margin-bottom:16px !important;
+  gap:8px !important;
+}
+.hero-content .hero-greet svg{width:16px !important;height:16px !important}
+.hero-content .hero-greet-word{
+  font-size:clamp(17px,4.2vw,20px) !important;font-weight:var(--fw-black) !important;
+  color:#fff !important;letter-spacing:var(--ls-normal) !important;
+  text-shadow:0 1px 8px rgba(0,0,0,.5);
+}
+.hero-content .hero-greet-sub{display:none !important}
+.hero-content .hero-badge{font-size:12px !important;padding:6px 14px 6px 10px !important;margin-bottom:12px !important}
+.hero-content .hero-badge svg{width:13px !important;height:13px !important}
+.hero-content h1{font-size:clamp(30px,6.5vw,42px) !important;margin-bottom:12px !important}
+.hero-content .hero-desc{font-size:15px !important;max-width:400px !important;margin-top:0 !important;margin-bottom:18px !important}
+.hero-content .hero-btns{margin-bottom:18px !important;gap:9px !important}
+.hero-content .hero-btns .hero-btn-main{font-size:14px !important;padding:11px 20px !important}
+.hero-content .hero-btns .hero-btn-sec{font-size:13px !important;padding:9px 6px !important}
+.hero-content .hero-stats-bar{padding:11px 16px !important}
+.hero-content .hero-stat2{padding:0 12px !important}
+.hero-content .hero-stat2-ico{width:26px !important;height:26px !important}
+.hero-content .hero-stat2-ico svg{width:14px !important;height:14px !important}
+.hero-content .hero-stat2 .n{font-size:18px !important}
+.hero-content .hero-stat2 .l{font-size:11px !important}
+
+@media(max-width:640px){
+  .hero{min-height:100svh !important}
+  .hero-content{padding-bottom:24px !important}
+  .hero-content .hero-greet{margin-top:clamp(48px,10vh,90px) !important}
+  .hero-content h1{font-size:clamp(28px,8vw,40px) !important}
+}
+
+/* Ronda 68 — reagir / comentar / partilhar / guardar como 4 cartões
+   claramente separados (referência: barra de acções do Facebook).
+   Primeira tentativa trocou o pill por cantos 12px + sombra, mas
+   ficou "quadrangular" a mais — o pedido era só mais espaço entre
+   os 4, mantendo o pill (arredondado total) original. Revertido. */
+.fc-reactions-row{gap:10px !important}
+
+/* ═══════════════════════════════════════════════════════════════════
+   DESIGN SYSTEM v2 — tokens e componentes base
+   Escala de espaçamento: 4 · 8 · 12 · 16 · 20 · 24 · 32 · 40 · 48 · 64
+   (micro 4–8 · relacionados 8–12 · interior 16–20 · entre componentes
+   24–32 · entre grandes secções 40–64). Páginas novas/redesenhadas usam
+   SÓ estes valores; o resto do projecto migra página a página.
+   ═══════════════════════════════════════════════════════════════════ */
+:root{
+  --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-5:20px;
+  --sp-6:24px; --sp-8:32px; --sp-10:40px; --sp-12:48px; --sp-16:64px;
+
+  /* Raios: pequenos 8–12 · cartões 12–16 · especiais 16–20 */
+  --radius-sm:10px; --radius-md:14px; --radius-lg:18px;
+
+  /* Sombras subtis (nunca pesadas) */
+  --shadow-sm:0 1px 2px rgba(16,24,40,.05);
+  --shadow-md:0 4px 12px rgba(16,24,40,.08);
+
+  /* Nomes semânticos globais (apontam para a paleta que já existe) */
+  --color-primary:var(--b-700);
+  --color-background:var(--bg);
+  --color-surface:var(--surf);
+  --color-text:var(--text);
+  --color-muted:var(--t4);
+  --color-danger:var(--red);
+  --color-warning:var(--amb);
+  --color-success:var(--b-700);
+  --font-body:var(--f-body);
+  --font-heading:var(--f-display);
+  --spacing-xs:var(--sp-1); --spacing-sm:var(--sp-2); --spacing-md:var(--sp-4);
+  --spacing-lg:var(--sp-6); --spacing-xl:var(--sp-8);
+}
+
+/* Cabeçalho de secção: título + contexto/acção ("Ver tudo") */
+.sec-head{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3);margin-bottom:var(--sp-3);padding:0 var(--sp-1)}
+.sec-title{display:flex;align-items:center;gap:var(--sp-2);margin:0;font-family:var(--f-display);font-size:16px;font-weight:700;letter-spacing:-.01em;line-height:1.25;color:var(--text)}
+.sec-title::before{content:'';flex-shrink:0;width:3px;height:16px;border-radius:3px;background:linear-gradient(180deg,var(--b-500),var(--a-500))}
+.sec-title-ico{display:inline-flex;color:var(--c-500)}
+.sec-link{flex-shrink:0;background:none;border:none;margin:0 calc(var(--sp-2) * -1) 0 0;padding:var(--sp-1) var(--sp-2);font-family:inherit;font-size:13px;font-weight:600;color:var(--b-700);cursor:pointer;border-radius:var(--radius-sm)}
+
+/* Microinteracção de toque: rápida, discreta, funcional */
+.press{transition:transform .12s ease,background-color .12s ease,box-shadow .12s ease;-webkit-tap-highlight-color:transparent}
+.press:active{transform:scale(.98)}
+@media (prefers-reduced-motion:reduce){.press{transition:none}.press:active{transform:none}}
+
+/* Histórias: círculo mais discreto (o utilizador percebe "conteúdo temporário" sem ocupar o ecrã) */
+.story-tile .u-avatar-caption{max-width:68px;font-size:12px;font-weight:500}
+
+/* ═══════════════════════════════════════════════════════════════════
+   DESIGN SYSTEM v2.1 — camada final (Master Redesign)
+   Esta camada vem DEPOIS de todas as regras antigas de propósito: é a
+   fonte de verdade visual dos componentes partilhados (cartão de
+   produto, selos, botões, cabeçalho de secção, navegação). Regras
+   antigas por cima ficam inertes em vez de se apagarem, para não
+   arriscar páginas que ainda dependem delas.
+   ═══════════════════════════════════════════════════════════════════ */
+:root{
+  /* Sombras: em repouso quase só contorno; elevação só ao interagir */
+  --shadow-sm:0 1px 2px rgba(16,24,40,.06);
+  --shadow-md:0 4px 14px rgba(16,24,40,.09);
+  --sh0:0 1px 2px rgba(16,24,40,.05),0 2px 8px rgba(16,24,40,.04);
+  --sh1:0 2px 6px rgba(16,24,40,.07),0 6px 16px rgba(16,24,40,.06);
+  /* Raio por papel: controlo 12 · cartão 16 · especial 20 */
+  --radius-ctl:12px; --radius-card:16px; --radius-special:20px;
+  --touch-min:44px;
+}
+
+/* ── Botões: um sistema, uma ação dominante por ecrã ───────────── */
+.btn{min-height:var(--touch-min);border-radius:var(--radius-ctl);font-weight:var(--fw-semibold);letter-spacing:0}
+.btn-sm{min-height:36px;padding:var(--sp-2) var(--sp-4);border-radius:var(--radius-ctl)}
+.btn-xs{min-height:30px}
+.btn-primary{box-shadow:var(--shadow-sm);color:var(--ac-16-35-26);background:var(--b-500)}
+@media (hover:hover){.btn-primary:hover{box-shadow:var(--shadow-md);transform:none;background:var(--b-600);color:#fff}}
+.btn-primary:active{transform:scale(.98)}
+/* SECONDARY — contorno verde, para a 2.ª ação (ex.: "Adicionar ao carrinho") */
+.btn-secondary{background:var(--surf);color:var(--b-700);border:1.5px solid var(--b-500)}
+@media (hover:hover){.btn-secondary:hover{background:var(--b-50)}}
+/* TERTIARY — só texto, para ações de baixo peso */
+.btn-tertiary{background:transparent;color:var(--t2);border:none;box-shadow:none}
+@media (hover:hover){.btn-tertiary:hover{background:var(--surf2);color:var(--text)}}
+.btn-danger{box-shadow:var(--shadow-sm)}
+@media (hover:hover){.btn-danger:hover{transform:none}}
+/* LOADING — estado único para qualquer botão (ver setLoading()) */
+.btn.is-loading{pointer-events:none;opacity:.8}
+.btn-ghost{border-width:1px}
+
+/* ── Cabeçalho de secção com contexto ──────────────────────────── */
+.sec-head{align-items:flex-end;margin-bottom:var(--sp-3)}
+.sec-head-text{min-width:0}
+.sec-title{font-size:var(--fs-lg);font-weight:var(--fw-bold);letter-spacing:var(--ls-snug)}
+.sec-title::before{display:none}
+.sec-sub{margin:2px 0 0;font-size:var(--fs-sm);color:var(--t4);line-height:var(--lh-normal)}
+.sec-link{font-size:var(--fs-body-sm);font-weight:var(--fw-semibold);color:var(--b-700)}
+
+/* ── Navegação inferior ────────────────────────────────────────── */
+.bn-item{min-width:var(--touch-min);min-height:var(--touch-min)}
+.bn-item{font-weight:var(--fw-medium)}
+.bn-item.active{color:var(--b-700);font-weight:var(--fw-semibold)}
+.bn-item-main-ico{box-shadow:var(--shadow-md)}
+
+/* ── Foco visível e movimento reduzido (acessibilidade) ────────── */
+@media (prefers-reduced-motion:reduce){
+  .p-card,.p-card:active{transition:none;transform:none}@media (hover:hover){.p-card:hover{transition:none;transform:none}}
+  .p-img:not(.loaded){animation:none}
+}
+
+/* ── Lojas em destaque (Explorar + Home) ─────────────────────────── */
+/* Lojas em destaque — cartão de largura fixa: logo + nome + categoria,
+   avaliação, localização e UMA ação (Seguir). */
+.exp-store-strip{display:flex;gap:var(--sp-3);overflow-x:auto;padding:2px 2px var(--sp-1);scroll-snap-type:x proximity;scrollbar-width:none}
+.exp-store-strip::-webkit-scrollbar{display:none}
+.exp-store-card{flex-shrink:0;width:168px;scroll-snap-align:start;background:var(--surf);border:1px solid var(--brd);border-radius:var(--radius-card);padding:var(--sp-3);cursor:pointer;display:flex;flex-direction:column;gap:var(--sp-2);transition:transform .12s ease,border-color .15s ease}
+.exp-store-card:active{transform:scale(.98);border-color:var(--brd2)}
+.exp-store-top{display:flex;flex-direction:column;align-items:flex-start;gap:var(--sp-2);min-width:0}
+.exp-store-top>div:last-child{width:100%;min-height:calc(2 * 1.25em + var(--fs-sm) * 1.3 + 2px)}
+.exp-store-name{line-height:1.25}
+.exp-store-name{font-size:var(--fs-body-sm);font-weight:var(--fw-semibold);color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.exp-store-cat{font-size:var(--fs-sm);color:var(--t4);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.exp-store-rating{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-1);font-size:var(--fs-sm);color:var(--t3)}
+.exp-store-rating>span:last-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.exp-store-loc{display:flex;align-items:center;gap:3px;font-size:var(--fs-sm);color:var(--t4)}
+.exp-store-loc svg{flex-shrink:0}
+.exp-store-follow{margin-top:auto;padding-top:var(--sp-1)}
+.exp-store-card .btn-follow-off,.exp-store-card .btn-follow-on{display:block;width:100%;text-align:center;min-height:34px;padding:var(--sp-2) var(--sp-3)!important;font-size:var(--fs-sm);border-radius:var(--radius-ctl)}
+
+
+/* ── Header mobile: LOGO · PESQUISA · NOTIFICAÇÕES · CARRINHO ─────
+   O modo escuro vive em Definições e o perfil na navegação inferior —
+   deixaram de competir no topo. */
+@media (max-width:640px){
+  .tb-darkmode,.tb-div,.tb-profile-btn{display:none!important}
+}
+.tb-logo-tagline{display:none}
+
+/* ═══ Perfil da loja / do utilizador (.mf-hero partilhado) ═════════
+   Compacto: a loja não pode gastar o 1.º ecrã inteiro só no
+   cabeçalho. O verde mantém-se como identidade, mas com menos altura
+   e a medalha passa a ser legível sobre o verde. */
+.mf-hero{padding:var(--sp-5) var(--sp-4);border-radius:var(--radius-special);margin-bottom:var(--sp-4)}
+.mf-hero-avatar{width:68px;height:68px;margin-bottom:var(--sp-2)}
+.mf-hero-name{font-size:var(--fs-xl);font-weight:var(--fw-bold)}
+.mf-hero-sub{font-size:var(--fs-body-sm)}
+.mf-hero-badges{margin-top:var(--sp-3)}
+.mf-hero-stats{gap:var(--sp-6);margin:var(--sp-4) 0}
+.mf-hero-stat b{font-size:var(--fs-xl);font-weight:var(--fw-bold)}
+.mf-hero-stat span{font-size:var(--fs-sm);color:rgba(255,255,255,.82)}
+.mf-hero .medal-chip{background:rgba(255,255,255,.94);backdrop-filter:none}
+.mf-hero-btns{gap:var(--sp-2)}
+.mf-hero-btns .btn{min-height:var(--touch-min)}
+.mf-tabs{border-radius:var(--radius-ctl);max-width:none;margin:var(--sp-4) 0}
+.mf-tab{border-radius:10px;min-height:40px;font-weight:var(--fw-semibold)}
+.bz-store-products{max-width:none;margin:0}
+.bz-store-products .p-store{display:none}
+.bz-store-products .p-body>:nth-last-child(2){margin-bottom:0}
+
+/* ═══ Carrinho ═════════════════════════════════════════════════════ */
+.cart-grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:var(--sp-6);align-items:start}
+.cart-list{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0}
+.cart-item{display:flex;align-items:flex-start;gap:var(--sp-3);padding:var(--sp-3);background:var(--surf);border:1px solid var(--brd);border-radius:var(--radius-card);box-shadow:none}
+@media (hover:hover){.cart-item:hover{border-color:var(--brd);box-shadow:none}}
+.cart-img{width:80px;height:80px;border-radius:var(--radius-ctl);background:var(--surf2)}
+.cart-img-ph{width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:var(--t4)}
+.cart-info{flex:1;min-width:0;display:flex;flex-direction:column}
+.cart-name{font-size:var(--fs-body-sm);font-weight:var(--fw-semibold);line-height:var(--lh-snug);color:var(--text);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;padding-right:var(--sp-8)}
+.cart-unit{font-size:var(--fs-sm);color:var(--t4);margin-top:2px}
+.cart-row{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3);margin-top:var(--sp-3)}
+.qty-step{display:inline-flex;align-items:center;border:1px solid var(--brd2);border-radius:var(--radius-ctl);overflow:hidden}
+.qty-step button{width:36px;height:36px;border:none;background:var(--surf);color:var(--text);font-size:var(--fs-lg);line-height:1;cursor:pointer}
+.qty-step button:active{background:var(--surf2)}
+.qty-step button:disabled{opacity:.4}
+.qty-step span{min-width:32px;text-align:center;font-weight:var(--fw-semibold);font-variant-numeric:tabular-nums}
+.cart-line{font-size:var(--fs-md);font-weight:var(--fw-bold);color:var(--text);font-variant-numeric:tabular-nums;white-space:nowrap}
+.cart-remove{position:absolute;margin:0;width:var(--touch-min);height:var(--touch-min);display:inline-flex;align-items:center;justify-content:center;border:none;background:transparent;color:var(--t4);border-radius:50%;cursor:pointer;right:var(--sp-1);top:var(--sp-1)}
+@media (hover:hover){.cart-remove:hover{color:var(--red);background:var(--surf2)}}
+.cart-item{position:relative}
+.cart-summary{position:sticky;top:80px;padding:var(--sp-5);background:var(--surf);border:1px solid var(--brd);border-radius:var(--radius-card);box-shadow:none;display:flex;flex-direction:column;gap:var(--sp-3)}
+.cart-sum-title{font-size:var(--fs-lg);font-weight:var(--fw-bold);margin:0}
+.cart-sum-row{display:flex;justify-content:space-between;align-items:baseline;gap:var(--sp-3);font-size:var(--fs-body-sm);color:var(--t2)}
+.cart-sum-row b{color:var(--text);font-variant-numeric:tabular-nums}
+.cart-sum-note{font-size:var(--fs-sm);color:var(--t4);text-align:right}
+.cart-sum-total{display:flex;justify-content:space-between;align-items:baseline;padding-top:var(--sp-3);margin-top:var(--sp-1);border-top:1px solid var(--brd);font-weight:var(--fw-semibold)}
+.cart-sum-total b{font-size:var(--fs-xl);font-weight:var(--fw-bold);color:var(--text);font-variant-numeric:tabular-nums}
+.cart-summary .btn-primary{min-height:48px;justify-content:center}
+.cart-sum-pay{margin:0;text-align:center;font-size:var(--fs-sm);color:var(--t4)}
+@media(max-width:760px){
+  .cart-grid{grid-template-columns:minmax(0,1fr);gap:var(--sp-5)}
+  .cart-summary{position:static}
+}
+.cart-summary{width:100%;margin:0;box-sizing:border-box}
+.cart-summary{max-width:none;margin-left:0}
+
+/* ═══ V10 — Form Kit (progresso dos formulários de criação) ═══
+   Aditivo: barra fina fixa + bolinha da secção fica verde ao completar. */
+.fk-bar{position:sticky;top:var(--tb-h,64px);z-index:20;display:flex;align-items:center;gap:12px;margin:0 -4px 16px;padding:8px 4px;background:color-mix(in srgb,var(--surf,#fff) 94%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.fk-track{flex:1;height:6px;border-radius:99px;background:var(--g-100,#E4EDE0);overflow:hidden}
+.fk-fill{display:block;height:100%;width:0;border-radius:inherit;background:var(--g-green,linear-gradient(90deg,var(--ac-0-224-67),var(--ac-0-184-55)));transition:width .25s ease}
+.fk-txt{flex:0 0 auto;font-size:12px;font-weight:700;color:var(--t3,#586478);font-variant-numeric:tabular-nums}
+.fk-bar.is-ready .fk-txt{color:var(--b-700,var(--ac-1-146-47))}
+.form-sec-label b{transition:background .2s,color .2s}
+.form-sec-label.fk-done b{background:var(--b-500,var(--ac-0-224-67));color:var(--ac-16-38-26)}
+@media(prefers-reduced-motion:reduce){.fk-fill,.form-sec-label b{transition:none}}
+
+/* Form Kit — opções (checkbox em chip) e cartão de revisão */
+.fk-opts{display:flex;flex-wrap:wrap;gap:8px}
+.fk-opt{position:relative;display:inline-flex;align-items:center;min-height:44px;margin:0;cursor:pointer}
+.fk-opt input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.fk-opt span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1.5px solid var(--brd,#E4EDE0);border-radius:99px;background:var(--surf,#fff);color:var(--t2,#3C4658);font-size:14px;font-weight:600;transition:border-color .15s,background .15s,color .15s}
+.fk-opt input:checked+span{border-color:var(--b-500,var(--ac-0-224-67));background:var(--b-50,var(--ac-236-253-241));color:var(--b-800,var(--ac-2-110-38))}
+.fk-opt input:focus-visible+span{outline:2px solid var(--b-500,var(--ac-0-224-67));outline-offset:2px}
+.fk-rv{border:1px solid var(--brd,#E4EDE0);border-radius:12px;background:var(--surf2,#F5F8F3);padding:4px 12px;margin-bottom:16px}
+.fk-rv-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:8px 0;font-size:13px;border-bottom:1px solid var(--brd,#E4EDE0)}
+.fk-rv-row:last-child{border-bottom:0}
+.fk-rv-row span{color:var(--t2,#3C4658);font-weight:600}
+.fk-rv-row b{font-weight:700;text-align:right;font-size:13px}
+.fk-rv-row b.ok{color:var(--b-700,var(--ac-1-146-47))}
+.fk-rv-row b.miss{color:var(--r-500,#EE1414)}
+.fk-rv-row b.opt{color:var(--t4,#8A94A6);font-weight:500}
+
+/* Form Kit — medidor de qualidade do anúncio */
+.fk-q{padding:12px 0 8px;border-bottom:1px solid var(--brd,#E4EDE0);margin-bottom:4px}
+.fk-q-head{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;font-weight:700;margin-bottom:8px}
+.fk-q-head b{font-size:18px;font-variant-numeric:tabular-nums}
+.fk-q-track{height:8px;border-radius:99px;background:var(--g-100,#E4EDE0);overflow:hidden}
+.fk-q-track i{display:block;height:100%;border-radius:inherit;transition:width .3s ease,background .3s}
+.fk-q--high .fk-q-track i{background:var(--g-green,var(--ac-0-184-55))}.fk-q--high .fk-q-head b{color:var(--b-700,var(--ac-1-146-47))}
+.fk-q--mid .fk-q-track i{background:var(--a-500,#FFA101)}.fk-q--mid .fk-q-head b{color:var(--a-600,#DF7700)}
+.fk-q--low .fk-q-track i{background:var(--a-500,#FFA101)}.fk-q--low .fk-q-head b{color:var(--a-600,#DF7700)}
+.fk-q p{font-size:13px;color:var(--t3,#586478);margin:8px 0 0;font-weight:600}
+.fk-q ul{margin:8px 0 0;padding-left:18px;font-size:13px;color:var(--t3,#586478);line-height:1.6}
+@media(prefers-reduced-motion:reduce){.fk-q-track i{transition:none}}
+
+/* ═══ V12 — Correcções transversais (Ronda 80) ═══
+   1) <label> que embrulha rádio/checkbox herdava o estilo global de rótulo
+      de campo (MAIÚSCULAS, bold, espaçado) — ex.: Definições › Privacidade.
+   2) Filas de filtros com scroll horizontal: os botões encolhiam e cortavam
+      o texto ("Pend", "Acei") em vez de manterem a largura natural. */
+label:has(>input[type=radio]),label:has(>input[type=checkbox]){text-transform:none;letter-spacing:normal;font-weight:inherit;color:inherit;margin-bottom:0}
+.filter-scroll>*{flex:0 0 auto}
+
+/* Carrinho — selo vermelho (+9) e "Comprar só este" */
+.tb-cart-badge{top:-3px;right:-5px;background:var(--red,#EE1414);color:#fff;font-size:11px;font-weight:800;min-width:17px;height:17px;line-height:17px;padding:0 4px;border-radius:99px;text-align:center;box-shadow:0 0 0 2px var(--surf,#fff);font-variant-numeric:tabular-nums}
+.cart-buy-one{align-self:flex-start;margin-top:8px;min-height:36px;padding:0 14px;border:1.5px solid var(--b-500,var(--ac-0-224-67));background:transparent;color:var(--b-700,var(--ac-1-146-47));border-radius:99px;font-family:inherit;font-weight:700;font-size:13px;line-height:1;cursor:pointer;transition:background .15s,transform .1s}
+@media (hover:hover){.cart-buy-one:hover{background:var(--b-50,var(--ac-236-253-241))}}
+.cart-buy-one:active{transform:scale(.97)}
+.cart-buy-one:focus-visible{outline:2px solid var(--b-600,var(--ac-0-184-55));outline-offset:2px}
+
+/* ═══ V13 — Hero da landing (index.html) reescrito ═══
+   Hierarquia: saudação → título → promessa → 2 acções → prova social → 3 pilares.
+   Classes novas (hx-*) para não lutar com as regras antigas de .hero-content. */
+.hero .hero-bg{background:var(--bz-grad,linear-gradient(140deg,var(--b-800),var(--b-500)))}
+.hero .hero-glow-gold,.hero .hero-dots{display:none}
+.hero .hx-wrap{padding:0 20px max(24px,env(safe-area-inset-bottom,0px)) !important;max-width:560px;color:#fff}
+.hx-eyebrow{display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 10px;margin-bottom:16px;border-radius:99px;background:rgba(0,0,0,.38);border:1px solid rgba(255,255,255,.18);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);font-size:14px}
+.hx-eyebrow b{font-weight:800;letter-spacing:.01em}
+.hx-flag{display:block;border-radius:2px;flex:none}
+.hero .hx-title{font-size:clamp(38px,11vw,60px);line-height:1.04;font-weight:800;letter-spacing:-.025em;margin:0 0 12px;color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.45)}
+.hero .hx-title em{font-style:normal;color:var(--a-400,#FFC53D)}
+.hx-lede{font-size:16px;line-height:1.5;color:rgba(255,255,255,.88);max-width:34ch;margin:0 0 20px}
+.hx-cta{display:grid;gap:10px;margin-bottom:18px}
+.hx-btn{white-space:nowrap;display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;width:100%;padding:0 20px;border-radius:14px;font-family:inherit;font-weight:800;font-size:16px;line-height:1;cursor:pointer;transition:transform .12s ease,background .15s ease,box-shadow .15s ease}
+.hx-btn:active{transform:scale(.985)}
+.hx-btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.hx-btn--main{border:0;background:var(--b-500,var(--ac-0-224-67));color:var(--ac-8-36-15);box-shadow:0 10px 28px rgba(var(--ac-0-224-67-rgb),0.35)}
+@media (hover:hover){.hx-btn--main:hover{background:var(--b-400,var(--ac-51-233-104))}}
+.hx-btn--ghost{border:1.5px solid rgba(255,255,255,.55);background:rgba(255,255,255,.1);color:#fff;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+@media (hover:hover){.hx-btn--ghost:hover{background:rgba(255,255,255,.18)}}
+.hx-btn small{font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:3px 8px;border-radius:99px;background:var(--a-400,#FFC53D);color:#3A2A00}
+.hx-proof{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;margin:0 0 16px;padding:0;font-size:13px;color:rgba(255,255,255,.78)}
+.hx-proof b{color:#fff;font-weight:800;font-variant-numeric:tabular-nums}
+.hx-stat{position:relative}
+.hx-stat:not(:has(.skel-num)) ~ .hx-stat:not(:has(.skel-num)){padding-left:14px}
+.hx-stat:not(:has(.skel-num)) ~ .hx-stat:not(:has(.skel-num))::before{content:'';position:absolute;left:0;top:50%;width:3px;height:3px;margin-top:-1.5px;border-radius:50%;background:rgba(255,255,255,.5)}
+.hx-stat:has(.skel-num){display:none}
+.hx-trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0;padding:14px 0 0;list-style:none;border-top:1px solid rgba(255,255,255,.16)}
+.hx-trio li{display:flex;flex-direction:column;align-items:flex-start;gap:6px;font-size:13px;font-weight:700;line-height:1.25;color:rgba(255,255,255,.92)}
+.hx-trio svg{color:var(--b-400,var(--ac-51-233-104))}
+.hx-trio li:nth-child(2) svg{color:var(--c-300,var(--ac-94-214-195))}
+.hx-trio li:nth-child(3) svg{color:var(--a-400,#FFC53D)}
+@media(min-width:720px){.hero .hx-wrap{padding-left:clamp(28px,6vw,80px) !important;padding-right:20px !important;padding-bottom:48px !important}.hx-cta{grid-template-columns:auto auto;justify-content:start}.hx-btn{width:auto;min-width:210px}.hx-trio{max-width:460px}}
+@media(prefers-reduced-motion:reduce){.hx-btn{transition:none}}
+
+/* ═══ V14 — Visualizador de publicações com mais acabamento ═══
+   Fundo = a própria foto desfocada; painel de informação como "folha"
+   arredondada; botões em vidro; entrada suave. Sem mudar a lógica. */
+.post-viewer{background:#07090D;scroll-behavior:smooth;overscroll-behavior:contain}
+.pv-topbar{padding:max(12px,env(safe-area-inset-top,0px)) 14px 12px;background:linear-gradient(rgba(0,0,0,.6),transparent)}
+.pv-icon-btn{width:40px;height:40px;background:rgba(18,22,28,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.14);filter:none;transition:background .15s,transform .1s}
+@media (hover:hover){.pv-icon-btn:hover{background:rgba(18,22,28,.75)}}
+.pv-icon-btn:active{transform:scale(.94);opacity:1}
+.pv-icon-btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.pv-stage{isolation:isolate;margin-top:calc(-1 * var(--tb-h,64px));padding-top:var(--tb-h,64px);min-height:46vh;background:#000}
+.pv-stage::before{content:'';position:absolute;inset:-30px;z-index:-1;background:var(--pv-bg,none) center/cover no-repeat;filter:blur(30px) brightness(.5) saturate(1.2);transform:scale(1.15);transition:background-image .25s}
+.pv-slide img{border-radius:4px;box-shadow:0 8px 40px rgba(0,0,0,.45)}
+.pv-count{bottom:18px;background:rgba(18,22,28,.6);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.14);font-size:12px;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.pv-info{margin-top:-18px;padding:6px 0 max(24px,env(safe-area-inset-bottom,0px));background:#0E1218;border-radius:22px 22px 0 0;border-top:1px solid rgba(255,255,255,.08);box-shadow:0 -12px 32px rgba(0,0,0,.35);animation:pv-sheet .28s cubic-bezier(.16,.8,.3,1) both;--surf:#141A22;--surf2:#18202A;--surf3:#1E2732}
+.pv-grip{display:block;width:38px;height:4px;margin:8px auto 4px;border-radius:99px;background:rgba(255,255,255,.22)}
+.pv-info .fc-post-header{padding-top:10px}
+.pv-info .fc-reactions-wrap{border-top:1px solid rgba(255,255,255,.07);border-bottom:1px solid rgba(255,255,255,.07)}
+.pv-info .online-dot{border-color:#0E1218}
+@keyframes pv-sheet{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
+@media(min-width:900px){.post-viewer{align-items:center}.pv-stage{width:min(1100px,100%);max-height:70vh;border-radius:18px;margin-top:0;padding-top:0}.pv-info{width:min(720px,100%);margin-top:-12px}}
+@media(prefers-reduced-motion:reduce){.pv-info{animation:none}.pv-stage::before{transition:none}.post-viewer{scroll-behavior:auto}}
+
+
+/* ═══════════════════════════════════════════════════════════════════
+   POLISH (Out 2026) — estados partilhados + notificações
+   Só adiciona; não altera Product Cards, Reels nem Publicar.
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* Estado vazio / erro reutilizável: ícone · título · descrição · acção */
+.state-box{display:flex;flex-direction:column;align-items:center;text-align:center;gap:var(--sp-2);padding:var(--sp-10) var(--sp-5)}
+.state-box-ico{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--b-50);color:var(--b-700);margin-bottom:var(--sp-2)}
+.state-box-ico--warn{background:var(--amb-bg);color:var(--amb)}
+.state-box-title{margin:0;font-family:var(--f-display);font-size:var(--fs-lg);font-weight:var(--fw-bold);color:var(--text);line-height:var(--lh-snug)}
+.state-box-text{margin:0 0 var(--sp-3);max-width:32ch;font-size:var(--fs-body-sm);color:var(--t4);line-height:var(--lh-normal)}
+
+/* Notificações: grupos por data + item legível */
+.np-filters{display:flex;gap:var(--sp-2);margin:var(--sp-3) 0 var(--sp-2)}
+.np-list{display:flex;flex-direction:column}
+.ni-group{padding:var(--sp-4) var(--sp-1) var(--sp-2);font-size:var(--fs-sm);font-weight:var(--fw-semibold);letter-spacing:var(--ls-wide);text-transform:uppercase;color:var(--t4)}
+.np-list .ni{align-items:flex-start;gap:var(--sp-2);padding:var(--sp-3);border-radius:var(--radius-ctl);border-bottom:none}
+.np-list .ni+.ni{margin-top:2px}
+.ni-main{flex:1;min-width:0;display:flex;gap:var(--sp-3);align-items:flex-start}
+.ni-main.is-link{cursor:pointer}
+.ni-ico{flex-shrink:0;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--surf2);color:var(--t2)}
+.ni-ico svg{width:18px;height:18px}
+.ni.unread .ni-ico{background:var(--b-50);color:var(--b-700)}
+.ni-title{font-size:var(--fs-body-sm);font-weight:var(--fw-semibold);color:var(--text);line-height:var(--lh-snug)}
+.ni-msg{margin-top:2px;font-size:var(--fs-body-sm);color:var(--t2);line-height:var(--lh-normal)}
+.ni-time{margin-top:var(--sp-1);font-size:var(--fs-meta);color:var(--t4)}
+.ni-dot{flex-shrink:0;width:8px;height:8px;margin-top:var(--sp-2);border-radius:50%;background:var(--b-500)}
+.np-list .ni.unread{background:var(--b-50)}
+
+/* Checkout: progresso Dados → Confirmação → Pedido (visual) */
+.co-steps{list-style:none;margin:0 0 var(--sp-4);padding:0;display:flex;align-items:center;gap:var(--sp-2)}
+.co-steps li{flex:1;display:flex;align-items:center;gap:var(--sp-2);min-width:0;color:var(--t4);font-size:var(--fs-sm);font-weight:var(--fw-medium)}
+.co-steps li+li::before{content:'';flex:1;height:2px;min-width:12px;max-width:40px;border-radius:2px;background:var(--brd)}
+.co-steps li:first-child{flex:0 0 auto}.co-steps li:not(:first-child){flex:1 1 auto}
+.co-step-n{flex-shrink:0;width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:var(--fw-bold);background:var(--surf2);color:var(--t3);border:1px solid var(--brd)}
+.co-steps li.is-active{color:var(--text);font-weight:var(--fw-semibold)}
+.co-steps li.is-active .co-step-n{background:var(--b-500);border-color:var(--b-500);color:var(--ac-16-35-26)}
+.co-step-t{white-space:nowrap}
+@media (max-width:359px){.co-step-t{display:none}.co-steps li.is-active .co-step-t{display:inline}}
+
+/* Product Page: skeleton com a estrutura real (galeria → título → preço → vendedor) */
+.pd-skel{display:flex;flex-direction:column;gap:var(--sp-3);max-width:720px;margin:0 auto}
+.pd-skel-img{width:100%;aspect-ratio:1/1;max-height:420px;border-radius:var(--radius-card)}
+.pd-skel-seller{height:64px;border-radius:var(--radius-card);margin-top:var(--sp-2)}
+
+/* Dashboard: skeleton (hero → estatísticas → lista) */
+.dash-skel{display:flex;flex-direction:column;gap:var(--sp-4)}
+.dash-skel-hero{height:112px;border-radius:var(--radius-special)}
+.dash-skel-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-3)}
+.dash-skel-stats .skel{height:76px;border-radius:var(--radius-card)}
+.dash-skel-row{height:64px;border-radius:var(--radius-card)}
+@media (min-width:768px){.dash-skel-stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* Acessibilidade: foco visível coerente e alvos de toque confortáveis
+   (sem tocar nos Product Cards, Reels nem Publicar) */
+:where(a,button,[role="button"],input,select,textarea,summary):focus-visible{outline:2px solid var(--b-600);outline-offset:2px}
+:where(.btn-icon,.np-header-btn,.pf-header-btn){min-width:var(--touch-min);min-height:var(--touch-min)}
+.btn-icon.btn-xs{min-width:40px;min-height:40px}
+
+/* Modais: nunca maiores que a viewport; scroll interno em vez de transbordar */
+@supports (height:100dvh){.modal{max-height:calc(100dvh - 32px)}}
+.modal{overscroll-behavior:contain}
+
+/* Home: alinhar as faixas horizontais ao título da secção (4px) e separar
+   claramente marketplace → conteúdo da comunidade. Não toca nos cartões. */
+.home-section .reco-strip,.home-section .exp-store-strip,.home-section .chip-strip{padding-left:var(--sp-1);padding-right:var(--sp-1)}
+.home-social{margin-top:var(--sp-2);padding-top:var(--sp-6);border-top:1px solid var(--brd)}
+
+/* Carrinho: alvos de toque dos botões de quantidade (36px → 40px) */
+.qty-step button{width:40px;height:40px}
+
+/* Carrinho (mobile): a barra fixa já traz o total + CTA — esconder o
+   botão duplicado dentro do resumo para não haver duas ações iguais. */
+@media(max-width:760px){body.has-sticky-cta #cart-checkout-btn{display:none}}
+
+/* Menu lateral: fechado fica fora do ecrã, mas a box-shadow vazava como uma
+   faixa cinzenta na borda esquerda de todas as páginas. Só sombra quando aberto. */
+#sidebar:not(.open){box-shadow:none;visibility:hidden;transition:transform var(--ease),visibility 0s linear .28s}
+#sidebar.open{visibility:visible;transition:transform var(--ease),visibility 0s}
+
+/* ═══ TOPBAR v2 (cópia melhorada; desliga com localStorage bz_ui_v1=1) ═══ */
+body.ui-v2:not(.pg-landing) #topbar{
+  background:color-mix(in srgb,var(--surf) 82%,transparent);
+  -webkit-backdrop-filter:saturate(180%) blur(14px);backdrop-filter:saturate(180%) blur(14px);
+  border-bottom:1px solid color-mix(in srgb,var(--brd) 70%,transparent);box-shadow:0 8px 24px -18px rgba(15,23,42,.35)}
+body.ui-v2 .tb-logo-tagline{display:none}
+body.ui-v2 .tb-logo-name{font-size:20px;letter-spacing:-.03em}
+body.ui-v2:not(.pg-landing) .tb-search input{height:40px;border-radius:var(--pill);background:var(--surf2);border:1px solid transparent}
+body.ui-v2 .tb-search input:focus{background:var(--surf);border-color:var(--b-500)}
+body.ui-v2 .tb-btn{width:40px;height:40px;padding:0;border-radius:50%}
+body.ui-v2 .tb-btn:active{transform:scale(.92);background:var(--surf2)}
+body.ui-v2 .tb-badge{top:3px;right:3px;box-shadow:0 0 0 2px var(--surf)}
+body.ui-v2 .tb-profile-btn{width:auto;height:auto;padding:3px}
+
+/* ═══ FEED profissional ═══ */
+#feed-list .feed-card{border-bottom:0;box-shadow:0 1px 0 var(--brd);margin-bottom:10px;border-radius:0}
+.feed-card .fc-post-header{padding:12px 14px 10px!important;gap:11px!important}
+.feed-card .fc-name{font-size:14px;font-weight:700;letter-spacing:-.01em}
+.feed-card .fc-type-tag{background:none!important;color:var(--t3)!important;padding:0;font-size:12px;font-weight:600}
+.feed-card .fc-dot{color:var(--t4)}
+.feed-card .fc-img-frame{aspect-ratio:4/5}
+.feed-card .fc-caption{font-size:14px!important;line-height:1.5;color:var(--text)!important}
+.feed-card .fc-caption-more{margin-top:2px}
+.feed-card .fc-shop-card{left:12px;bottom:12px;background:rgba(255,255,255,.92);border-radius:14px;box-shadow:0 6px 18px -8px rgba(0,0,0,.45)}
+.feed-card .fc-shop-info b{font-size:12px}
+.feed-card .fc-shop-price{font-size:13px}
+[data-theme=dark] .feed-card .fc-shop-card{background:rgba(20,26,33,.9)}
+@media(min-width:901px){.feed-card .fc-img-frame{aspect-ratio:unset}}
+
+/* ═══ INPUTS v2 (desliga com localStorage bz_ui_v1=1) ═══ */
+body.ui-v2 input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=color]):not([type=hidden]),
+body.ui-v2 select,body.ui-v2 textarea{
+  font-size:16px;min-height:48px;padding:12px 14px;border-radius:14px;border:1.5px solid var(--brd);background:var(--surf);
+  transition:border-color .15s ease,box-shadow .15s ease,background-color .15s ease}
+body.ui-v2 textarea{min-height:92px;line-height:1.45}
+body.ui-v2 select{appearance:none;-webkit-appearance:none;padding-right:40px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2394A3B8' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 14px center}
+body.ui-v2 input:focus,body.ui-v2 select:focus,body.ui-v2 textarea:focus{border-color:var(--b-500);box-shadow:0 0 0 4px rgba(var(--ac-0-224-67-rgb),0.16);background:var(--surf)}
+body.ui-v2 input::placeholder,body.ui-v2 textarea::placeholder{color:var(--t4);opacity:1}
+body.ui-v2 .fg{margin-bottom:18px}
+body.ui-v2 label{font-size:13px;font-weight:600;text-transform:none;letter-spacing:0;color:var(--t2,var(--text));margin-bottom:7px}
+body.ui-v2 .fg--err input,body.ui-v2 .fg--err select,body.ui-v2 .fg--err textarea{border-color:var(--red)!important;box-shadow:0 0 0 4px rgba(220,38,38,.10)}
+body.ui-v2 .fg--ok input{border-color:var(--b-500)!important;padding-right:42px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%2300B837' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 14px center}
+body.ui-v2 .field-err-msg{font-size:12px;margin-top:6px}
+
+/* ═══ CHECKOUT: preenchimento ═══ */
+.co-chips{display:flex;gap:8px;overflow-x:auto;padding:8px 0 2px;scrollbar-width:none}
+.co-chips::-webkit-scrollbar{display:none}
+.co-chip{flex-shrink:0;border:1.5px solid var(--brd);background:var(--surf);color:var(--t2,var(--text));border-radius:99px;padding:7px 13px;font-size:13px;font-weight:600;cursor:pointer;transition:transform .12s ease,border-color .12s ease,background-color .12s ease}
+.co-chip:active{transform:scale(.94)}
+.co-chip.on{border-color:var(--b-500);background:var(--b-50);color:var(--b-700)}
+.co-saved{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 16px;padding:10px 12px;border-radius:12px;background:var(--b-50);color:var(--b-800);font-size:13px;font-weight:600}
+.co-saved button{background:none;border:0;color:var(--b-700);font-weight:700;font-size:13px;text-decoration:underline;cursor:pointer;padding:0;flex-shrink:0}
+[data-theme=dark] .co-saved{color:var(--b-400)}
+body.ui-v2 .pay-grid{grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}
+body.ui-v2 .pay-opt{padding:16px 8px;border-radius:16px;min-height:84px;justify-content:center}
+body.ui-v2 .pay-opt.checked{box-shadow:0 0 0 4px rgba(var(--ac-0-224-67-rgb),0.14)}
+
+/* ═══ CHECKOUT — mesma linguagem do "Adicionar Produto" ═══ */
+.co-qty{display:inline-flex;align-items:center;border:1.5px solid var(--brd);border-radius:14px;overflow:hidden;background:var(--surf)}
+.co-qty button{width:44px;height:44px;border:0;background:var(--surf2);color:var(--text);font-size:20px;font-weight:600;cursor:pointer}
+.co-qty button:active{background:var(--b-50)}
+.co-qty input{width:56px!important;min-height:44px!important;border:0!important;border-radius:0!important;text-align:center;padding:0!important;box-shadow:none!important;-moz-appearance:textfield}
+.co-qty input::-webkit-outer-spin-button,.co-qty input::-webkit-inner-spin-button{-webkit-appearance:none}
+.np-form-card .form-sec-label{margin-top:26px}
+.np-form-card .fk-bar{margin-bottom:6px}
+
+/* ═══ POLIMENTO v2 — cartão de produto, carrinho, carteira, página de produto
+   (desliga com localStorage bz_ui_v1=1) ═══ */
+/* Cartão de produto: calmo, sem salto ao passar o rato; foto mais alta; preço em primeiro plano */
+body.ui-v2 .p-card{border:1px solid var(--brd);border-radius:18px;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+@media (hover:hover){body.ui-v2 .p-card:hover{transform:none;box-shadow:0 8px 22px -14px rgba(15,23,42,.35);border-color:var(--brd)}}
+body.ui-v2 .p-card:active{transform:scale(.985)}
+body.ui-v2 .p-img{height:auto;aspect-ratio:1/1}
+@media (hover:hover){body.ui-v2 .p-card:hover .p-img img{transform:none}}
+body.ui-v2 .p-body{padding:11px 12px 12px;gap:2px}
+body.ui-v2 .p-store{text-transform:none;letter-spacing:0;font-size:12px;font-weight:600;color:var(--t3);margin-bottom:3px}
+body.ui-v2 .p-store-name{max-width:110px}
+body.ui-v2 .p-name{font-size:14px;font-weight:600;line-height:1.3}
+body.ui-v2 .p-price{font-size:18px;font-weight:800;letter-spacing:-.02em}
+body.ui-v2 .p-badge{font-size:11px;padding:3px 8px;box-shadow:none}
+body.ui-v2 .p-fav{width:34px;height:34px;box-shadow:0 2px 8px -2px rgba(0,0,0,.25)}
+
+/* Carrinho: itens como cartões limpos, resumo com mais respiro */
+body.ui-v2 .cart-item{border-radius:18px;padding:14px;gap:14px;border-color:var(--brd)}
+body.ui-v2 .cart-img{width:84px;height:84px;border-radius:14px}
+body.ui-v2 .cart-name{font-size:15px;font-weight:600}
+body.ui-v2 .cart-line{font-size:16px;font-weight:800;letter-spacing:-.01em}
+body.ui-v2 .qty-step{border-radius:12px}
+body.ui-v2 .cart-summary{border-radius:20px;padding:20px;box-shadow:0 10px 26px -20px rgba(15,23,42,.35)}
+body.ui-v2 .cart-sum-total b{font-size:22px;font-weight:800;letter-spacing:-.02em}
+body.ui-v2 .cart-summary .btn-primary{min-height:52px;border-radius:14px;font-size:15px}
+
+/* Carteira: cartão mais rico, saldo grande, botões de acção legíveis */
+body.ui-v2 .wallet-card{border-radius:24px;padding:24px;background:radial-gradient(120% 90% at 100% 0%,rgba(255,255,255,.22) 0%,rgba(255,255,255,0) 55%),var(--g-hero);box-shadow:0 14px 30px -16px rgba(1,146,47,.6),inset 0 1px 0 rgba(255,255,255,.18)}
+body.ui-v2 .wallet-fig .v{font-size:34px;letter-spacing:-.03em}
+body.ui-v2 .wallet-fig .l{font-size:13px}
+body.ui-v2 .wallet-ico{width:46px;height:46px;background:rgba(255,255,255,.18)}
+body.ui-v2 .wallet-act-btn{min-height:44px;border-radius:14px;font-size:14px}
+
+/* Página de produto: foto maior e arredondada, preço dominante, informação em cartões */
+body.ui-v2 .pd-main-img{border-radius:22px;border-width:1px}
+body.ui-v2 .pd-thumb{width:64px;height:64px;border-radius:12px;border-width:2px}
+body.ui-v2 .pd-thumb.on{border-color:var(--b-500);box-shadow:0 0 0 3px rgba(var(--ac-0-224-67-rgb),0.16)}
+body.ui-v2 .pd-price{font-size:34px;font-weight:800;letter-spacing:-.03em}
+body.ui-v2 .pd-info-grid{gap:10px}
+body.ui-v2 .pd-info-item{border-radius:14px;padding:12px 14px;font-size:13px;background:var(--surf2)}
+@media(max-width:640px){body.ui-v2 .pd-main-img{height:auto;aspect-ratio:4/5;border-radius:0 0 22px 22px;margin:0 -14px 12px;border-left:0;border-right:0}}
+

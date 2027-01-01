@@ -1,0 +1,707 @@
+/* ═══════════════════════════════════════════════════════════════════
+   V15 — Sistema tipográfico + espaçamento (documento "Typography +
+   Spacing System"). Tokens globais e ajustes só nos componentes
+   partilhados (header, títulos de secção, botões, campos). Não mexe nos
+   cartões de produto nem em lógica. Fonte única: Inter.
+═══════════════════════════════════════════════════════════════════ */
+:root{
+  --f-display:'Inter',system-ui,sans-serif;
+  /* Espaçamento (múltiplos de 4) */
+  --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px; --space-5:20px;
+  --space-6:24px; --space-7:32px; --space-8:40px; --space-9:48px;
+  /* Tamanhos */
+  --text-12:12px; --text-13:13px; --text-14:14px; --text-15:15px; --text-16:16px;
+  --text-18:18px; --text-20:20px; --text-24:24px; --text-28:28px; --text-32:32px;
+  /* Pesos e alturas de linha */
+  --w-normal:400; --w-label:500; --w-strong:600; --w-title:700;
+  --lh-body:1.45; --lh-sub:1.35; --lh-title:1.2;
+  /* Controlos */
+  --control-h:48px; --btn-h:44px; --btn-h-lg:52px; --control-radius:12px;
+}
+body{font-weight:var(--w-normal);line-height:var(--lh-body)}
+h1{font-size:var(--text-28);font-weight:var(--w-title);line-height:var(--lh-title);letter-spacing:-.01em}
+h2{font-size:var(--text-24);font-weight:var(--w-title);line-height:var(--lh-title);letter-spacing:-.01em}
+h3{font-size:var(--text-20);font-weight:var(--w-title);line-height:1.25}
+
+/* Campos: 48px, raio 12, texto 16 (evita zoom no iOS), placeholder 14–15 */
+body.ui-v2 input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=color]):not([type=hidden]),
+body.ui-v2 select,body.ui-v2 textarea{border-radius:var(--control-radius)}
+input::placeholder,textarea::placeholder{font-size:var(--text-15);font-weight:var(--w-normal)}
+
+/* Botões: 44 (52 no grande), 14px/600 */
+.btn{min-height:var(--btn-h);font-size:var(--text-14);font-weight:var(--w-strong);padding-left:var(--space-5);padding-right:var(--space-5)}
+.btn-sm{padding-left:var(--space-4);padding-right:var(--space-4);font-size:var(--text-14)}
+.btn-lg{min-height:var(--btn-h-lg);font-size:var(--text-16)}
+
+/* Títulos de secção: título → contexto → conteúdo */
+.sec-head{margin-bottom:var(--space-4)}
+.sec-title{font-size:var(--text-18);font-weight:var(--w-title);line-height:1.25}
+.sec-sub{font-size:var(--text-14);font-weight:var(--w-normal);line-height:var(--lh-sub)}
+.sec-link{font-size:var(--text-14);font-weight:var(--w-strong)}
+
+/* Header: wordmark e pesquisa na escala do sistema (como no mockup) */
+body.ui-v2 .tb-logo-name{font-size:15px;font-weight:800;letter-spacing:-.02em}
+body.ui-v2 .tb-logo{gap:var(--space-2)}
+body.ui-v2 .tb-logo svg{width:32px;height:32px}
+body.ui-v2:not(.pg-landing) #topbar .tb-search input{height:40px;min-height:40px;padding:0 10px 0 34px;font-size:var(--text-14);font-weight:var(--w-normal);border-radius:var(--pill)}
+body.ui-v2 .tb-search input::placeholder{font-size:var(--text-14)}
+body.ui-v2 .tb-search .si{left:11px}
+@media (max-width:640px){
+  #topbar{padding:0 var(--space-3);gap:var(--space-2)}
+}
+/* Modo escuro e perfil voltam ao topo quando há largura (≥ 400px), como no mockup */
+@media (min-width:400px) and (max-width:640px){
+  .tb-darkmode,.tb-profile-btn{display:flex!important}
+  .tb-div{display:none!important}
+  body.ui-v2 .tb-btn{width:36px;height:36px}
+  body.ui-v2 .tb-profile-btn{width:auto;height:auto;padding:2px}
+  .tb-actions{gap:0}
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   V38 — ESCALA DE COMPONENTES (mobile primeiro) + POLISH
+   ───────────────────────────────────────────────────────────────────
+   Camada final, de propósito: define UMA escala de alturas/espaços e
+   aplica-a aos componentes partilhados. Usa especificidade baixa
+   (:where / elemento) para que regras específicas de cada página
+   continuem a ganhar quando precisam de um tamanho próprio.
+
+   Escala de controlos
+     XS 36 · SM 40 · MD 48 (padrão) · LG 52 (acção principal) · XL 56
+   Campos: 50. Área de toque mínima: 44 (o desenho pode ser menor,
+   a zona clicável nunca).
+   Espaços: label→campo 6 · campo→campo 14 · grupo→grupo 24 ·
+   secção→secção 28 · padding de cartão 16 · margem de ecrã 16.
+═══════════════════════════════════════════════════════════════════ */
+:root{
+  --ctl-xs:36px; --ctl-sm:40px; --ctl-md:48px; --ctl-lg:52px; --ctl-xl:56px;
+  --input-h:50px; --textarea-min:112px; --tap:44px;
+  --gap-label:6px; --gap-field:14px; --gap-group:24px; --gap-section:28px;
+  --pad-card:16px; --pad-modal:22px; --pad-screen:16px;
+  /* aponta os tokens antigos para a escala nova */
+  --btn-h:var(--ctl-md); --btn-h-lg:var(--ctl-lg); --control-h:var(--input-h);
+  --touch-min:var(--tap);
+}
+
+/* ── Campos de texto: 50px, texto 16 (evita zoom no iOS), foco claro ── */
+input:where(:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=color]):not([type=hidden]):not([type=submit]):not([type=button]):not([type=image])),
+select{
+  min-height:var(--input-h);padding:0 14px;font-size:var(--text-16);line-height:1.3;
+}
+textarea{min-height:var(--textarea-min);padding:12px 14px;font-size:var(--text-16);line-height:var(--lh-body)}
+select{padding-right:36px}
+.cat-picker-btn{min-height:var(--input-h);padding:0 14px}
+.pw-wrap input{padding-right:48px}
+
+/* Estados: preenchido · erro · sucesso · desligado (nunca só cor: há sempre
+   a mensagem .field-err-msg / .field-ok-msg por baixo) */
+input:where(:not(:placeholder-shown):not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=color])):not(:focus){border-color:var(--brd2)}
+input[aria-invalid="true"],select[aria-invalid="true"],textarea[aria-invalid="true"],
+.is-error:where(input,select,textarea){border-color:var(--red)}
+input[aria-invalid="true"]:focus,textarea[aria-invalid="true"]:focus{box-shadow:0 0 0 3px rgba(220,38,38,.14)}
+.fg--ok input,.fg--ok select,.fg--ok textarea,.is-success:where(input,select,textarea){border-color:var(--b-500)}
+.field-ok-msg{display:none;color:var(--b-700);font-size:12px;margin-top:6px;font-weight:var(--fw-medium)}
+.fg--ok .field-ok-msg{display:block}
+.field-hint{display:block;margin-top:6px;font-size:12px;line-height:1.4;color:var(--t4)}
+
+/* ── Labels: frase normal, legível. Maiúsculas espaçadas parecem um
+   painel administrativo — a hierarquia vem do peso, não do grito. ── */
+label{
+  font-size:14px;font-weight:var(--fw-semibold,600);color:var(--t2,var(--t3));
+  text-transform:none;letter-spacing:0;margin-bottom:var(--gap-label);line-height:1.35;
+}
+/* Linha de checkbox/radio: toda a linha é clicável (≥44) */
+label:has(> input[type=checkbox]),label:has(> input[type=radio]){
+  display:flex;align-items:center;gap:10px;min-height:var(--tap);
+  margin-bottom:0;font-size:var(--text-15);font-weight:var(--w-normal);color:var(--text);cursor:pointer;
+}
+input[type=checkbox],input[type=radio]{accent-color:var(--b-600)}
+input[type=checkbox]:where(:not(.switch *)),input[type=radio]:where(:not(.switch *)){width:20px;height:20px;flex-shrink:0}
+
+/* ── Espaçamento de formulário ── */
+.fg{margin-bottom:var(--gap-field)}
+.row2,.row3{gap:var(--gap-field)}
+/* Grupo natural de um formulário longo: INFORMAÇÕES · PREÇO E STOCK · LOCALIZAÇÃO */
+.fg-group{margin-bottom:var(--gap-group)}
+.fg-group-title{
+  margin:0 0 var(--space-3,12px);padding-bottom:var(--space-2,8px);
+  border-bottom:1px solid var(--brd);
+  font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--t3);
+}
+.fg-group-title small{display:block;margin-top:2px;font-size:13px;font-weight:400;letter-spacing:0;text-transform:none;color:var(--t4)}
+
+/* ── Botões: MD 48 padrão · LG 52 acção principal · SM 40 · XS 36 ── */
+.btn{min-height:var(--ctl-md);font-size:var(--text-15);padding-left:var(--space-5);padding-right:var(--space-5)}
+.btn-lg,.btn-primary.btn-block{min-height:var(--ctl-lg);font-size:var(--text-16)}
+.btn-sm{min-height:var(--ctl-sm);font-size:var(--text-14);padding-left:var(--space-4);padding-right:var(--space-4)}
+.btn-xs{min-height:var(--ctl-xs);font-size:13px;padding-left:var(--space-3);padding-right:var(--space-3)}
+.btn-block{width:100%}
+/* Terciário: texto discreto, mas com zona de toque a sério */
+.btn-text,.btn-tertiary{min-height:var(--tap)}
+
+/* ── Ícones clicáveis: desenho 36–40, zona de toque 44×44 ── */
+.btn-icon{min-width:var(--ctl-md);min-height:var(--ctl-md);padding:0;display:inline-flex;align-items:center;justify-content:center}
+.tb-btn,.modal-x,.pw-eye,.t-close{position:relative}
+.tb-btn::before,.modal-x::before,.pw-eye::before,.t-close::before{content:'';position:absolute;inset:-6px;border-radius:inherit}
+.tb-btn::before{inset:-4px}
+.modal-x{width:var(--ctl-sm);height:var(--ctl-sm)}
+.pw-eye{width:36px;height:36px;right:5px}
+
+/* ── Tabs, interruptores ── */
+.mf-tab,.cmts-tab,.reel-tab-btn,.rx-tab,.ve-audio-tab,[role=tab]{min-height:var(--tap)}
+.switch input{top:-9px;left:-5px;width:calc(100% + 10px);height:var(--tap)}
+
+/* ── Cartões e modais ── */
+.modal{padding:var(--pad-modal)}
+@media (max-width:640px){.card{padding:var(--pad-card)}}
+.modal-hd{margin-bottom:18px;padding-bottom:14px}
+@media (max-width:480px){.modal-bd{padding:var(--pad-screen)}}
+.empty{padding:48px 24px}
+
+/* ── Toasts: claros e discretos, sem bounce ── */
+.toast{border-radius:16px;padding:10px 38px 10px 10px;gap:10px;font-size:14px;animation-duration:.24s}
+.toast .t-ico{width:36px;height:36px;animation-duration:.22s;animation-timing-function:ease-out}
+.toast .t-ico svg{width:20px;height:20px}
+.toast .t-msg b{font-size:14px}
+
+/* ── Toque ≠ rato: sem "hover" colado depois de tocar ── */
+@media (hover:none){
+  .btn:hover::after{background:transparent}
+  .btn-primary:hover,.btn-gold:hover,.btn-terra:hover,.btn-dark:hover,.btn-danger:hover,.btn-success:hover{transform:none}
+}
+.btn:focus-visible,.tb-btn:focus-visible,.btn-icon:focus-visible{outline:2px solid var(--b-500);outline-offset:2px}
+
+/* ── Topbar em ecrãs estreitos ──
+   Visitante: pesquisa vira um botão de lupa (expande ao tocar) e, abaixo de
+   400px, sai o nome ao lado do logo — "Entrar" e "Criar conta" ficam sempre
+   legíveis, a pesquisa deixa de mostrar "Pesqui…" cortado. */
+body.ui-v2:not(.pg-landing) #topbar .tb-search input{min-height:var(--ctl-sm);height:var(--ctl-sm)}
+@media (max-width:480px){
+  .tb-actions .btn-sm{min-height:var(--ctl-sm);padding:0 12px;font-size:13px}
+  body.bz-guest:not(.pg-landing) #topbar:not(.tb-search-active) .tb-search{flex:0 0 var(--tap);width:var(--tap);min-width:var(--tap);max-width:var(--tap)}
+  body.bz-guest:not(.pg-landing) #topbar:not(.tb-search-active) .tb-search input{padding:0;color:transparent;caret-color:transparent;background:transparent;border-color:transparent;cursor:pointer;box-shadow:none}
+  body.bz-guest:not(.pg-landing) #topbar:not(.tb-search-active) .tb-search input::placeholder{color:transparent}
+  body.bz-guest:not(.pg-landing) #topbar:not(.tb-search-active) .tb-search .si{left:50%;margin-left:-7px}
+  body.bz-guest:not(.pg-landing) #topbar:not(.tb-search-active) .tb-search .si svg{width:18px;height:18px;margin:-2px}
+}
+@media (max-width:480px){
+  /* o modo escuro do visitante sai do topo estreito: sem ele cabem lupa + Entrar + Criar conta */
+  body.bz-guest #topbar .tb-darkmode{display:none!important}
+}
+@media (max-width:400px){
+  body.bz-guest #topbar .tb-logo-text{display:none}
+}
+
+/* ── Barras de composição (chat, comentários): campo compacto de 44, em pílula ── */
+div.chat-inp-bar textarea{min-height:var(--tap);padding-top:11px;padding-bottom:11px;font-size:var(--text-15)}
+.cmts-input-bar input,.chat-search input{min-height:var(--tap);font-size:var(--text-15)}
+
+/* ── Páginas de autenticação (login, registo, recuperar): mesma escala ── */
+.af-field .af-inp input{min-height:var(--input-h);padding-top:0;padding-bottom:0}
+button.af-submit{min-height:var(--ctl-lg);padding-top:0;padding-bottom:0}
+.af-social button{min-height:var(--ctl-md)}
+
+/* ── V38b — a camada "INPUTS v2" (body.ui-v2) é mais específica que a escala
+   acima; repetimos aqui os valores com o mesmo prefixo para a escala ganhar. ── */
+body.ui-v2 input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=color]):not([type=hidden]):not([type=submit]):not([type=button]):not([type=image]),
+body.ui-v2 select{min-height:var(--input-h);padding-top:0;padding-bottom:0;padding-left:14px;border-radius:var(--radius-ctl)}
+body.ui-v2 textarea{min-height:var(--textarea-min);padding:12px 14px;border-radius:var(--radius-ctl)}
+body.ui-v2 .fg{margin-bottom:var(--gap-field)}
+body.ui-v2 label{margin-bottom:var(--gap-label)}
+body.ui-v2 label:has(> input[type=checkbox]),body.ui-v2 label:has(> input[type=radio]){margin-bottom:0}
+body.ui-v2 .pw-wrap input{padding-right:48px}
+body.ui-v2 .af-field .af-inp input{padding-left:46px}
+body.ui-v2 div.chat-inp-bar textarea{min-height:var(--tap);padding:11px 16px;border-radius:22px}
+body.ui-v2 .cmts-input-bar input,body.ui-v2 .chat-search input{min-height:var(--tap);padding:0 16px;border-radius:var(--pill)}
+body.ui-v2:not(.pg-landing) #topbar .tb-search input{min-height:var(--ctl-sm);height:var(--ctl-sm)}
+
+
+/* ═══ V38c — HIERARQUIA DE FORMULÁRIO (níveis 2-4) ═══
+   Antes: título de secção em maiúsculas de 11px (parecia metadado) e dica
+   quase do mesmo peso. Agora cada nível tem um papel:
+     N2  título do grupo  → 15px / 800 / cor de texto   (.form-sec-label, .fg-group-title)
+     N3  label do campo   → 13.5px / 600
+     N4  dica do grupo    → 13px / cor secundária        (.form-sec-hint, .field-hint)
+   A cor verde fica só para o estado (bolinha concluída), não para decorar. */
+.form-sec-label,.fg-group-title{
+  font-size:15px;font-weight:800;letter-spacing:-.005em;text-transform:none;color:var(--text);
+  margin:var(--gap-section) 0 var(--gap-label);padding:0;border:0;gap:10px;
+}
+.fg-group-title{display:flex;align-items:center}
+.form-sec-label:first-child{margin-top:0}
+.np-form-card .form-sec-label{margin-top:var(--gap-section)}
+.np-form-card .form-sec-label:first-child{margin-top:0}
+.form-sec-label b{width:22px;height:22px;font-size:12px;background:var(--surf2,var(--b-50));color:var(--t3)}
+.form-sec-hint,.fg-group-title small{font-size:13px;font-weight:400;color:var(--t3);margin:0 0 var(--gap-field);line-height:1.45}
+.fg-group-title small{display:block;margin:2px 0 0}
+.form-sec-label.fk-done b{background:var(--b-500,var(--ac-0-224-67));color:var(--ac-16-38-26)}
+/* Dentro do mesmo grupo os campos ficam mais juntos; entre grupos há ar. */
+.np-form-card .row2{margin-bottom:0}
+
+/* Barra de progresso sticky (form-kit): `overflow:hidden` no cartão cria um
+   contentor de scroll e empurrava a barra 58px para baixo, por cima do título
+   da secção 1. `clip` corta da mesma forma mas não cria contentor de scroll. */
+.card:has(> .fk-bar){overflow:clip}
+
+/* Atalho "Sugerir preço com IA": texto legível (13px) e zona de toque 44. */
+#pm-price-grp > button{font-size:13px!important;min-height:var(--tap);padding:0!important;display:inline-flex;align-items:center;gap:6px}
+
+/* Cabeçalho de página com botão de canto ("Rascunhos"): o texto deixa de
+   passar por baixo do botão. */
+@media (max-width:640px){
+  .pg-hero:has(> .pg-hero-corner) .pg-hero-content{padding-right:136px!important;box-sizing:border-box}
+}
+
+/* ═══ V38d — HOME: o que se lê tem de se ler ═══
+   Teste dos 3 segundos: "Boa madrugad…", "Minha car…" e a frase do banner
+   apareciam cortados. Em ecrãs estreitos fica só o essencial (N1): saudação
+   com nome e valor da carteira. A frase de apoio da saudação (N4, opcional)
+   e o ícone da carteira saem abaixo de 400px; o banner pode ter 2 linhas. */
+.hx-top .hx-greet-card{flex:1.2 1 0;min-width:0}
+.hx-top .hx-wallet-card{flex:1 1 0;min-width:0}
+@media (max-width:400px){
+  .hx-top .hx-greet-card{padding:var(--sp-3) 10px;gap:8px}
+  .hx-top .hx-greet-card .hh-avatar-wrap{width:36px;height:36px}
+  .hx-top .hx-greet-card .hh-greet{font-size:15px;-webkit-line-clamp:3}
+  .hx-top .hx-greet-card .hh-sub{display:none}
+  .hx-top .hx-wallet-label svg{display:none}
+}
+.promo-banner{height:auto;min-height:76px;padding-top:10px;padding-bottom:10px}
+.promo-banner b{white-space:normal;overflow:visible;display:block}
+.promo-banner .promo-sub{white-space:normal;overflow:visible;display:block;font-size:12px;text-overflow:clip}
+/* (home.html carrega regras inline depois desta folha: reforço de especificidade) */
+body .hx-top .hx-greet-card .hh-avatar-wrap{flex-shrink:0}
+@media (max-width:400px){
+  body .hx-top .hx-wallet-label>svg{display:none!important}
+}
+body .promo-banner .promo-sub{white-space:normal;overflow:visible;text-overflow:clip;font-size:12px;line-height:1.3}
+body .promo-banner b{white-space:normal;overflow:visible;text-overflow:clip}
+body .hx-top .hx-greet-card .hh-avatar-wrap{flex:0 0 auto;min-width:36px;aspect-ratio:1}
+@media (max-width:340px){
+  #topbar .tb-logo-text{display:none}
+  body .hx-top .hx-greet-card .hh-avatar-wrap{min-width:32px;width:32px;height:32px}
+  body .hx-top .hx-greet-card .hh-greet{font-size:14px}
+}
+
+/* Avatar dentro do anel (Home): o .avatar tem tamanho próprio (35px) e
+   transbordava o anel de 27–32px, deformando-o. Passa a preencher o anel. */
+.hh-avatar-wrap .store-ring-inner > .avatar,
+.hh-avatar-wrap > .avatar{width:100%!important;height:100%!important;min-width:0;font-size:12px}
+.hx-greet-card .hh-avatar-wrap .store-ring-inner .avatar{font-size:13px}
+@media (max-width:340px){.hx-greet-card .hh-avatar-wrap .store-ring-inner .avatar{font-size:11px}}
+
+/* Modo escuro: o botão "IA" não pode ser um bloco claro num ecrã escuro */
+[data-theme=dark] .btn-ai{background:rgba(var(--ac-0-224-67-rgb),0.12);color:var(--b-400,var(--ac-74-222-128));border-color:rgba(var(--ac-0-224-67-rgb),0.28)}
+
+
+/* ═══ GALERIA DO FEED — igual à página de produto (foto 2) ═══
+   Foto grande com cantos redondos, margem lateral igual ao cabeçalho
+   do cartão (14px) e, com várias fotos, fila de miniaturas por baixo;
+   a miniatura da foto visível leva o contorno verde. */
+.fc-carousel{--gal-m:14px;--gal-th:52px;--gal-gap:8px;--gal-r:22px;padding-bottom:4px}
+.fc-gal-main{position:relative;margin:0 var(--gal-m);border-radius:var(--gal-r);overflow:hidden;border:1px solid var(--brd);background:var(--g-100)}
+.fc-gal-main .fc-img-frame{background:var(--g-100)}
+.fc-gal-thumbs{position:relative;display:flex;gap:var(--gal-gap);margin:12px var(--gal-m) 0;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.fc-gal-thumbs::-webkit-scrollbar{display:none}
+.fc-gal-thumb{flex:0 0 var(--gal-th);width:var(--gal-th);height:var(--gal-th);padding:0;border-radius:12px;border:2px solid var(--brd);overflow:hidden;background:var(--g-100);cursor:pointer;transition:var(--tr-vis)}
+.fc-gal-thumb img{display:block;width:100%;height:100%;object-fit:cover}
+.fc-gal-thumb.on{border-color:var(--b-500);box-shadow:0 0 0 3px rgba(var(--ac-0-224-67-rgb),0.16)}
+/* Sobreposições (+ gostar, cartão do produto, barra Comprar) passam a ficar
+   só por cima da foto grande, não por cima das miniaturas. */
+.fc-carousel>.feed-quick-like{left:calc(var(--gal-m) + 12px)}
+.fc-carousel>.fc-shop-card{left:calc(var(--gal-m) + 12px);bottom:16px}
+.fc-carousel>.fc-buy-bar{left:var(--gal-m);right:var(--gal-m);bottom:4px;border-radius:0 0 var(--gal-r) var(--gal-r);padding-left:14px;padding-right:14px}
+.fc-carousel:has(.fc-gal-thumbs)>.fc-shop-card{bottom:calc(var(--gal-th) + 12px + 16px)}
+.fc-carousel:has(.fc-gal-thumbs)>.fc-buy-bar{bottom:calc(var(--gal-th) + 12px + 4px)}
+
+
+/* ═══ PÁGINA DE PRODUTO — versão compacta (v40) ═══
+   Cartões e letra mais pequenos para caberem mais coisas no ecrã
+   (sensação de app completo, como a foto 1). Só dentro de .pd-grid e
+   da barra .pd-sticky — nada global é tocado. */
+@media(max-width:760px){
+body .pd-grid{gap:14px;margin-bottom:18px}
+body .pd-grid h2{font-size:16px;line-height:1.25;letter-spacing:-.01em}
+body .pd-grid .pd-price{font-size:22px;letter-spacing:-.02em;margin-bottom:8px!important}
+body .pd-grid .pay-badges{gap:5px;margin-bottom:12px!important}
+body .pd-grid .pay-badge{padding:2px 8px;font-size:11px;gap:4px}
+body .pd-grid .pay-badge svg{width:12px;height:12px}
+body .pd-grid #pd-desc{font-size:13px;line-height:1.45}
+body .pd-grid .pd-info-grid{gap:5px;margin:8px 0}
+body .pd-grid .pd-info-item{padding:5px 9px;font-size:11px;border-radius:10px;gap:5px;min-width:0;line-height:1.25}
+body .pd-grid .pd-info-item svg{width:13px;height:13px;flex-shrink:0}
+body .pd-grid .pd-thumbs{gap:6px}
+body .pd-grid .pd-thumb{width:40px;height:40px;border-radius:10px;border-width:1.5px}
+body .pd-grid .pd-main-img{margin-bottom:8px}
+body .pd-grid #qty-i{width:64px;min-height:34px;height:34px;padding:0 8px;font-size:13px}
+body .pd-grid .btn{min-height:38px;font-size:13px;padding-top:0;padding-bottom:0}
+body .pd-grid .btn-sm{min-height:32px;font-size:12px}
+body .pd-grid .safety-note{padding:7px 10px;font-size:11px;line-height:1.45;gap:8px;border-radius:12px}
+body .pd-grid .safety-note svg{width:14px;height:14px}
+body .pd-grid #pd-reactions .btn-icon{font-size:12px}
+@media(max-width:640px){
+  body.ui-v2 .pd-main-img{aspect-ratio:5/4;border-radius:0 0 16px 16px}
+}
+/* Barra fixa em baixo */
+body .sticky-cta.pd-sticky{padding:6px 12px calc(8px + env(safe-area-inset-bottom));gap:8px}
+body .sticky-cta.pd-sticky .btn{min-height:38px;font-size:13px;padding-top:0;padding-bottom:0;border-radius:12px}
+body .sticky-cta.pd-sticky .sc-total b{font-size:14px}
+body .sticky-cta.pd-sticky .sc-total span{font-size:11px}
+body.has-sticky-cta:has(.pd-sticky){padding-bottom:56px}
+}
+
+
+/* ═══ v41 — COMPACTO GLOBAL (telemóvel) ═══
+   Letra e cartões mais pequenos em todas as páginas para o conteúdo
+   importante (preço, título, botões) caber no ecrã sem descer.
+   Mínimos mantidos: texto corrido 13px, metadados 11px. */
+@media(max-width:760px){
+  body.ui-v2{--ctl-md:42px;--ctl-sm:36px;--ctl-lg:46px;--input-h:44px;--pad-card:12px}
+  body.ui-v2 h1{font-size:20px}
+  body.ui-v2 h2{font-size:18px}
+  body.ui-v2 h3{font-size:15px}
+  body.ui-v2 h4{font-size:14px}
+  body.ui-v2 .sec-title{font-size:15px}
+  body.ui-v2 .title-lg{font-size:20px}
+  body.ui-v2 .title-md{font-size:15px}
+  body.ui-v2 .card{padding:14px}
+  body.ui-v2 .btn{font-size:14px}
+  body.ui-v2 .btn-sm{font-size:13px}
+  /* cartões de produto (grelha) */
+  body.ui-v2 .p-grid{gap:8px}
+  body.ui-v2 .p-card{border-radius:14px}
+  body.ui-v2 .p-body{padding:8px}
+  body.ui-v2 .p-name{font-size:13px;line-height:1.25}
+  body.ui-v2 .p-price{font-size:15px}
+  body.ui-v2 .p-store{font-size:11px}
+  body.ui-v2 .p-loc{font-size:11px}
+  /* carrinho */
+  body.ui-v2 .cart-item{padding:10px;gap:10px;border-radius:14px}
+  body.ui-v2 .cart-img{width:64px;height:64px;border-radius:12px}
+  body.ui-v2 .cart-name{font-size:13px}
+  body.ui-v2 .cart-line{font-size:15px}
+  body.ui-v2 .cart-summary{padding:14px;border-radius:16px}
+  body.ui-v2 .cart-sum-total b{font-size:18px}
+  body.ui-v2 .cart-summary .btn-primary{min-height:44px;font-size:14px}
+  /* carteira / números grandes */
+  body.ui-v2 .wallet-card{padding:16px;border-radius:18px}
+  body.ui-v2 .wallet-fig .v{font-size:22px}
+  body.ui-v2 .wallet-balance{font-size:26px}
+  body.ui-v2 .wallet-act-btn{min-height:40px;font-size:13px}
+  body.ui-v2 .stat .val{font-size:20px}
+  body.ui-v2 .biz-stat .n{font-size:16px}
+  body.ui-v2 .hero-stat2 .n{font-size:20px}
+  body.ui-v2 .mf-hero-name{font-size:18px}
+  body.ui-v2 .co-qty button{width:36px;height:36px;font-size:18px}
+  body.ui-v2 .feed-card .fc-name{font-size:14px}
+}
+
+
+/* ═══ v43 — CARTÕES −20% DE ALTURA (telemóvel) ═══
+   Home (saudação + carteira), carrinho e restantes listas/cartões das
+   outras páginas. Especificidade `body …` para ganhar às regras inline
+   de cada página sem !important. */
+@media(max-width:760px){
+  /* HOME — saudação e carteira */
+  body .hx-top{gap:8px}
+  body .hx-card{padding:8px 10px;border-radius:14px}
+  body .hx-greet-card{gap:8px}
+  body .hx-greet-card .hh-avatar-wrap{width:34px;height:34px;padding:2px}
+  body .hx-greet-card .hh-avatar-add{width:14px;height:14px;bottom:-2px;right:-2px}
+  body .hx-greet-card .hh-greet{font-size:14px;line-height:1.2;-webkit-line-clamp:1}
+  body .hx-greet-card .hh-sub{font-size:11px;line-height:1.25;margin-top:1px;-webkit-line-clamp:2}
+  body .hx-wallet-card{gap:4px}
+  body .hx-wallet-label{font-size:11px}
+  body .hx-amt{font-size:18px}
+  body .hx-amt small{font-size:12px}
+  body .hx-eye,body .hx-circle-btn,body .hx-arrow-btn{width:24px;height:24px}
+  body .home-hero{padding:12px}
+  body .hw2{padding:12px;border-radius:16px;margin-top:10px}
+  body .hw2-amt{font-size:22px;margin:4px 0 10px}
+  body .hw2-btn{height:32px;font-size:12px}
+  body .hh-quick{padding-top:6px;padding-bottom:6px}
+  /* CARRINHO */
+  body.ui-v2 .cart-item{padding:7px 8px;gap:8px;border-radius:12px}
+  body.ui-v2 .cart-list{gap:6px}
+  body.ui-v2 .cart-img{width:52px;height:52px;border-radius:10px}
+  body.ui-v2 .cart-name{font-size:13px;line-height:1.25;-webkit-line-clamp:2;padding-right:30px}
+  body.ui-v2 .cart-unit{font-size:11px;margin-top:0}
+  body.ui-v2 .cart-row{margin-top:4px;gap:8px}
+  body.ui-v2 .qty-step button{width:28px;height:28px;font-size:14px}
+  body.ui-v2 .qty-step span{min-width:24px;font-size:13px}
+  body.ui-v2 .cart-line{font-size:14px}
+  body.ui-v2 .cart-buy-one{margin-top:4px;min-height:26px;padding:0 10px;font-size:11px}
+  body.ui-v2 .cart-remove{width:32px;height:32px;right:2px;top:2px}
+  body.ui-v2 .cart-remove svg{width:15px;height:15px}
+  /* Cabeçalho de página (todas as páginas) */
+  body .pg-hero.pg-hero--compact{padding-bottom:4px}
+  body .pg-hero.pg-hero--compact h1{font-size:18px}
+  body .pg-hero.pg-hero--compact p{font-size:12px;margin-top:2px}
+  /* Estatísticas / atalhos (dashboard, finanças, pedidos, referrals) */
+  body .stats-row{gap:8px;margin-bottom:14px}
+  body .stat{padding:10px 12px;border-radius:14px}
+  body .stat-ico{width:26px;height:26px;border-radius:8px}
+  body .stat-ico .ico-inline{width:14px;height:14px}
+  body .stat .lbl{margin-top:4px;font-size:11px}
+  body .stat .delta{margin-top:2px;font-size:11px}
+  body .biz-stats{padding:10px 6px;margin-bottom:14px;border-radius:14px}
+  body .qa-grid{gap:8px;margin-bottom:14px}
+  body .qa-tile{padding:8px 4px;gap:5px;border-radius:14px}
+  body .qa-tile-ico{width:34px;height:34px}
+  body .qa-tile span{font-size:11px}
+  body .order-pills{gap:6px;margin-bottom:14px}
+  body .order-pill{padding:8px 2px;gap:4px;border-radius:14px}
+  body .order-pill-ico{width:30px;height:30px}
+  body .qa-btn-ico{width:28px;height:28px}
+  /* Listas: pedidos, ranking, notificações, chat, pessoas, perfil */
+  body .order-card{padding:12px;border-radius:14px}
+  body .rk-row{padding:8px 10px;gap:9px;border-radius:14px}
+  body .rk-table{gap:6px}
+  body .rk-logo{width:36px;height:36px}
+  body .rk-name{font-size:13px}
+  body .np-list .ni,body .ni{padding:8px 10px;gap:8px}
+  body .np-filters{margin:8px 0 4px}
+  body .chat-item{padding:9px 12px;gap:9px}
+  body .person-row{padding:8px 10px;gap:9px;margin-bottom:6px}
+  body .pf-row{padding:10px 10px;gap:10px}
+  body .srch-tab{padding:6px 12px;font-size:12px}
+  body .mf-tab{min-height:34px;padding:6px 4px;font-size:12px}
+  body .od-summary-row{padding:5px 0;font-size:13px}
+  /* Carteira, premium, vazio, estados */
+  body.ui-v2 .wallet-card{padding:13px;border-radius:16px}
+  body .wallet-figs{gap:14px}
+  body .prem-hero{padding:20px 16px;margin-bottom:14px}
+  body .prem-status-card{padding:14px}
+  body .empty{padding:36px 20px}
+  body .empty-ico{width:48px;height:48px}
+  body .state-box{padding:20px 16px}
+  body .sh-row{margin-bottom:10px}
+  body .sec-title{margin-bottom:0}
+}
+
+
+/* ═══ v44 — COMPACTO (2.ª passagem): estrutura, feed, formulários, folhas ═══
+   Barra de topo e navegação, feed da Home, folhas/modais, formulários,
+   cabeçalhos de loja/perfil, banners e botões de herói. Só telemóvel. */
+@media(max-width:760px){
+  :root{--tb-h:54px}
+  body.ui-v2 #topbar{padding:0 12px;gap:10px}
+  body.ui-v2 .tb-btn{width:34px;height:34px}
+  body.ui-v2 .tb-logo svg{width:28px;height:28px}
+  body.ui-v2 .tb-logo-name{font-size:14px}
+  /* navegação inferior */
+  body .bottom-nav{padding:5px 4px calc(5px + env(safe-area-inset-bottom))}
+  body .bn-item{gap:1px;font-size:11px}
+  body .bn-item svg{width:20px;height:20px}
+  body.has-bottom-nav #view,body.has-bottom-nav #main{padding-bottom:62px}
+  /* FEED (Home): foto menos alta, cabeçalho e reações mais baixos */
+  body .feed-card .fc-img-frame{aspect-ratio:1/1.2}
+  body .fc-r-item{padding:4px 6px;font-size:13px}
+  body .fc-reactions-wrap{margin:8px 0 2px}
+  body .fc-summary-row{padding:0 12px 4px}
+  body .fc-caption{font-size:13px;line-height:1.4}
+  /* Folhas, modais, menus */
+  body .modal{padding:18px 16px;border-radius:20px}
+  body .modal-hd{margin-bottom:12px;padding-bottom:10px}
+  body .sheet-list{gap:6px}
+  body .sheet-item{padding:10px 14px;gap:12px;font-size:14px;border-radius:14px}
+  body .sheet-item-ico svg{width:18px;height:18px}
+  body .cs-item{padding:10px 4px;gap:12px}
+  body .cs-item-ico{width:34px;height:34px;border-radius:10px}
+  body .cs-item-title{font-size:14px}
+  /* Formulários */
+  body.ui-v2 .fg{margin-bottom:11px}
+  body.ui-v2 label{font-size:12px;margin-bottom:4px}
+  body.ui-v2 textarea{min-height:72px}
+  body.ui-v2 .pay-opt{padding:10px 6px;min-height:64px;gap:5px;border-radius:14px}
+  body .pay-opt svg{width:20px;height:20px}
+  body .pay-grid{gap:7px}
+  body .hx-btn{min-height:44px;font-size:14px}
+  body .co-step-n{transform:scale(.85)}
+  /* Cabeçalho de loja/perfil, banners, estados */
+  body .mf-hero{padding:18px 16px 14px;margin-bottom:12px;border-radius:18px}
+  body .mf-hero-avatar,body.ui-v2 .mf-hero-avatar{width:56px;height:56px;margin-bottom:6px;border-width:2px}
+  body .promo-banner{min-height:60px;padding-top:7px;padding-bottom:7px}
+  body .reels-quickcard{height:60px}
+  body .reels-quickcard-ico{width:30px;height:30px}
+  body .cat-chip{padding:6px 6px;gap:3px;min-width:56px;border-radius:12px}
+  body .state-box-ico,body .error-state-ico{width:44px;height:44px}
+  body .adv-ico{width:42px;height:42px}
+  body .badge{font-size:11px}
+  body .tbl-wrap td,body .tbl-wrap th{padding-top:8px;padding-bottom:8px}
+}
+
+
+/* ═══ v45 — COMPACTO (3.ª passagem): páginas com estilos próprios ═══
+   Explorar, Home (banner/recomendados), assistentes de publicar
+   (anúncio, história, reels), categorias, Meu Bazar, detalhe do
+   pedido, premium, login/registo e 404. Só telemóvel. */
+@media(max-width:760px){
+  /* Explorar + Home */
+  body .exp-hero-slide--txt,body .exp-hero-slide--img{height:124px}
+  body .promo-banner--full{padding:10px 14px}
+  body .promo-banner--full .promo-img-frame{height:56px}
+  body .reco-strip .pc-compact .p-img{height:118px}
+  body .hw2::after{height:90px}
+  /* Assistentes de publicar */
+  body .ann-stage{padding:12px 0 6px}
+  body .ann-thumb,body .ann-thumb-add{height:52px}
+  body .hs-stage{padding:14px 0 6px}
+  body .hs-slide-thumb,body .hs-slide-add{height:46px}
+  body .nr-stage{padding:14px 0 6px}
+  body .nr-drop{padding:20px 14px}
+  /* Categorias */
+  body .cat-tile{padding:12px 10px}
+  /* Meu Bazar, pedido, premium */
+  body .mb-medal-card,body .mb-idcard{padding:14px}
+  body .mission-ring{width:52px;height:52px}
+  body .mb-chart-empty{padding:16px 10px}
+  body .od-tl-item{padding-bottom:14px}
+  body .prem-hero{padding:18px 14px}
+  body .prem-bar-row{height:72px}
+  /* Autenticação */
+  body .auth-logo-mark{height:60px}
+  body .auth-logo-name{font-size:20px}
+  body .auth-topbar{padding:12px 16px 0}
+  body .auth-main{padding:4px 20px 0}
+  body .af-inp input{padding:12px 14px 12px 44px}
+  body .af-inp input.pw-has-eye{padding-right:44px}
+  body #lpw{padding-right:42px}
+  body #srch-input{padding:10px 12px 10px 38px}
+  /* 404 */
+  body .nf-wrap{padding:16px}
+  body .nf-glyph{font-size:72px}
+  body .nf-basket{height:48px}
+  body .nf-search input{padding:10px 12px 10px 36px}
+}
+
+
+/* ═══ v46 — correcções da verificação ═══ */
+@media(max-width:760px){
+  body .ci{padding:9px 12px;gap:9px}
+  body .ci-name{font-size:13px}
+  /* alvos de toque: aspecto pequeno, área de 44px */
+  body.ui-v2 .qty-step button,body.ui-v2 .cart-remove,body .hx-eye,body .hx-arrow-btn,body .hx-circle-btn,body.ui-v2 .co-qty button,body.ui-v2 .tb-btn{position:relative}
+  body.ui-v2 .qty-step button::after,body.ui-v2 .cart-remove::after,body .hx-eye::after,body .hx-arrow-btn::after,body .hx-circle-btn::after,body.ui-v2 .co-qty button::after,body.ui-v2 .tb-btn::after{content:"";position:absolute;left:50%;top:50%;width:44px;height:44px;transform:translate(-50%,-50%)}
+  body.ui-v2 .cart-buy-one{position:relative}
+  body.ui-v2 .cart-buy-one::after{content:"";position:absolute;left:0;right:0;top:-9px;bottom:-9px}
+}
+
+
+
+/* ═══ v47 — SISTEMA TIPOGRÁFICO (3 famílias, mesmo ADN visual) ═══
+   Inter ........ texto corrido, interface, campos, etiquetas
+   Sora ......... títulos (h1–h4), logótipo, preço actual, saldos, números de destaque
+                  (--f-display e --f-strong apontam ambos para a Sora)
+   Instrument Sans (itálico) ... só o preço riscado
+   Todas grotescas neutras e próximas entre si; a diferença serve para
+   o olho separar "preço actual" de "preço antigo" e destaque de apoio. */
+:root{
+  --f-body:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --f-strong:'Sora','Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --f-alt:'Instrument Sans','Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --f-display:'Sora','Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+}
+body{font-family:var(--f-body);font-kerning:normal;font-optical-sizing:auto}
+h1,h2,h3,h4{font-family:var(--f-display);text-wrap:balance}
+p,.p-name,.fc-caption,#pd-desc{text-wrap:pretty}
+
+/* Preço actual e números de destaque: Sora, extra-bold, algarismos alinhados */
+.pd-price,.p-price,.cart-line,.fc-buy-price,.hx-amt,.hw2-amt,.wallet-balance,
+.wallet-fig .v,.stat .val,.hero-stat .n,.hero-stat2 .n,.prem-price,.biz-stat .n,
+.mb-stat .val,.mf-hero-stat b,.sc-total b,.cart-sum-total b,.hh-wallet-amt{
+  font-family:var(--f-strong);font-weight:800;font-variant-numeric:tabular-nums lining-nums;letter-spacing:-.02em
+}
+/* Preço riscado: Instrument Sans itálico, mais leve e apagado */
+.p-price-old,.price-old,.pd-price-old{
+  font-family:var(--f-alt);font-style:italic;font-weight:500;font-variant-numeric:tabular-nums;
+  color:var(--t4);text-decoration-thickness:1.5px;text-decoration-color:currentColor
+}
+/* Apoio (unidade, tempo, localização): Inter normal — o itálico fica só no preço riscado,
+   porque em texto pequeno custa a ler. */
+.cart-unit,.ni-time,.ci-time,.p-loc{font-family:var(--f-body);font-style:normal;font-weight:500}
+/* Contadores e horas sem "saltos" de largura */
+.badge,.ci-badge,.rk-count,.tbl td,.od-summary-row b{font-variant-numeric:tabular-nums}
+
+
+/* ═══ v51 — ajustes pontuais ═══
+   1) Foto principal do produto (telemóvel): cartão com margem lateral igual à
+      do conteúdo e cantos arredondados nos 4 lados (como na versão web),
+      em vez de ocupar o ecrã de lado a lado com só os cantos de baixo redondos.
+   2) Home: o cartão "Reels" tem a mesma altura do banner ao lado. O banner
+      cresce quando o texto quebra linha; o cartão tinha altura fixa e ficava
+      mais baixo. Agora estica com a linha (.quick-row já é align-items:stretch). */
+@media(max-width:640px){
+  body.ui-v2 .pd-main-img{margin:0 0 10px;border:1px solid var(--brd);border-radius:16px}
+}
+.quick-row .reels-quickcard{height:auto;min-height:60px;align-self:stretch}
+
+
+/* ═══ v53 — NENHUMA PALAVRA CORTADA ═══
+   Regra do app: o texto nunca é cortado pelo tamanho do cartão (sem "…", sem
+   line-clamp, sem overflow:hidden a esconder letras). O cartão cresce em altura
+   e o texto quebra de linha; palavras compridas sem espaços (nomes de loja,
+   @utilizadores, e-mails) quebram em vez de sair do cartão.
+   Única excepção deliberada: legendas/descrições de publicações com o botão
+   "Ver mais" (.fc-caption.truncated, .ig-desc.truncated) — o utilizador expande.
+   Cobre as classes conhecidas e, por atributo, qualquer estilo inline com
+   text-overflow / line-clamp gerado em JS. */
+.rk-name,.p-loc,.p-store-name,.fc-r-item span,.u-avatar-caption,
+.exp-store-name,.exp-store-cat,.exp-store-rating>span:last-child,
+.hh-greet,.hh-sub,.fc-shop-info b,.fc-shop-info span,.comm-chip b,
+.hh-wallet-amt,.hw2-amt,.hx-amt,.hx-wallet-label>span,
+.reels-quickcard-text span,.promo-banner b,.promo-banner .promo-sub,
+.mission-row b,.ci-name,.ci-preview,.rc-card-title,
+[style*="text-overflow"]{
+  white-space:normal!important;overflow:visible!important;text-overflow:clip!important;
+  max-width:none!important;min-width:0;overflow-wrap:anywhere;
+}
+.p-name,.baz-desc,.ig-tile .ig-tile-caption,.line-clamp-1,.line-clamp-2,.line-clamp-3,
+.cart-name,.hx-greet-card .hh-greet,.hx-greet-card .hh-sub,.exp-hero-text p,
+.reco-strip .pc-compact .p-loc,[style*="line-clamp"]{
+  display:block!important;-webkit-line-clamp:unset!important;line-clamp:unset!important;
+  overflow:visible!important;max-height:none!important;overflow-wrap:anywhere;
+}
+.p-loc,.p-store-name{display:flex!important}
+.u-avatar-caption{max-width:74px!important}
+/* Barra fixa do produto: o botão do carrinho só tem ícone (fica compacto) e
+   "Encomendar" ocupa o resto, sem nunca perder letras. */
+body .sticky-cta.pd-sticky .btn{white-space:nowrap;min-width:max-content}
+body .sticky-cta.pd-sticky .btn[aria-label="Adicionar ao carrinho"]{flex:0 0 auto;min-width:0;padding-left:18px;padding-right:18px}
+body .sticky-cta.pd-sticky .btn.btn-terra{flex:1 1 auto}
+/* Linha de preço dos cartões de produto: preço antigo, preço e "Só N rest."
+   passam para a linha de baixo em vez de saírem do cartão. Cada número fica
+   inteiro (nowrap) — quem quebra é a linha, não o preço. */
+.p-card .p-price-row{flex-wrap:wrap!important;column-gap:8px;row-gap:2px}
+.p-card .p-price-row>div:first-child{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:6px;min-width:0}
+.p-card .p-price,.p-card .p-price-old,.p-card .stock-low{white-space:nowrap}
+/* Botões: o rótulo quebra de linha em vez de ser cortado (o botão cresce em altura). */
+.btn{white-space:normal;text-align:center;overflow-wrap:break-word}
+/* Etiquetas sobre a foto do cartão ("Produto Premium", "-21%"): nunca mais largas
+   que a foto; o texto quebra se for preciso. */
+.p-badges{max-width:calc(100% - 20px);align-items:flex-start}
+.p-badge{max-width:100%;white-space:normal;overflow-wrap:break-word;line-height:1.2}
+/* Carrossel do Explorar: a altura acompanha o texto (antes era fixa e cortava o título,
+   a descrição e o botão em ecrãs estreitos). Os slides só com imagem mantêm o tamanho. */
+body .exp-hero-slide--txt{height:auto!important;min-height:124px}
+body .exp-hero-slide--img{height:auto!important;min-height:124px;align-self:stretch}
+body .exp-hero-slide--img img{position:absolute;inset:0}
+
+
+/* ═══ v54 — CARTÕES SEMPRE DA MESMA LARGURA ═══
+   Com o texto já sem cortes, `1fr` (= minmax(auto,1fr)) deixava a palavra mais
+   comprida esticar a coluna. minmax(0,1fr) + min-width:0 fixa a largura das
+   colunas; o texto quebra (overflow-wrap) e só a ALTURA acompanha o conteúdo
+   (align-items:stretch iguala a altura dos cartões da mesma fila). */
+.row2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.row3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.p-grid>*,.baz-grid>*,.row2>*,.row3>*,.stats-row>*,.qa-grid>*{min-width:0}
+.p-card,.p-body,.baz-card,.pc-compact{min-width:0}
+.p-name,.p-store-name,.p-loc,.baz-desc,.fc-caption{overflow-wrap:anywhere;word-break:break-word;hyphens:auto}
+@media(max-width:640px){
+  .row2,.row3{grid-template-columns:minmax(0,1fr)}
+  .p-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stats-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .qa-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+

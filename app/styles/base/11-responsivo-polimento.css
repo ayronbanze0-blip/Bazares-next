@@ -1,0 +1,746 @@
+/* ══════════════════════════════════════
+   RESPONSIVIDADE v2 — camada final (só acrescenta, não substitui nada acima)
+   1) altura dinâmica no mobile  2) tablet e ecrãs largos  3) ecrãs pequenos
+   4) toque / iOS  5) paisagem  6) tabelas e media fluidos
+══════════════════════════════════════ */
+
+/* 1) 100vh "mente" nos browsers móveis (barra de endereço) — usa dvh quando existe */
+@supports (height:100dvh){
+  body{min-height:100dvh}
+  #sidebar{height:calc(100dvh - var(--tb-h))}
+  .notif-panel{height:calc(100dvh - var(--tb-h))}
+  .lg-page,.auth-split{min-height:100dvh}
+  .modal{max-height:93dvh}
+  .cmts-sheet{height:75dvh;max-height:75dvh}
+  .ve-sheet{max-height:90dvh}
+  .sheet-panel{max-height:88dvh}
+  .sheet-panel--peek{max-height:42dvh}
+  .pv-stage{max-height:78dvh}
+}
+
+/* 2) Tablet (641–900px): mais colunas em vez de cartões esticados */
+@media(min-width:641px) and (max-width:900px){
+  .p-grid{grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:14px}
+  .baz-grid{grid-template-columns:repeat(auto-fill,minmax(172px,1fr));gap:14px}
+  .pg-body{padding-left:24px;padding-right:24px}
+}
+
+/* 2b) Ecrãs largos: o conteúdo cresce em vez de ficar numa faixa de 1200px */
+@media(min-width:1280px){
+  .pg-body,.bz-crumbs{max-width:1320px}
+  .p-grid{grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}
+  .baz-grid{grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}
+}
+@media(min-width:1680px){
+  .pg-body,.bz-crumbs{max-width:1480px}
+}
+
+/* 3) Telemóveis muito estreitos (≤340px): evita colunas esmagadas */
+@media(max-width:340px){
+  .qa-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .biz-stats{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:10px}
+  .order-pills{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .wl-acts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .modal{padding:20px 16px}
+}
+
+/* 4) Toque: alvos de 40–44px e sem zoom automático de inputs no iOS */
+@media(pointer:coarse){
+  .btn-sm,.btn-xs{min-height:40px}
+  .btn-icon{min-width:40px;min-height:40px}
+  .bn-item{min-width:44px;min-height:44px;justify-content:center}
+}
+@supports (-webkit-touch-callout:none){
+  input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{font-size:max(16px,1em)}
+}
+
+/* 5) Paisagem em telemóvel (pouca altura) e entalhes laterais */
+@media(max-height:480px) and (orientation:landscape){
+  .bottom-nav{padding-top:4px;padding-bottom:calc(4px + env(safe-area-inset-bottom))}
+  .bn-item-main{margin-top:-14px}
+  .modal{padding:18px;max-height:96dvh}
+  .sheet-panel,.ve-sheet{max-height:94dvh}
+}
+@media(orientation:landscape){
+  .pg-body{padding-left:max(24px,env(safe-area-inset-left));padding-right:max(24px,env(safe-area-inset-right))}
+  .bottom-nav{padding-left:max(4px,env(safe-area-inset-left));padding-right:max(4px,env(safe-area-inset-right))}
+}
+
+/* 6) Tabelas com scroll horizontal no mobile; media e texto longo nunca rebentam o layout */
+@media(max-width:640px){
+  table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+}
+img,video,iframe{max-width:100%}
+.pg-body{overflow-wrap:break-word}
+pre,code{overflow-wrap:anywhere}
+
+
+/* ══════════════════════════════════════
+   POLISH v3 — camada final (só acrescenta)
+   hover em toque · topbar · bottom-nav · tipografia · scroll · selecção
+══════════════════════════════════════ */
+
+/* Em ecrãs de toque o :hover "cola" depois do toque (cartão fica levantado).
+   Mantém o feedback do :active e remove só o efeito preso. */
+@media(hover:none){
+  .adv-card:hover:not(:active),
+  .baz-card:hover:not(:active),
+  .btn-danger:hover:not(:active),
+  .btn-dark:hover:not(:active),
+  .btn-gold:hover:not(:active),
+  .btn-primary:hover:not(:active),
+  .btn-success:hover:not(:active),
+  .btn-terra:hover:not(:active),
+  .card-hover:hover:not(:active),
+  .cat-chip:hover:not(:active),
+  .contact-card:hover:not(:active),
+  .footer-soc:hover:not(:active),
+  .how-card:hover:not(:active),
+  .p-card:hover:not(:active),
+  .p-fav:hover:not(:active),
+  .p-kebab:hover:not(:active),
+  .p-more:hover:not(:active),
+  .pp-fab:hover:not(:active),
+  .qa-tile:hover:not(:active),
+  .rk-row:hover:not(:active),
+  .star-pick span:hover:not(:active){transform:none}
+}
+
+/* Topbar: plana no topo, ganha profundidade só quando há scroll (padrão iOS/Material) */
+#topbar{transition:box-shadow .2s ease}
+#topbar:not(.is-scrolled){box-shadow:none}
+#topbar.is-scrolled{box-shadow:0 1px 0 rgba(15,23,42,.04),0 8px 24px -12px rgba(15,23,42,.22)}
+
+/* Barra inferior translúcida (vidro) — o conteúdo passa por baixo com desfoque */
+@supports (backdrop-filter:blur(1px)) and (background:color-mix(in srgb,red 50%,transparent)){
+  .bottom-nav{
+    background:color-mix(in srgb,var(--surf) 90%,transparent);
+    -webkit-backdrop-filter:saturate(1.5) blur(14px);backdrop-filter:saturate(1.5) blur(14px);
+  }
+}
+
+/* Tipografia: títulos equilibrados, parágrafos sem órfãs, números alinhados */
+h1,h2,h3{text-wrap:balance}
+p,li{text-wrap:pretty}
+[class*="price"],[class*="amount"],[class*="balance"],[class*="saldo"],[class*="stat"] .n,.biz-stat .n{
+  font-variant-numeric:tabular-nums lining-nums;
+}
+
+/* Chrome da app não deve seleccionar texto ao toque prolongado (sensação nativa) */
+#topbar,.bottom-nav,.btn,.bn-item,.cat-chip,.tab,[role=tab],[role=button]{
+  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;
+}
+
+/* Detalhes de marca nos controlos nativos e na selecção */
+:root{accent-color:var(--b-500)}
+::selection{background:var(--b-200);color:var(--g-900)}
+input,textarea{caret-color:var(--b-600)}
+
+/* Scroll: painéis não "vazam" o scroll para a página por baixo */
+.modal,.sheet-panel,.cmts-sheet,.ve-sheet,#sidebar,.notif-panel{overscroll-behavior:contain}
+
+/* Fotos em cartões: cor de fundo enquanto carregam (sem flash branco) */
+.p-card img,.baz-card img,.feed-card img{background-color:var(--surf2)}
+
+/* Desktop: barras de scroll finas e discretas */
+@media(pointer:fine){
+  *{scrollbar-width:thin;scrollbar-color:var(--g-200) transparent}
+}
+
+/* ══════════════════════════════════════
+   POLISH v4 — formulários
+══════════════════════════════════════ */
+
+/* Autofill do browser não pinta o campo de amarelo/azul por cima do design */
+input:-webkit-autofill,input:-webkit-autofill:focus,
+textarea:-webkit-autofill,select:-webkit-autofill{
+  -webkit-text-fill-color:var(--text);
+  -webkit-box-shadow:0 0 0 100px var(--surf) inset;
+  caret-color:var(--text);
+  transition:background-color 9999s ease-out 0s;
+}@media (hover:hover){input:-webkit-autofill:hover{
+  -webkit-text-fill-color:var(--text);
+  -webkit-box-shadow:0 0 0 100px var(--surf) inset;
+  caret-color:var(--text);
+  transition:background-color 9999s ease-out 0s;
+}}
+
+/* Erro só depois de o utilizador mexer no campo (sem JS, sem "vermelho" ao abrir a página) */
+@supports selector(:user-invalid){
+  input:user-invalid,select:user-invalid,textarea:user-invalid{
+    border-color:var(--r-500);
+    box-shadow:0 0 0 3px color-mix(in srgb,var(--r-500) 14%,transparent);
+  }
+}
+
+
+/* ══════════════════════════════════════
+   PROFISSIONAL v5 — sobriedade visual
+   Sem brilho colorido, sem "saltos" ao passar o rato, sombras neutras e curtas.
+══════════════════════════════════════ */
+:root:not([data-theme=dark]){
+  --sh0:0 1px 2px rgba(15,23,42,.06);
+  --sh1:0 1px 3px rgba(15,23,42,.08),0 2px 8px rgba(15,23,42,.05);
+  --sh2:0 4px 12px rgba(15,23,42,.08),0 12px 32px rgba(15,23,42,.08);
+  --sh3:0 12px 40px rgba(15,23,42,.14),0 2px 8px rgba(15,23,42,.06);
+  --sh-green:none;--sh-gold:none;--sh-terra:none;
+}
+
+/* Botões: cor sólida da marca, sem gradiente nem halo; hover só escurece */
+.btn-primary{background:var(--b-500);box-shadow:none}
+@media (hover:hover){.btn-primary:hover{background:var(--b-600)}}
+.btn-gold,.btn-terra{box-shadow:none;font-weight:var(--fw-bold)}
+@media (hover:hover){.btn-gold:hover,.btn-terra:hover{filter:brightness(.95)}}
+
+/* Cartões e botões não "saltam" ao passar o rato (só mudam de sombra/borda) */
+@media(hover:hover){
+  .adv-card:hover,
+  .baz-card:hover,
+  .btn-danger:hover,
+  .btn-dark:hover,
+  .btn-gold:hover,
+  .btn-primary:hover,
+  .btn-success:hover,
+  .btn-terra:hover,
+  .card-hover:hover,
+  .cat-chip:hover,
+  .contact-card:hover,
+  .footer-soc:hover,
+  .how-card:hover,
+  .p-card:hover,
+  .p-fav:hover,
+  .p-kebab:hover,
+  .p-more:hover,
+  .pp-fab:hover,
+  .qa-tile:hover,
+  .rk-row:hover,
+  .star-pick span:hover{transform:none}
+}
+
+/* ══════════════════════════════════════
+   MODERNO v6 — fora o aspecto "do sistema"
+   puxar para actualizar · calendário próprio · sliders, checkboxes e rádios
+   da marca · sem barras de scroll nem brilho de overscroll do Android
+══════════════════════════════════════ */
+
+/* REMOVIDO: html,body{overscroll-behavior-y:contain} — no WebView Android trava o scroll
+   por completo (mesmo bug documentado no topo deste ficheiro e em native-bridge.js).
+   Não repor sem testar num telemóvel real. */
+
+/* Barras de scroll escondidas em ecrãs de toque (o scroll continua a funcionar) */
+@media(pointer:coarse){
+  *{scrollbar-width:none}
+  *::-webkit-scrollbar{display:none}
+}
+
+/* Puxar para actualizar: seta que roda com o gesto, vira spinner ao carregar */
+.ptr-indicator{will-change:transform}
+.ptr-arrow{width:18px;height:18px;color:var(--t3);transform:rotate(calc(var(--ptr-p,0) * 270deg));transition:color .15s ease}
+.ptr-indicator.ptr-ready .ptr-arrow{color:var(--b-600)}
+.ptr-spin{display:none}
+.ptr-indicator.ptr-loading .ptr-arrow{display:none}
+.ptr-indicator.ptr-loading .ptr-spin{display:block}
+
+/* Campo de data (o selector nativo do Android foi substituído por um calendário na app) */
+.date-input-hidden{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px}
+.date-field{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:48px;
+  padding:0 14px;border:1.5px solid var(--brd);border-radius:12px;background:var(--surf);color:var(--text);
+  font:inherit;text-align:left;cursor:pointer;transition:border-color .15s ease,box-shadow .15s ease}
+.date-field:active{background:var(--surf2)}
+.date-field .ph{color:var(--t3)}
+.date-field svg{width:18px;height:18px;color:var(--t3);flex-shrink:0}
+.cal{padding:4px 16px 8px}
+.cal-nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.cal-nav strong{font-size:var(--fs-lg,16px);font-weight:700}
+.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
+.cal-dow{font-size:12px;font-weight:600;color:var(--t3);padding:6px 0}
+.cal-day{aspect-ratio:1;border:0;border-radius:50%;background:transparent;color:var(--text);font:inherit;font-size:15px;cursor:pointer}
+.cal-day:active{background:var(--surf2)}
+.cal-day.today{box-shadow:inset 0 0 0 1.5px var(--b-500)}
+.cal-day.on{background:var(--b-500);color:#1F2937;font-weight:700}
+.cal-day:disabled{color:var(--t4,#C4C9D0);cursor:default;background:transparent}
+.cal-foot{display:flex;justify-content:space-between;gap:10px;padding:10px 16px calc(14px + env(safe-area-inset-bottom,0px))}
+
+/* Sliders da marca (os dos editores já têm o seu estilo próprio) */
+input[type=range]:not(.range-slider *):not(.ve-range-wrap *):not(.ve-panels *):not(.ve-timeline *):not(.ie-slider-row *){
+  -webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent;cursor:pointer}
+input[type=range]:not(.range-slider *):not(.ve-range-wrap *):not(.ve-panels *):not(.ve-timeline *):not(.ie-slider-row *)::-webkit-slider-runnable-track{
+  height:4px;border-radius:2px;background:var(--brd2)}
+input[type=range]:not(.range-slider *):not(.ve-range-wrap *):not(.ve-panels *):not(.ve-timeline *):not(.ie-slider-row *)::-webkit-slider-thumb{
+  -webkit-appearance:none;width:20px;height:20px;margin-top:-8px;border-radius:50%;background:var(--b-500);
+  border:2px solid #fff;box-shadow:var(--sh1)}
+
+/* Campos numéricos e de pesquisa sem os botões nativos do sistema */
+input[type=number]{-moz-appearance:textfield;appearance:textfield}
+input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+input[type=search]::-webkit-search-cancel-button,input[type=search]::-webkit-search-decoration{-webkit-appearance:none;appearance:none}
+
+/* Checkbox e rádio da marca (em vez dos controlos nativos do Android) */
+input[type=checkbox]:not(.switch *),input[type=radio]:not(.switch *){
+  -webkit-appearance:none;appearance:none;display:inline-grid;place-content:center;flex-shrink:0;
+  border:1.5px solid var(--brd2);background:var(--surf);cursor:pointer;margin:0;
+  transition:background-color .15s ease,border-color .15s ease}
+input[type=checkbox]:not(.switch *){border-radius:6px}
+input[type=radio]:not(.switch *){border-radius:50%}
+input[type=checkbox]:not(.switch *):checked,input[type=radio]:not(.switch *):checked{background:var(--b-500);border-color:var(--b-500)}
+input[type=checkbox]:not(.switch *)::after{content:"";width:10px;height:6px;margin-top:-2px;
+  border-left:2.4px solid #1F2937;border-bottom:2.4px solid #1F2937;transform:rotate(-45deg) scale(0);transition:transform .12s ease}
+input[type=checkbox]:not(.switch *):checked::after{transform:rotate(-45deg) scale(1)}
+input[type=radio]:not(.switch *)::after{content:"";width:8px;height:8px;border-radius:50%;background:#1F2937;transform:scale(0);transition:transform .12s ease}
+input[type=radio]:not(.switch *):checked::after{transform:scale(1)}
+input[type=checkbox]:not(.switch *):disabled,input[type=radio]:not(.switch *):disabled{opacity:.5;cursor:not-allowed}
+
+/* ══════════════════════════════════════
+   DESEMPENHO v7
+══════════════════════════════════════ */
+/* Filtro CSS em <video> obriga a descodificação por software e gasta bateria (reels, histórias) */
+video{filter:none}
+
+/* ══════════════════════════════════════
+   ORGANIZAÇÃO v8 — componentes (só dentro de .hm)
+   Páginas com <div class="pg-body hm">. As restantes (início, carrinho,
+   produtos, perfil, o meu bazar, catálogo, login) não usam .hm e ficam
+   exactamente como estavam. Sem alterações de cor: só estrutura e forma.
+══════════════════════════════════════ */
+body .hm .reveal{opacity:1;transform:none;transition:none}
+
+/* Cabeçalho da página: título alinhado à esquerda, sem faixa nem etiqueta */
+body .hm .pg-hero{background:none;border:0;box-shadow:none;border-radius:0;padding:2px 0 14px;margin:0}
+body .hm .pg-hero::before,body .hm .pg-hero::after{display:none}
+body .hm .pg-hero h1{font-size:clamp(20px,5vw,26px);font-weight:var(--fw-bold)}
+body .hm .pg-hero p{margin-top:4px}
+.hm-head{padding:2px 0 16px}
+.hm-head h1{font-family:var(--f-display);font-size:clamp(20px,5vw,26px);font-weight:var(--fw-bold);letter-spacing:var(--ls-tight);line-height:1.2}
+.hm-head p{font-size:var(--fs-body-sm);color:var(--t3);margin-top:4px}
+.hm-page{max-width:560px}
+
+/* Cartões: planos, um só raio, sem filete nem elevação */
+body .hm .card{border-radius:12px;box-shadow:none;padding:16px}
+body .hm .card::before{display:none}
+@media (hover:hover){body .hm .card-hover:hover,body .hm .stat:hover,body .hm .order-card:hover{transform:none;box-shadow:none;border-color:var(--brd2)}}
+body .hm .card h4{font-size:var(--fs-body);font-weight:var(--fw-bold)}
+
+/* Números: uma faixa com divisórias, em vez de quatro azulejos */
+body .hm .stats-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:1px;background:var(--brd);border:1px solid var(--brd);border-radius:12px;overflow:hidden;margin-bottom:20px}
+body .hm .stat{border:0;border-radius:0;box-shadow:none;padding:14px 16px;background:var(--surf)}
+body .hm .stat-ico,body .hm .stat-accent-bar{display:none}
+body .hm .stat .val{font-size:var(--fs-xl);font-weight:var(--fw-bold);color:var(--text)}
+body .hm .stat .lbl{text-transform:none;letter-spacing:0;font-size:var(--fs-sm);font-weight:var(--fw-medium);color:var(--t3);margin-top:4px}
+
+/* Etiquetas de estado: rectângulo pequeno, texto normal */
+body .hm .badge{border-radius:6px;padding:2px 8px;text-transform:none;letter-spacing:0;font-family:inherit;font-weight:var(--fw-semibold)}
+
+/* Estados vazios: só texto */
+body .hm .empty{padding:44px 16px}
+body .hm .empty-ico{display:none}
+
+/* Secções agrupadas: título pequeno por cima, linhas separadas por filete */
+.hm-group{margin-bottom:22px}
+body .hm .hm-group-title,.hm-group-title{font-family:var(--f-body);font-size:var(--fs-sm);font-weight:var(--fw-semibold);color:var(--t3);margin:0 0 8px 2px}
+.hm-group-note{font-size:var(--fs-sm);color:var(--t3);margin:-2px 2px 10px;line-height:1.5}
+.hm-rows{background:var(--surf);border:1px solid var(--brd);border-radius:12px;overflow:hidden}
+.hm-rows-in{margin-top:-1px}
+.hm-row{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;min-height:54px;padding:12px 16px;border:0;border-top:1px solid var(--brd);background:none;color:var(--text);font:inherit;text-align:left;cursor:default}
+button.hm-row,label.hm-row,a.hm-row{cursor:pointer}
+button.hm-row:active,label.hm-row:active{background:var(--surf2)}
+.hm-row-main{min-width:0;flex:1}
+.hm-row-label{font-size:var(--fs-body);font-weight:var(--fw-medium);color:var(--text);line-height:1.3}
+.hm-row-meta{font-size:var(--fs-sm);color:var(--t3);margin-top:2px;line-height:1.4}
+.hm-row-value{font-size:var(--fs-body-sm);color:var(--t3);flex-shrink:0}
+.hm-row-chev{width:16px;height:16px;color:var(--t4);flex-shrink:0}
+.hm-row--note{display:block;font-size:var(--fs-sm);color:var(--t3);line-height:1.5}
+.hm-row input[type=radio]{width:18px;height:18px;flex-shrink:0;accent-color:var(--b-600)}
+.hm-foot{font-size:var(--fs-sm);color:var(--t3);margin:26px 2px 0;line-height:1.6}
+.hm-foot-link{display:block;width:100%;text-align:left;margin-top:18px;padding:12px 2px;border:0;background:none;font:inherit;font-size:var(--fs-body-sm);font-weight:var(--fw-semibold);color:var(--red);cursor:pointer}
+
+/* Separadores: texto com sublinhado, não botões em pílula */
+.hm-tabs{display:flex;gap:20px;overflow-x:auto;border-bottom:1px solid var(--brd);margin:0 0 16px;scrollbar-width:none}
+.hm-tabs::-webkit-scrollbar{display:none}
+.hm-tab{flex:none;padding:10px 0;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;background:none;font:inherit;font-size:var(--fs-body-sm);font-weight:var(--fw-semibold);color:var(--t3);cursor:pointer;white-space:nowrap}
+.hm-tab.on{color:var(--text);border-bottom-color:var(--b-600)}
+.hm-tab small{font-size:inherit;color:var(--t4);margin-left:3px;font-weight:var(--fw-medium)}
+.hm-summary{font-size:var(--fs-body-sm);color:var(--t3);margin:0 0 14px;line-height:1.5}
+.hm-summary b{color:var(--text);font-weight:var(--fw-semibold)}
+
+/* Encomendas: lista de registos, não pilha de cartões */
+.hm-orders{display:flex;flex-direction:column;border-top:1px solid var(--brd)}
+.hm-order{padding:16px 2px;border-bottom:1px solid var(--brd)}
+.hm-order-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.hm-order-id{font-size:var(--fs-body);font-weight:var(--fw-bold)}
+.hm-order-when{font-size:var(--fs-sm);color:var(--t3);margin-top:2px}
+.hm-order-addr{font-size:var(--fs-sm);color:var(--t3);margin-top:2px}
+.hm-order .order-steps{margin:12px 0 4px}
+.hm-lines{display:flex;flex-direction:column;margin-top:10px}
+.hm-line{display:flex;align-items:center;gap:12px;padding:8px 0}
+.hm-line img,.hm-line .hm-line-ph{width:40px;height:40px;border-radius:6px;object-fit:cover;flex-shrink:0;background:var(--surf3);display:flex;align-items:center;justify-content:center;color:var(--t3)}
+.hm-line-main{flex:1;min-width:0}
+.hm-line-name{font-size:var(--fs-body-sm);font-weight:var(--fw-medium);line-height:1.3}
+.hm-line-meta{font-size:var(--fs-sm);color:var(--t3)}
+.hm-line-sum{font-size:var(--fs-body-sm);font-weight:var(--fw-semibold);white-space:nowrap}
+.hm-order-total{display:flex;justify-content:space-between;align-items:baseline;margin-top:6px;padding-top:10px;border-top:1px dashed var(--brd);font-size:var(--fs-body-sm);color:var(--t3)}
+.hm-order-total b{font-size:var(--fs-lg);color:var(--text);font-weight:var(--fw-bold)}
+.hm-order .order-actions{border-top:0;padding-top:0;margin-top:12px}
+
+/* O meu feed: cabeçalho de loja compacto, sem faixa verde */
+body .hm .mf-hero{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px;align-items:center;text-align:left;background:none;color:var(--text);padding:2px 0 14px;border-radius:0;margin-bottom:0}
+body .hm .mf-hero::before{display:none}
+body .hm .mf-hero-avatar{grid-row:1 / span 2;margin:0;width:64px;height:64px;border:1px solid var(--brd)}
+body .hm .mf-hero-name{justify-content:flex-start;font-size:var(--fs-xl);font-weight:var(--fw-bold);align-self:end}
+body .hm .mf-hero-sub{color:var(--t3);align-self:start;margin-top:0}
+body .hm .mf-hero-stats{grid-column:1 / -1;justify-content:flex-start;gap:0;margin:14px 0 12px;border-top:1px solid var(--brd);border-bottom:1px solid var(--brd)}
+body .hm .mf-hero-stat{flex:1;align-items:flex-start;padding:10px 0}
+body .hm .mf-hero-stat + .mf-hero-stat{padding-left:16px;border-left:1px solid var(--brd)}
+body .hm .mf-hero-stat b{font-size:var(--fs-lg);font-weight:var(--fw-bold);color:var(--text)}
+body .hm .mf-hero-stat span{color:var(--t3);font-size:var(--fs-sm)}
+body .hm .mf-hero-btns{grid-column:1 / -1}
+body .hm .mf-tabs{display:flex;gap:20px;background:none;padding:0;border-radius:0;border-bottom:1px solid var(--brd);max-width:none;margin:6px 0 14px;overflow-x:auto;scrollbar-width:none}
+body .hm .mf-tabs::-webkit-scrollbar{display:none}
+body .hm .mf-tab{flex:none;min-height:0;padding:10px 0;border-radius:0;border-bottom:2px solid transparent;margin-bottom:-1px;background:none;box-shadow:none;color:var(--t3)}
+body .hm .mf-tab .ico-inline,body .hm .mf-tab svg{display:none}
+body .hm .mf-tab.active{background:none;box-shadow:none;color:var(--text);border-bottom-color:var(--b-600)}
+
+body .hm .hm-group-title{font-size:var(--fs-sm);font-weight:var(--fw-semibold);line-height:1.3;letter-spacing:normal;text-transform:none;font-family:var(--f-body)}
+body .hm .hm-head h1{font-size:clamp(20px,5vw,26px);font-weight:var(--fw-bold);line-height:1.2}
+
+body .hm .mf-tabs .mf-tab svg,body .hm .mf-tabs .mf-tab .ico-inline{display:none!important}
+
+/* Painel e carteira: mesma organização (formas simples, faixa de números, filetes) */
+body .hm .dx-card{border-radius:14px;background:var(--g-hero);box-shadow:none;padding:18px}
+body .hm .dx-card::before,body .hm .dx-card::after{display:none}
+body .hm .dx-stats,body .hm .dx-stats.three{gap:1px;background:var(--brd);border:1px solid var(--brd);border-radius:12px;overflow:hidden}
+body .hm .dx-stat{border:0;border-radius:0;padding:14px 16px}
+body .hm .dx-stat b{font-size:20px;font-weight:700;letter-spacing:0}
+body .hm .dx-stats.three .dx-stat{align-items:flex-start;text-align:left;padding:14px 16px}
+body .hm .dx-stats.three .dx-stat small{flex-direction:row}
+body .hm .dx-box,body .hm .dx-note,body .hm .wx-box,body .hm .wx-note,body .hm .wx-opt,body .hm .wl-pend-item,body .hm .wl-lim>div{border-radius:12px}
+body .hm .dx-row-i,body .hm .dx-note-i{border-radius:8px;width:34px;height:34px}
+body .hm .dx-h h2,body .hm .wx-h{font-weight:700;letter-spacing:0}
+body .hm .wx-card{border-radius:14px;background:var(--g-hero);padding:18px}
+body .hm .wx-card::before,body .hm .wx-card::after{display:none}
+body .hm .wx-bar{height:4px;border-radius:2px}
+body .hm .wx-bar i{border-radius:2px}
+body .hm .wx-acts{gap:0;border:1px solid var(--brd);border-radius:12px;overflow:hidden;background:var(--surf)}
+body .hm .wx-act{border:0;border-radius:0;min-height:0;padding:12px 4px;background:none;gap:6px}
+body .hm .wx-act + .wx-act{border-left:1px solid var(--brd)}
+body .hm .wx-act-i,body .hm .wx-act.main .wx-act-i{width:auto;height:auto;background:none;box-shadow:none;color:var(--text)}
+body .hm .wx-act.main{background:none;border-color:transparent}
+body .hm .wx-act.main .wx-act-i{color:var(--b-600)}
+body .hm .wx-empty{border:0;border-radius:12px;background:none;padding:28px 16px}
+body .hm .wx-empty-i{display:none}
+body .hm .wx-note-i{border-radius:8px;width:34px;height:34px}
+
+/* Perguntas frequentes em lista */
+body .hm .hm-faq{border-top:1px solid var(--brd);cursor:pointer}
+body .hm .hm-faq > .hm-row{border-top:0}
+body .hm .hm-faq-a{margin:0;padding:0 16px 16px;font-size:var(--fs-body-sm);line-height:1.6;color:var(--t2)}
+a.hm-row{text-decoration:none}
+body .hm .prem-price-line{font-size:var(--fs-body);color:var(--t3);margin-top:8px}
+body .hm .prem-price-line b{font-size:var(--fs-2xl);font-weight:var(--fw-bold);color:var(--text)}
+body .hm .hm-steps{list-style:none;margin:0;padding:0;counter-reset:s}
+body .hm .hm-steps li{counter-increment:s;position:relative;padding:0 0 14px 28px;display:flex;flex-direction:column;gap:2px}
+body .hm .hm-steps li::before{content:counter(s) ".";position:absolute;left:0;top:0;font-weight:var(--fw-bold);color:var(--t3);font-size:var(--fs-body-sm)}
+body .hm .hm-steps b{font-size:var(--fs-body-sm);font-weight:var(--fw-semibold)}
+body .hm .hm-steps span{font-size:var(--fs-sm);color:var(--t3);line-height:1.5}
+body .hm .btn-sm,body .hm .btn-xs{white-space:nowrap}
+
+
+body .hm .tbl-wrap{border-radius:12px;box-shadow:none}
+body .hm .fin-progress-card{border-radius:12px;box-shadow:none}
+
+
+/* Faixa de números sem células vazias: as linhas preenchem o espaço todo */
+body .hm .stats-row{display:flex;flex-wrap:wrap;gap:0;background:var(--surf)}
+body .hm .stats-row .stat{flex:1 1 112px;min-width:0;border:0;border-left:1px solid var(--brd);border-top:1px solid var(--brd);margin:-1px 0 0 -1px}
+
+/* ══════════════════════════════════════
+   CARTÕES PROFISSIONAIS (.hm)
+   Um só desenho para todos: fundo da superfície, filete fino, raio 14,
+   sombra suave em duas camadas. Anatomia: cabeçalho, corpo e rodapé
+   separados por filetes. Hover só em cartões clicáveis, sem saltos.
+══════════════════════════════════════ */
+.hm{--hm-sh:0 1px 2px rgba(15,23,42,.05),0 8px 18px -12px rgba(15,23,42,.18);--hm-sh-up:0 2px 4px rgba(15,23,42,.06),0 14px 26px -14px rgba(15,23,42,.26);--hm-r:14px}
+[data-theme=dark] .hm{--hm-sh:0 1px 2px rgba(0,0,0,.4),0 8px 18px -12px rgba(0,0,0,.6);--hm-sh-up:0 2px 4px rgba(0,0,0,.45),0 14px 26px -14px rgba(0,0,0,.7)}
+
+body .hm .card,body .hm .hm-card,body .hm .hm-rows,body .hm .hm-order,
+body .hm .dx-box,body .hm .dx-note,body .hm .wx-box,body .hm .wx-note,body .hm .wx-opt,
+body .hm .wl-pend-item,body .hm .wl-lim>div,body .hm .fin-progress-card,body .hm .p-card,
+body .hm .cat-tile,body .hm .order-card{
+  background:var(--surf);border:1px solid var(--brd);border-radius:var(--hm-r);box-shadow:var(--hm-sh);
+}
+body .hm .card{padding:18px}
+@media (hover:hover){body .hm .card-hover:hover,body .hm .p-card:hover,body .hm .cat-tile:hover,body .hm .dx-note:hover,body .hm button.hm-card:hover{
+  transform:none;box-shadow:var(--hm-sh-up);border-color:var(--brd2,var(--brd));
+}}
+body .hm .p-card:active{transform:none}
+body .hm .p-card{overflow:hidden}
+@media (hover:hover){body .hm .p-card:hover .p-img img{transform:none}}
+body .hm .p-img{border-radius:0}
+body .hm .p-body{padding:10px 12px 12px}
+body .hm .p-grid{gap:12px}
+
+/* Anatomia de cartão */
+.hm-card{overflow:hidden;margin-bottom:14px}
+.hm-card-hd{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border-bottom:1px solid var(--brd)}
+.hm-card-hd h2,.hm-card-hd h3{margin:0;font-family:var(--f-body);font-size:var(--fs-body);font-weight:var(--fw-bold);color:var(--text)}
+.hm-card-bd{padding:16px}
+.hm-card-ft{padding:12px 16px;border-top:1px solid var(--brd);background:var(--surf2)}
+body .hm .hm-rows{overflow:hidden}
+
+/* Números: cada um no seu cartão */
+body .hm .stats-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;background:none;border:0;border-radius:0;overflow:visible;margin-bottom:20px}
+body .hm .stats-row .stat{margin:0;border:1px solid var(--brd);border-radius:var(--hm-r);box-shadow:var(--hm-sh);background:var(--surf);padding:14px 16px}
+body .hm .dx-stats,body .hm .dx-stats.three{gap:10px;background:none;border:0;border-radius:0;overflow:visible}
+body .hm .dx-stat{border:1px solid var(--brd);border-radius:var(--hm-r);box-shadow:var(--hm-sh);padding:14px 16px}
+body .hm .dx-stats.three .dx-stat{align-items:flex-start;text-align:left}
+
+/* Carteira e painel: cartão de saldo e ações em cartões */
+body .hm .dx-card,body .hm .wx-card{border-radius:16px;box-shadow:var(--hm-sh-up)}
+body .hm .wx-acts{gap:10px;border:0;border-radius:0;overflow:visible;background:none}
+body .hm .wx-act{border:1px solid var(--brd);border-radius:var(--hm-r);box-shadow:var(--hm-sh);background:var(--surf);padding:12px 4px}
+body .hm .wx-act + .wx-act{border-left:1px solid var(--brd)}
+body .hm .wx-empty{border:1px solid var(--brd);border-radius:var(--hm-r);box-shadow:var(--hm-sh);background:var(--surf)}
+
+/* Encomendas: cartão com cabeçalho, corpo e rodapé */
+body .hm .hm-orders{display:flex;flex-direction:column;gap:12px;border-top:0}
+body .hm .hm-order{padding:0;overflow:hidden}
+.hm-order-hd{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:14px 16px;border-bottom:1px solid var(--brd)}
+.hm-order-bd{padding:4px 16px 8px}
+.hm-order-ft{padding:12px 16px 14px;border-top:1px solid var(--brd);background:var(--surf2)}
+body .hm .hm-order-total{margin:0 0 10px;padding:0;border:0}
+body .hm .hm-order .order-actions{margin-top:0}
+body .hm .hm-line + .hm-line{border-top:1px solid var(--brd)}
+body .hm .hm-order .order-steps{margin:12px 0 6px}
+
+/* O meu feed: cabeçalho de loja em cartão */
+body .hm .mf-hero{background:var(--surf);border:1px solid var(--brd);border-radius:var(--hm-r);box-shadow:var(--hm-sh);padding:16px;margin-bottom:14px}
+body .hm .mf-hero-avatar{border:1px solid var(--brd)}
+
+/* Categorias (página): cartões com ícone à esquerda */
+body .hm .cat-tile-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;background:none;border:0;border-radius:0;overflow:visible}
+body .hm .cat-tile{flex-direction:row;justify-content:flex-start;align-items:center;gap:12px;padding:14px;text-align:left;min-height:0}
+body .hm .cat-tile::after{display:none}
+body .hm .cat-tile .cl{font-size:var(--fs-body-sm);font-weight:var(--fw-semibold);color:var(--text);text-align:left}
+body .hm .cat-tile{min-width:0}
+body .hm .cat-tile .cl{min-width:0;overflow-wrap:anywhere;hyphens:auto}
+
+/* ══════════════════════════════════════
+   CARTÕES PROFISSIONAIS · FASE 2
+   Cabeçalho único (.hm-head), cartões com cabeçalho/corpo em
+   finanças e documentos legais, tabelas dentro de cartões.
+   Sem alterar cores nem regras de negócio.
+══════════════════════════════════════ */
+.hm-head--row{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.hm-head-main{min-width:0;flex:1 1 150px}
+.hm-head-act{flex-shrink:0;min-height:38px}
+.hm-head-meta{display:inline-block;margin-top:8px;padding:3px 10px;border:1px solid var(--brd);border-radius:99px;background:var(--surf);font-size:var(--fs-xs,12px);color:var(--t3);font-weight:var(--fw-medium)}
+.hm-card-meta{font-size:var(--fs-sm);color:var(--t3);font-weight:var(--fw-medium);white-space:nowrap}
+.hm-card-hd h2 .ico-inline{vertical-align:-3px;margin-right:6px;color:var(--t3)}
+.hm-card .tbl-wrap{border:0;border-radius:0;box-shadow:none;margin:0}
+.hm-card .tbl-wrap thead{background:var(--surf2)}
+.hm-card .tbl-wrap th{border-bottom:1px solid var(--brd)}
+.hm-card .tbl-wrap tr:last-child td{border-bottom:0}
+
+/* Finanças */
+.fin-contrib .hm-card-hd h2{min-width:0}
+.fin-contrib .fin-amt{font-variant-numeric:tabular-nums;white-space:nowrap;font-size:var(--fs-body-sm)}
+body .hm .widget-grid{grid-template-columns:minmax(0,1fr);gap:0;margin-bottom:0}
+body .hm .widget-grid > .hm-card{margin-bottom:14px}
+
+/* Documentos legais: um cartão por secção */
+.legal-doc--cards{max-width:760px;margin:0 auto}
+.legal-doc--cards .legal-sec{margin-bottom:12px}
+.legal-doc--cards .hm-card-hd{padding:12px 16px}
+.legal-doc--cards .hm-card-bd{padding:14px 16px 16px}
+.legal-doc--cards .hm-card-bd > :first-child{margin-top:0}
+.legal-doc--cards .hm-card-bd > :last-child{margin-bottom:0}
+.legal-doc--cards .data-table{margin:4px 0 0}
+
+/* Sinais de confiança em fila de pílulas */
+body .hm .trust-strip{gap:8px}
+body .hm .trust-item{padding:4px 10px;border:1px solid var(--brd);border-radius:99px;background:var(--surf);white-space:normal}
+.legal-doc--cards .hm-card-hd h2{flex:1;min-width:0}
+
+/* ── Premium · fase 3 ── */
+.pm2-hero{position:relative;overflow:hidden;border-radius:var(--rl,20px);padding:22px 18px 18px;color:#fff;margin-bottom:12px;background:linear-gradient(135deg,var(--ac-0-184-58) 0%,var(--ac-0-122-40) 70%,var(--ac-0-90-29) 100%);box-shadow:0 10px 28px -12px rgba(var(--ac-0-122-40-rgb),0.55)}
+.pm2-hero::after{content:'';position:absolute;inset:0;background:radial-gradient(circle at 90% -10%,rgba(255,255,255,.28),transparent 55%);pointer-events:none}
+.pm2-hero>*{position:relative;z-index:1}
+.pm2-pill{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);padding:4px 11px;border-radius:99px;font-size:12px;font-weight:700;letter-spacing:.02em}
+.pm2-hero h1{color:#fff;font-size:24px;line-height:1.15;margin:12px 0 6px}
+.pm2-hero p{color:rgba(255,255,255,.9);font-size:14px;line-height:1.5;margin:0}
+.pm2-price{display:flex;align-items:baseline;gap:8px;margin-top:14px}
+.pm2-price b{font-size:34px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.pm2-price span{font-size:14px;opacity:.85}
+.pm2-cta{display:flex;flex-direction:column;gap:8px;margin-top:16px}
+.pm2-btn{min-height:46px;border-radius:99px;font-weight:700;font-size:15px;border:0;cursor:pointer;padding:0 18px;transition:transform .12s}
+.pm2-btn:active{transform:scale(.98)}
+.pm2-btn--solid{background:#fff;color:var(--ac-0-107-34)}
+.pm2-btn--ghost{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.4)}
+.pm2-since{margin-top:12px;font-size:13px;opacity:.85}
+.pm2-hl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.pm2-hl>div{background:var(--surf);border:1px solid var(--brd);border-radius:14px;padding:12px 8px;text-align:center;box-shadow:var(--sh1)}
+.pm2-hl b{display:block;font-size:18px;font-weight:800;color:var(--grn-d,var(--ac-0-160-50));line-height:1.2}
+.pm2-hl span{font-size:12px;color:var(--t3)}
+.pm2-list{list-style:none;margin:0;padding:6px 16px 10px}
+.pm2-list li{display:flex;align-items:flex-start;gap:12px;padding:11px 0;font-size:14px;line-height:1.45;color:var(--t2);border-bottom:1px solid var(--brd)}
+.pm2-list li:last-child{border-bottom:0}
+.pm2-tick{flex:0 0 22px;height:22px;border-radius:50%;background:rgba(var(--ac-0-224-67-rgb),0.14);color:var(--ac-0-160-50);display:inline-flex;align-items:center;justify-content:center;margin-top:1px}
+.pm2-list li.soon{opacity:.6}
+.pm2-list .tag-soon{margin-left:auto;font-style:normal;font-size:11px;background:var(--surf2);color:var(--t3);padding:2px 8px;border-radius:99px}
+@media(min-width:600px){.pm2-cta{flex-direction:row}.pm2-btn{flex:1}}
+
+/* ── Fase 3 · perfil do bazar, encomendas, wallet ── */
+/* Perfil do bazar: avatar à esquerda, nome/categoria/medalhas empilhados à direita */
+body .hm .mf-hero{column-gap:14px;row-gap:0;align-items:center}
+body .hm .mf-hero-avatar{grid-row:1 / span 3;width:72px;height:72px}
+body .hm .mf-hero-name{align-self:end;line-height:1.2;flex-wrap:wrap}
+body .hm .mf-hero-sub{align-self:center;margin:2px 0 0}
+body .hm .mf-hero-badges{grid-column:2;justify-content:flex-start;margin-top:8px}
+body .hm .mf-hero-stats{margin:16px 0 14px}
+body .hm .mf-hero-btns .btn{min-height:46px}
+
+/* Encomendas: ação principal em largura total, secundárias lado a lado */
+body .hm .hm-order .order-actions{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:12px}
+body .hm .hm-order .order-actions .btn{min-height:44px;justify-content:center;width:100%}
+body .hm .hm-order .order-actions .btn-primary,
+body .hm .hm-order .order-actions .btn-success{grid-column:1 / -1;order:-1;min-height:48px}
+body .hm .hm-order .order-actions .btn-danger{background:transparent;color:var(--red,#e5301f);border:1px solid currentColor}
+
+/* Wallet: títulos de secção ao nível das restantes páginas */
+body .wx-h h2{font-size:var(--fs-lg,18px);font-weight:var(--fw-bold,700);letter-spacing:-.005em}
+body .wx-h{margin:22px 2px 10px}
+body .hm .mf-hero-btns{width:100%;display:flex}body .hm .mf-hero-btns .btn{flex:1 1 0;justify-content:center}
+
+/* ══════════════════════════════════════════════════════════════════
+   UX PRO v1 — camada final (só acrescenta). Um cabeçalho para as páginas
+   internas, secções com hierarquia clara, botões e cartões coerentes.
+   Para reverter tudo: apagar este bloco.
+══════════════════════════════════════════════════════════════════ */
+.tb-title{display:none}
+.tb-sub-search{display:none}
+@media (max-width:899px){
+  /* Cabeçalho das páginas internas: ‹ Título ........ 🔍 🔔 🛒 */
+  #topbar.tb-sub{gap:2px;padding:0 6px 0 4px;box-shadow:none;border-bottom:1px solid var(--brd)}
+  #topbar.tb-sub .tb-logo,#topbar.tb-sub .tb-search,#topbar.tb-sub .tb-spacer,
+  #topbar.tb-sub .tb-darkmode,#topbar.tb-sub .tb-div,#topbar.tb-sub .tb-profile-btn,#topbar.tb-sub .tb-opt{display:none!important}
+  #topbar.tb-sub .tb-title{
+    display:block;flex:1 1 auto;min-width:0;margin:0 0 0 4px;
+    font-family:var(--f-display);font-size:18px;font-weight:700;letter-spacing:-.01em;line-height:1.15;
+    color:var(--text);text-wrap:balance;
+  }
+  #topbar.tb-sub .tb-sub-search{display:inline-flex}
+  #topbar.tb-sub .tb-actions{margin-left:auto;gap:0}
+  #topbar.tb-sub .tb-btn{width:44px;height:44px}
+  /* o título já está no cabeçalho — não repetir no corpo */
+  body.has-subbar h1.tb-dup{display:none}
+  body.has-subbar .hm-head:has(> h1.tb-dup:only-child){display:none}
+  body.has-subbar .hm-head:has(h1.tb-dup){padding-top:0}
+  body.has-subbar .pg-hero:has(h1.tb-dup){padding-top:2px}
+}
+
+/* UX PRO v1 — componentes (telemóvel/tablet) */
+@media (max-width:899px){
+  /* Carrinho: um só botão principal (a barra fixa), "Comprar só este" discreto, subtotal à direita */
+  body.has-sticky-cta .cart-summary .btn-primary{display:none}
+  .cart-buy-one{border:none;background:none;min-height:32px;padding:0;margin-top:4px;color:var(--b-700,var(--ac-1-146-47));font-weight:700;font-size:13px;border-radius:0}
+  @media (hover:hover){.cart-buy-one:hover{background:none;text-decoration:underline}}
+  .cart-info{flex:1;min-width:0}
+  .cart-row .cart-line{margin-left:auto}
+
+  /* Encomendas: botões com a mesma linguagem; cancelar sem caixa vermelha */
+  .order-actions{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+  .order-actions .btn{width:100%;justify-content:center;min-height:42px;white-space:normal;line-height:1.2}
+  .order-actions .btn-ghost,.order-actions .btn-soft{background:var(--surf);border:1.5px solid var(--brd);color:var(--text)}
+  .order-actions .btn-danger{background:transparent;border:1.5px solid transparent;color:var(--red,#DC2626)}
+  .order-actions .btn-primary,.order-actions .btn-success{grid-column:1/-1}
+  .order-actions .btn:last-child:nth-child(odd){grid-column:1/-1}
+
+  /* Produto: a barra fixa tem Carrinho + Encomendar; o corpo não repete */
+  #pd-cta-row{display:none!important}
+  .pd-sticky .btn{min-height:46px}
+  .pd-sticky .btn-terra{flex:1}
+  /* acções secundárias: igual peso, contorno neutro */
+  #pd-cta-row ~ div .btn-primary,#pd-cta-row ~ div .btn-soft{background:var(--surf);border:1.5px solid var(--brd);color:var(--text);box-shadow:none}
+
+  /* Checkout: um só indicador de progresso (passos 1-2-3) */
+  body:has(.co-steps) .fk-bar{display:none}
+
+  /* Cartão de produto: menos ruído — um selo principal, loja numa linha limpa */
+  .p-badges{gap:4px}
+  .p-badge{padding:2px 8px;font-size:11px}
+  .p-card .p-badge-feat,.p-card .p-badge-premium{padding:2px 7px}
+  .p-store{display:flex;align-items:flex-start;gap:6px;flex-wrap:nowrap}
+  .p-store>.p-store-name{flex:1 1 auto;min-width:0;line-height:1.25}
+  .p-store>.p-verified{margin-top:1px}
+  .p-name{line-height:1.3}
+  .p-price{font-size:16px}
+}
+
+/* UX PRO v1 — Home e cabeçalhos de secção */
+@media (max-width:419px){
+  #trending-section #trending-strip.reco-strip{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+.sec-head{align-items:center}
+.sec-title{font-size:18px;line-height:1.2}
+.sec-sub{font-size:13px;line-height:1.35;color:var(--t3);margin-top:2px}
+.sec-link{background:none!important;border:none!important;box-shadow:none!important;padding:8px 0 8px 12px;min-height:44px;color:var(--b-700,var(--ac-1-146-47));font-weight:700;font-size:14px}
+.sec-link:active{opacity:.6}
+
+/* ══════════════════════════════════════════════════════════════════
+   UX PRO v2 — acabamento e consistência (só acrescenta).
+   Para reverter: apagar este bloco.
+══════════════════════════════════════════════════════════════════ */
+
+/* 1. Botão principal de login/registo: sólido e legível, sem animação perpétua */
+button.af-submit{
+  background:var(--b-500,var(--ac-0-224-67));background-image:none;color:var(--ac-16-35-26);
+  animation-iteration-count:1,1;
+  box-shadow:0 6px 18px rgba(var(--ac-0-224-67-rgb),0.28);
+}
+@media (hover:hover){button.af-submit:hover{box-shadow:0 8px 22px rgba(var(--ac-0-224-67-rgb),0.36)}}
+
+/* 2. Título do cabeçalho numa só linha */
+@media (max-width:899px){
+  #topbar.tb-sub .tb-title{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-wrap:nowrap}
+}
+
+/* 3. Perfil e Notificações: mesmo cabeçalho das restantes páginas internas */
+@media (max-width:900px){
+  body .pf-header,body .np-header{justify-content:flex-start;gap:2px;min-height:56px;padding:6px 0 8px;margin:0 -6px 6px}
+  body .pf-header-btn,body .np-header-btn{width:44px;height:44px;background:none;color:var(--text)}
+  body .pf-header-btn:active,body .np-header-btn:active{background:var(--surf2);transform:none}
+  body .pf-header h1,body .np-header h1{flex:1;min-width:0;margin-left:4px;text-align:left;font-size:18px;font-weight:700;letter-spacing:-.01em;line-height:1.15}
+}
+
+/* ── Home v2: saudação + carteira numa linha clara, compositor com 3 acções iguais ── */
+.hp-top{display:flex;flex-direction:column;gap:14px;margin-bottom:var(--sp-4,16px)}
+.hp-who{display:flex;align-items:center;gap:12px;min-width:0}
+.hp-who .hh-avatar-wrap{flex:none;width:44px;height:44px;padding:2.5px}
+.hp-who .hh-avatar-add{width:18px;height:18px;bottom:-3px;right:-3px}
+.hp-who-text{min-width:0;flex:1}
+.hp-greet{margin:0;font-family:var(--f-display);font-size:20px;font-weight:700;letter-spacing:-.01em;line-height:1.2;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hp-sub{margin:2px 0 0;font-size:14px;line-height:1.35;color:var(--t3)}
+.hp-wallet{display:flex;align-items:center;gap:8px;min-height:68px;padding:12px 12px 12px 16px;background:var(--surf);border:1px solid var(--brd);border-radius:16px;cursor:pointer}
+.hp-wallet:active{background:var(--surf2)}
+.hp-wallet-main{flex:1;min-width:0}
+.hp-wallet-label{display:block;font-size:13px;font-weight:500;color:var(--t3);line-height:1.3}
+.hp-wallet-amt{margin-top:2px;font-size:22px;font-weight:700;letter-spacing:-.02em;color:var(--text)}
+.hp-wallet-amt small{font-size:13px;font-weight:600;color:var(--t3);margin-right:3px}
+.hp-eye{flex:none;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:0;background:none;color:var(--t3);border-radius:50%;cursor:pointer}
+.hp-eye:active{background:var(--surf2)}
+.hp-wallet-add{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border:0;border-radius:99px;background:var(--b-500,var(--ac-0-224-67));color:var(--ac-16-35-26);font-family:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.hp-wallet-add:active{transform:scale(.97)}
+@media (max-width:359px){.hp-wallet-add span{display:none}.hp-wallet-add{padding:0;width:44px;justify-content:center}}
+@media (min-width:720px){.hp-top{flex-direction:row;align-items:center;justify-content:space-between}.hp-wallet{min-width:360px}}
+
+.hp-compose{background:var(--surf);border:1px solid var(--brd);border-radius:16px;overflow:hidden}
+.hp-compose-input{display:flex;align-items:center;gap:10px;width:100%;min-height:60px;padding:12px 16px;border:0;background:none;text-align:left;cursor:pointer;font-family:inherit}
+.hp-compose-input span{flex:1;min-width:0;padding:10px 14px;border-radius:99px;background:var(--surf2);color:var(--t3);font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hp-compose-acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--brd)}
+.hp-act{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border:0;background:none;font-family:inherit;font-size:14px;font-weight:600;color:var(--t2,var(--text));cursor:pointer}
+.hp-act+.hp-act{border-left:1px solid var(--brd)}
+.hp-act:active{background:var(--surf2)}
+.hp-act--foto svg{color:var(--a-700,#B45309)}
+.hp-act--reel svg{color:var(--red,#DC2626)}
+.hp-act--prod svg{color:var(--b-600,var(--ac-0-184-55))}
+
+

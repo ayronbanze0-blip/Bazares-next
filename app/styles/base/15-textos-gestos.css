@@ -1,0 +1,1176 @@
+/* ══════════════════════════════════════════════════════════════════
+   V40 — Tipografia única, texto equilibrado, cartões e hero de app
+   (camada final: só acrescenta; para reverter, apagar este bloco)
+   Escala: 11 · 12 · 13 · 14 · 15 · 16 · 18 · 20 · 24 (mínimo 11, só
+   para etiquetas). Fonte mantida: Inter (texto) + Sora (títulos).
+   Cabeçalho de página = SEMPRE 20px / Sora / 700 / 1.2.
+══════════════════════════════════════════════════════════════════ */
+:root{
+  --fs-3xs:11px; --fs-2xs:11px; --fs-meta:12px; --fs-xs:12px; --fs-sm:12px;
+  --fs-body-sm:13px; --fs-body:14px; --fs-md:15px; --fs-h3:16px; --fs-lg:16px;
+  --fs-h2:18px; --fs-xl:20px;
+  --hd-fs:20px; --hd-fw:700; --hd-lh:1.2; --hd-ls:-.015em;
+  --tx-lh:1.5; --tx-lh-sm:1.4;
+}
+body{font-size:var(--fs-md);line-height:var(--tx-lh)}
+p,li{line-height:var(--tx-lh);text-wrap:pretty}
+h1,h2,h3,h4{text-wrap:balance}
+p+p{margin-top:8px}
+
+/* 1) Cabeçalho de página — mesmo tamanho e mesma letra em todas as páginas */
+#topbar.tb-sub .tb-title,
+.hm-head h1,.pg-hero h1,.pg-hero.pg-hero--compact h1,.pg-hero.pg-hero--dark h1,
+body .hm .pg-hero h1,body .hm .hm-head h1,
+body .pg-hero.pg-hero--compact h1{
+  font-family:var(--f-display)!important;font-size:var(--hd-fs)!important;font-weight:var(--hd-fw)!important;
+  line-height:var(--hd-lh)!important;letter-spacing:var(--hd-ls)!important;
+}
+.hm-head p,.pg-hero p,body .pg-hero.pg-hero--compact p{font-size:13px;line-height:1.45;margin-top:4px;color:var(--t3)}
+.pg-hero.pg-hero--dark p{color:rgba(255,255,255,.9)}
+
+/* 2) Cartões de produto — mesmo desenho, ritmo de texto certo */
+body .p-card:not(.pc-compact) .p-body{padding:12px}
+body .p-card:not(.pc-compact) .p-store{font-size:12px;font-weight:600;line-height:1.3;color:var(--t3);text-transform:none;letter-spacing:0;margin-bottom:6px;gap:6px}
+body .p-card:not(.pc-compact) .p-store-name{max-width:none;min-width:0;flex:0 1 auto}
+body .p-card:not(.pc-compact) .p-name{font-size:14px;font-weight:600;line-height:1.3;min-height:2.6em}
+body .p-card .p-rate{display:flex;align-items:center;flex-wrap:nowrap;gap:4px;font-size:12px;line-height:1.2;color:var(--t2);margin-top:6px;white-space:nowrap}
+body .p-card.pc-compact .p-rate{margin-top:3px}
+body .p-card:not(.pc-compact) .p-loc{font-size:12px;line-height:1.3;color:var(--t3);margin-top:4px}
+body .p-card:not(.pc-compact) .p-price-row{margin-top:8px;padding-top:0}
+body .p-card:not(.pc-compact) .p-price{font-size:16px;line-height:1.2}
+body .p-card .p-price-old{line-height:1.2}
+body .p-card:not(.pc-compact) .p-price-old{font-size:12px}
+body .p-card:not(.pc-compact) .p-stock,body .p-card:not(.pc-compact) .stock-low{font-size:12px;line-height:1.2}
+body .p-card .p-badge{font-size:11px;font-weight:700;line-height:1.2;padding:3px 8px}
+
+/* 3) Hero da página inicial — app, sem foto */
+body .hero.hero--app{
+  min-height:0!important;display:block;margin-bottom:20px;border-radius:0 0 28px 28px;
+  background:var(--bz-grad);isolation:isolate;
+}
+body .hero.hero--app .hero-bg{background:var(--bz-grad);filter:none;border-radius:0}
+body .hero.hero--app .hero-flag{
+  z-index:2;border-radius:0;opacity:.1;background-image:var(--cap-w,var(--capulana-pattern));background-size:56px 56px;
+  -webkit-mask-image:linear-gradient(160deg,transparent 15%,#000);mask-image:linear-gradient(160deg,transparent 15%,#000);
+}
+body .hero.hero--app .hero-glow-green,body .hero.hero--app .hero-glow-terra,body .hero.hero--app .hero-dots{display:none}
+body .hero.hero--app .hero-glow-gold{display:block;inset:0;top:0;right:0;width:auto;height:auto;z-index:2;background:radial-gradient(circle at 88% 0,rgba(255,255,255,.2),transparent 55%)}
+body .hero.hero--app .hero-content{
+  position:relative!important;left:auto;right:auto;top:auto!important;bottom:auto!important;
+  max-width:560px;margin:0;display:flex;flex-direction:column;align-items:flex-start;color:#fff;
+  padding:calc(var(--tb-h,56px) + 20px) 20px 26px!important;
+}
+body .hero.hero--app .hx-eyebrow{display:inline-flex;align-items:center;gap:8px;margin:0 0 14px;padding:6px 12px 6px 9px;border-radius:99px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.24);font-size:13px;font-weight:600;line-height:1;-webkit-backdrop-filter:none;backdrop-filter:none}
+body .hero.hero--app .hx-eyebrow b{font-weight:600;letter-spacing:0}
+body .hero.hero--app .hx-title{font-size:clamp(34px,10vw,44px);line-height:1.08;font-weight:800;letter-spacing:-.025em;margin:0 0 10px;color:#fff;text-shadow:none}
+body .hero.hero--app .hx-title em{font-style:normal;color:var(--a-400,#FFC53D)}
+body .hero.hero--app .hx-lede{font-size:16px;line-height:1.45;color:rgba(255,255,255,.92);max-width:30ch;margin:0 0 18px;text-shadow:none}
+.hx-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:100%;margin:0 0 18px}
+.hx-tab{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 6px;border-radius:18px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);color:#fff;font-family:inherit;font-size:13px;font-weight:600;line-height:1.2;transition:transform .12s ease,background .15s ease}
+.hx-tab i{display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:12px;background:rgba(255,255,255,.18)}
+.hx-tab:active{transform:scale(.97);background:rgba(255,255,255,.2)}
+.hx-tab:focus-visible{outline:3px solid #fff;outline-offset:2px}
+body .hero.hero--app .hx-cta{display:grid;gap:8px;width:100%;margin:0}
+body .hero.hero--app .hx-btn{min-height:50px;font-size:16px;border-radius:16px;font-weight:700}
+body .hero.hero--app .hx-btn--main{background:#fff;color:var(--b-800);box-shadow:0 10px 24px -10px rgba(0,0,0,.45)}
+body .hero.hero--app .hx-btn--ghost{min-height:46px;background:transparent;border:1.5px solid rgba(255,255,255,.45);color:#fff;-webkit-backdrop-filter:none;backdrop-filter:none;font-weight:600}
+@media (hover:hover){body .hero.hero--app .hx-btn--main:hover{background:var(--b-50,#fff)}.hx-tab:hover{background:rgba(255,255,255,.18)}}
+@media (min-width:720px){
+  body .hero.hero--app .hero-content{padding-left:clamp(28px,6vw,80px)!important;padding-bottom:40px!important}
+  body .hero.hero--app .hx-cta{grid-template-columns:auto auto;justify-content:start}
+  body .hero.hero--app .hx-btn{width:auto;min-width:200px}
+  .hx-tabs{max-width:420px}
+}
+
+/* 4) Explorar — slide de marca sem foto */
+.exp-hero-img--ico{display:flex;align-items:center;justify-content:center;color:#fff;background:rgba(255,255,255,.16)!important;border:1px solid rgba(255,255,255,.28);box-shadow:none!important}
+.exp-hero-img--ico svg{width:46%;height:46%}
+.np-header h1{font-family:var(--f-display);font-size:var(--hd-fs);font-weight:var(--hd-fw);line-height:var(--hd-lh);letter-spacing:var(--hd-ls)}
+#np-desktop-title h1{font-family:var(--f-display)!important;font-size:var(--hd-fs)!important;font-weight:var(--hd-fw)!important;line-height:var(--hd-lh)!important;letter-spacing:var(--hd-ls)!important}
+/* Títulos de secção — um só tamanho (18px / Sora / 700) */
+body .sec-title,body .sh-row h2,body .bz-sect-h{font-family:var(--f-display);font-size:18px;font-weight:700;line-height:1.25;letter-spacing:-.01em}
+
+
+/* ═══ PERF-2 (ronda 151) — resposta mais imediata, estilo Facebook ═══ */
+/* toque sem espera/zoom de duplo-toque em tudo o que se carrega */
+a,button,summary,label,select,[role="button"],[onclick],.btn,.st-row,.ps-tab,.ps-stat{touch-action:manipulation}
+/* transição de página mais curta: o conteúdo novo aparece mais depressa */
+::view-transition-group(root){animation-duration:.2s}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.2s}
+/* listas longas: só pinta o que está perto do ecrã */
+.ps-post{content-visibility:auto;contain-intrinsic-size:auto 360px}
+
+/* ═══ Definições — letra na escala da identidade Bazares (corpo 14 · pequeno 13 · meta 11.5) ═══
+   Antes: linhas 15px, notas 13px, títulos 18px — grande para o resto do app. */
+.st-row{min-height:52px;padding:10px 14px;gap:12px}
+.st-main b{font:600 14px/1.3 var(--f-body)}
+.st-main small{font-size:12px;line-height:1.4}
+.st-val{font-size:13px}
+.st-pill{height:22px;padding:0 9px;font-size:11px}
+.st-note{padding:12px 14px;font-size:12px;line-height:1.5}
+.st-sub{padding:12px 14px 6px;font:700 11px/1 var(--f-body)}
+.st-nav button{height:32px;padding:0 13px;font:600 13px/1 var(--f-body)}
+.st-seg button{height:30px;font:600 13px/1 var(--f-body)}
+.st-acct-t b{font:800 16px/1.2 var(--f-display)}
+.st-acct-t span{font-size:12px}
+.st-acct-role{height:24px;font-size:12px}
+.st-about p{font-size:13px}
+.st-about small{font-size:12px}
+.st-out{min-height:46px;font:700 14px/1 var(--f-body)}
+.st-danger h3{font:800 15px/1.2 var(--f-display)}
+.st-danger p{font-size:13px}
+.st-danger button{min-height:42px;font:700 13px/1 var(--f-body)}
+
+
+/* ═══ PERF-3 (ronda 153) — trocas de foto e scroll sem travar ═══ */
+/* visualizador de fotos: fundo já desfocado (miniatura), sem filter:blur nem crossfade de imagem */
+.pv-stage.pv-bg-pre::before,.post-viewer.pv-bg-pre .pv-stage::before{filter:none;transform:none;inset:0;transition:none;
+  background:linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5)),var(--pv-bg,none) center/cover no-repeat}
+.pv-slide img{box-shadow:none}
+.pv-slide{contain:layout paint}
+/* carrossel do feed: cada faixa é uma camada própria, pinta-se isolada durante o arrasto */
+.fc-carousel-track{overscroll-behavior-x:contain;contain:layout paint}
+.fc-carousel-track>*{contain:paint}
+/* Reels: só os slides perto do ecrã mantêm camadas de GPU reservadas (will-change) para as fotos */
+.reel-slide.reel-far .reel-photo-stage>img.reel-fg,.reel-slide.reel-far .reel-photo-stage>img.reel-bg{will-change:auto}
+
+
+/* ═══ NAV-FB (ronda 155) — transições de página como uma app nativa / Facebook ═══
+   push  : a página nova desliza da direita por cima; a antiga recua 24% em paralaxe e escurece
+   back  : a actual sai para a direita; a anterior volta da esquerda
+   tab   : separadores da barra inferior trocam no sítio, só com fade (como no Facebook)
+   A barra de topo e a barra inferior têm nome próprio e ficam paradas (ver view-transition-name). */
+:root{--vt-ease:cubic-bezier(.22,.8,.2,1)}
+html.vt-forward::view-transition-old(root){animation:vtPushOld .3s var(--vt-ease) both;z-index:1}
+html.vt-forward::view-transition-new(root){animation:vtPushNew .3s var(--vt-ease) both;z-index:2;box-shadow:-10px 0 28px rgba(0,0,0,.18)}
+html.vt-back::view-transition-old(root){animation:vtPopOld .28s var(--vt-ease) both;z-index:2;box-shadow:-10px 0 28px rgba(0,0,0,.18)}
+html.vt-back::view-transition-new(root){animation:vtPopNew .28s var(--vt-ease) both;z-index:1}
+html.vt-tab::view-transition-old(root){animation:vtFadeOut .1s linear both}
+html.vt-tab::view-transition-new(root){animation:vtFadeIn .16s ease-out both}
+@keyframes vtPushNew{from{transform:translateX(100%)}to{transform:none}}
+@keyframes vtPushOld{from{transform:none;filter:none}to{transform:translateX(-24%);filter:brightness(.8)}}
+@keyframes vtPopOld{from{transform:none}to{transform:translateX(100%)}}
+@keyframes vtPopNew{from{transform:translateX(-24%);filter:brightness(.8)}to{transform:none;filter:none}}
+@keyframes vtFadeOut{to{opacity:0}}
+@keyframes vtFadeIn{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){
+  html.vt-forward::view-transition-old(root),html.vt-forward::view-transition-new(root),
+  html.vt-back::view-transition-old(root),html.vt-back::view-transition-new(root),
+  html.vt-tab::view-transition-old(root),html.vt-tab::view-transition-new(root){animation:none!important}
+}
+
+/* Toque com resposta imediata (o :active do WebView só aparece ~100ms depois, quando o gesto deixa de poder ser scroll) */
+.bz-press{opacity:.74!important;transition:opacity .04s linear!important}
+
+/* ══════════════════════════════════════════════════════════════════
+   Ronda 157 — toasts sóbrios · cabeçalho do perfil com o nome ao centro ·
+   Definições em páginas · botões de história e promoção
+══════════════════════════════════════════════════════════════════ */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+
+/* Toast em pílula escura (opção B): só ícone e texto, tamanho fixo 14px, centrado no topo */
+#toast-root{top:calc(env(safe-area-inset-top,0px) + 10px);gap:8px;width:calc(100% - 24px);max-width:420px;align-items:center}
+.toast{
+  --t-c:#2563EB;
+  width:fit-content;max-width:100%;min-height:40px;padding:9px 16px 9px 10px;gap:10px;border-radius:20px;
+  font-size:14px;line-height:20px;font-weight:500;
+  background:#111;color:#fff;border:0;box-shadow:0 6px 20px rgba(0,0,0,.28);
+  -webkit-backdrop-filter:none;backdrop-filter:none;animation-duration:.2s;
+}
+[data-theme="dark"] .toast{background:#26272B;box-shadow:0 0 0 1px rgba(255,255,255,.1),0 6px 20px rgba(0,0,0,.5)}
+.toast.t-ok{--t-c:#16A34A}
+.toast.t-err{--t-c:#DC2626}
+.toast.t-warn{--t-c:#D97706}
+.toast.t-info{--t-c:#2563EB}
+.toast .t-ico,.t-ok .t-ico,.t-err .t-ico,.t-warn .t-ico,.t-info .t-ico{
+  width:22px;height:22px;border-radius:50%;background:var(--t-c);color:#fff;animation:none;flex:none;
+}
+.toast .t-ico::before,.toast .t-ico::after{display:none!important}
+.toast .t-ico svg{width:13px;height:13px}
+.toast .t-msg{font-size:14px;line-height:20px;font-weight:500;color:#fff}
+.toast .t-msg b{display:block;font-size:14px;line-height:20px;font-weight:700;margin-bottom:1px;color:#fff}
+.toast .t-close{display:none}
+.toast .t-action{color:#4DB8FF;font-size:14px;font-weight:600;padding:4px 6px;margin-left:2px}
+.toast .t-action:active{background:rgba(255,255,255,.12)}
+.toast .t-count{background:rgba(255,255,255,.2);color:#fff}
+
+/* Cabeçalho do perfil pessoal: nome da pessoa ao centro, tamanho fixo (16px, nunca maior nem menor) */
+@media (max-width:899px){
+  #topbar.tb-sub.tb-center .tb-title{
+    position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+    flex:none;margin:0;max-width:calc(100% - 132px);text-align:center;pointer-events:none;
+    font-size:16px!important;line-height:22px!important;font-weight:700!important;letter-spacing:0!important;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-wrap:nowrap;
+  }
+  #topbar.tb-sub.tb-center .tb-sub-search,#topbar.tb-sub.tb-center .tb-cart-btn,#topbar.tb-sub.tb-center #sync-btn{display:none!important}
+  #topbar.tb-sub.tb-center .tb-actions{margin-left:auto}
+}
+
+/* Definições em páginas */
+#st-root [data-v][hidden]{display:none!important}
+.st-sec--solo>.bz-sect-h{display:none}
+.st-sec--solo{margin-top:4px}
+
+/* Eliminar história (dono) */
+.story-own-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.story-del-btn{
+  display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;
+  border-radius:999px;border:1px solid rgba(255,255,255,.28);background:rgba(220,38,38,.9);color:#fff;
+  font:inherit;font-size:13px;font-weight:600;cursor:pointer;
+}
+.story-del-btn:active{transform:scale(.97)}
+
+/* Promoção à vista no cartão do produto */
+.mp-promo-btn{margin-top:8px;width:100%;justify-content:center;gap:6px}
+.mp-promo-btn.is-on{color:var(--b-700,var(--text));border-color:var(--b-500,var(--brd))}
+
+/* ══════════════════════════════════════════════════════════════════
+   V27 — Ronda 158: ORGANIZAÇÃO DO TEXTO DOS CARTÕES
+   Ordem única em TODOS os cartões:
+     1. contexto   (loja / categoria / autor)   12px · 600 · --t3
+     2. título     (nome)                       14px · 600 · lh 1.3   — nunca cortado
+     3. metadados  (avaliação, local · tempo)   12px · 400 · --t3/--t4
+     4. valor      (preço, total)  + estado     16px · 800  /  12px
+   Regras: o valor fica sempre ao fundo do cartão (margin-top:auto);
+   "há 21h", "4,6 (23)" e "Restam 2" nunca partem a meio (nowrap por peça);
+   estado = palavras inteiras, nunca abreviado ("Restam 2", não "rest.").
+══════════════════════════════════════════════════════════════════ */
+/* — Cartão de produto — */
+body .p-card .p-body{display:flex;flex-direction:column;flex:1;min-width:0}
+body .p-card .p-store{align-items:flex-start;text-transform:none;letter-spacing:0;min-width:0}
+body .p-card .p-store .bz-avatar,body .p-card .p-store [class*="avatar"]{flex:none;margin-top:1px}
+body .p-card .p-store-name{display:block!important;flex:1 1 auto;min-width:0;max-width:none;white-space:normal;overflow-wrap:break-word;hyphens:manual;line-height:1.3}
+body .p-card .p-store-name .p-verified{display:inline-flex;vertical-align:-2px;margin-left:4px}
+body .p-card .p-store-name .p-verified svg{width:13px;height:13px}
+body .p-card .p-name{display:block!important;text-wrap:balance;hyphens:manual;overflow-wrap:break-word;word-break:normal}
+body .p-card .p-rate{white-space:nowrap}
+body .p-card .p-rate b{font-weight:var(--fw-semibold);color:var(--t2)}
+body .p-card .p-rate-n{color:var(--t4)}
+body .p-card .p-loc{display:flex!important;align-items:flex-start;gap:4px;min-width:0}
+body .p-card .p-loc>svg{flex:none;width:13px;height:13px;margin-top:1px}
+body .p-card .p-loc>span{min-width:0;overflow-wrap:break-word;hyphens:manual;word-break:normal}
+body .p-card .p-ago{white-space:nowrap;color:var(--t4);font-weight:var(--fw-regular)}
+body .p-card .p-loc--ago{padding-left:0}
+.p-nophoto{display:inline-flex;align-items:center;gap:6px;color:var(--t4);font-size:var(--fs-sm)}
+body .p-card .p-price-row{display:flex;justify-content:space-between;align-items:flex-end;gap:6px 8px;flex-wrap:wrap;margin-top:auto!important;padding-top:8px}
+body .p-card .p-price-col{display:flex;flex-direction:column;align-items:flex-start;gap:1px;min-width:0;line-height:1.15}
+body .p-card .p-price{white-space:nowrap}
+body .p-card .p-price-old{margin-right:0}
+body .p-card .p-stock,body .p-card .stock-low{flex:none;white-space:nowrap;margin-bottom:2px}
+
+/* — Cartão de loja (lista, pesquisa, Explorar) — */
+.baz-card .baz-head-t{flex:1;min-width:0;position:relative;z-index:1}
+.baz-card .baz-name{color:#fff;font-weight:var(--fw-bold);font-size:var(--fs-body-sm);line-height:1.25;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;overflow-wrap:break-word;hyphens:manual;text-wrap:balance}
+.baz-card .baz-seal{display:inline-flex;align-items:center;gap:3px;margin-top:2px;font-size:var(--fs-sm);font-weight:var(--fw-semibold);color:rgba(255,255,255,.7);white-space:nowrap}
+.baz-card .baz-seal--premium{color:var(--a-500);font-weight:var(--fw-bold)}
+.baz-card .baz-footer{gap:4px}
+.baz-card .baz-rate{display:flex;flex-wrap:wrap;align-items:center;gap:2px 5px;font-size:var(--fs-sm);color:var(--t4)}
+.baz-card .baz-rate>span{white-space:nowrap}
+.baz-card .baz-count{font-size:var(--fs-sm);font-weight:var(--fw-semibold);color:var(--t3);white-space:nowrap}
+.exp-store-card .exp-store-t{min-width:0;flex:1}
+.exp-store-card .exp-store-name{white-space:normal!important;overflow-wrap:break-word;hyphens:manual;text-wrap:balance;line-height:1.25}
+.exp-store-card .exp-store-cat{white-space:normal!important;overflow-wrap:break-word;hyphens:manual;color:var(--t3);line-height:1.3;margin-top:1px}
+.exp-store-card .exp-store-rating>span:last-child{white-space:nowrap}
+.exp-store-card .exp-store-follow{margin-top:auto}
+.exp-store-card .exp-store-loc{align-items:flex-start}
+.exp-store-card .exp-store-loc>span{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:break-word}
+.exp-store-card .exp-store-loc svg{margin-top:1px}
+
+/* — Comunidade — */
+.cm-card .cm-name{display:block;-webkit-line-clamp:unset;overflow:visible;white-space:normal;overflow-wrap:break-word;hyphens:manual;text-wrap:balance}
+.cm-card .cm-desc{display:block;-webkit-line-clamp:unset;overflow:visible;min-height:0;color:var(--t3);overflow-wrap:break-word;hyphens:manual}
+.cm-card .cm-members{white-space:nowrap}
+
+/* — Notificações — título → mensagem → hora; ponto de "nova" e apagar alinhados ao topo — */
+.np-list .ni{align-items:flex-start}
+.ni-main{align-items:flex-start}
+.ni-title,.ni-msg{overflow-wrap:break-word;hyphens:manual}
+.ni-title{text-wrap:balance}
+.ni-msg{color:var(--t2)}
+.ni-time{white-space:nowrap}
+.ni .ni-dot{align-self:flex-start;margin-top:6px;width:10px;height:10px}
+.ni>.btn-icon{align-self:flex-start;flex:none;min-width:36px;min-height:36px;margin-top:2px}
+
+/* — Encomenda, carrinho, carteira — */
+.hm-line .hm-line-name{display:block;-webkit-line-clamp:unset;overflow:visible;overflow-wrap:break-word;hyphens:manual}
+.hm-order-when,.hm-line-meta{font-variant-numeric:tabular-nums}
+.hm-line-sum,.hm-order-total b,.cart-line{white-space:nowrap;font-variant-numeric:tabular-nums}
+.cart-name{overflow-wrap:break-word;hyphens:manual;text-wrap:balance}
+.cart-unit{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 6px}
+.cart-unit .p-price-old{margin-right:0}
+.wl-main small{overflow-wrap:break-word;hyphens:manual}
+
+/* — Feed (cabeçalho do post e cartão de produto no post) e lista de conversas — */
+.fc-post-header .fc-name{overflow-wrap:break-word;hyphens:manual;min-width:0}
+.fc-post-header .fc-name+*{flex:none}
+.fc-post-header [style*="font-size:11px"]{font-size:var(--fs-sm)!important}
+.fc-post-header [style*="font-size:11px"] span{white-space:nowrap}
+.feed-card .fc-shop-info b{overflow-wrap:break-word;hyphens:manual;text-wrap:balance}
+.feed-card .fc-shop-info span{overflow-wrap:break-word;hyphens:manual}
+.ci-name{overflow-wrap:break-word;hyphens:manual;max-width:none}
+.ci-time{font-size:var(--fs-sm);white-space:nowrap}
+body .ci-preview{display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:2!important;line-clamp:2!important;overflow:hidden!important;overflow-wrap:break-word;hyphens:manual}
+
+/* — Restantes cartões/linhas: títulos e subtítulos por extenso (Rascunhos, Amigos, Missões, Dashboard, Loja, Perfil) — */
+.rc-card-title,.fr-sub2,.fr-shop,.mission-row b,.dx-who p,.bzm-stat span,.ps-fgrid small{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;overflow-wrap:break-word;hyphens:manual}
+.fr-shop{border-radius:12px;line-height:1.3}
+.rc-card-title{text-wrap:balance;line-height:1.3}
+
+/* ══════════════════════════════════════════════════════════════════
+   V28 — ESCALA EXACTA DO TEXTO DOS CARTÕES (px · peso)
+   Uma só tabela; qualquer cartão novo usa estes tokens.
+     contexto   (loja, categoria)      12 · 600
+     título     cartão grande          14 · 600     compacto: 13 · 600
+     metadados  (avaliação, local…)    12 · 400
+     preço      cartão grande          16 · 800     compacto: 14 · 800
+     preço antigo / estado             12 · 500 / 12 · 600
+     etiqueta   (Destaque, -23%)       11 · 700
+   Altura de linha: títulos 1.3 · metadados 1.35 · preço 1.15
+══════════════════════════════════════════════════════════════════ */
+:root{
+  --ct-ctx:12px;   --ct-ctx-w:600;
+  --ct-title:14px; --ct-title-s:13px; --ct-title-w:600;
+  --ct-meta:12px;  --ct-meta-w:400;
+  --ct-price:16px; --ct-price-s:14px; --ct-price-w:800;
+  --ct-aux:12px;
+  --ct-tag:11px;   --ct-tag-w:700;
+  --ct-lh-title:1.3; --ct-lh-meta:1.35; --ct-lh-price:1.15;
+}
+/* produto grande */
+body .p-card .p-store-name{font-size:var(--ct-ctx);font-weight:var(--ct-ctx-w);line-height:var(--ct-lh-title)}
+body .p-card .p-name{font-size:var(--ct-title);font-weight:var(--ct-title-w);line-height:var(--ct-lh-title)}
+body .p-card .p-rate,body .p-card .p-loc,body .p-card .p-ago{font-size:var(--ct-meta);line-height:var(--ct-lh-meta)}
+body .p-card .p-loc{font-weight:var(--ct-meta-w)}
+body .p-card .p-price{font-size:var(--ct-price);font-weight:var(--ct-price-w);line-height:var(--ct-lh-price)}
+body .p-card .p-price-old{font-size:var(--ct-aux);font-weight:500}
+body .p-card .p-stock,body .p-card .stock-low{font-size:var(--ct-aux)}
+body .p-card .p-badge{font-size:var(--ct-tag);font-weight:var(--ct-tag-w)}
+/* mosaicos (Início / Explorar) */
+body .hpc-store{font-size:var(--ct-ctx);font-weight:var(--ct-ctx-w);line-height:var(--ct-lh-title)}
+body .hpc-name{font-size:var(--ct-title-s);font-weight:var(--ct-title-w);line-height:var(--ct-lh-title)}
+body .hpc-rate,body .hpc-loc{font-size:var(--ct-meta);line-height:var(--ct-lh-meta)}
+body .hpc-p{font-size:var(--ct-price-s);font-weight:var(--ct-price-w);line-height:var(--ct-lh-price)}
+body .xp-pc-name{font-size:var(--ct-title-s);font-weight:var(--ct-title-w);line-height:var(--ct-lh-title)}
+body .xp-pc-meta{font-size:var(--ct-meta);line-height:var(--ct-lh-meta)}
+body .xp-pc-price b{font-size:var(--ct-price-s);font-weight:var(--ct-price-w);line-height:var(--ct-lh-price)}
+body .xp-pc-price s{font-size:var(--ct-aux)}
+/* lojas */
+body .exp-store-name,body .baz-card .baz-name{font-size:var(--ct-title-s);font-weight:var(--ct-title-w);line-height:var(--ct-lh-title)}
+body .exp-store-cat,body .exp-store-rating,body .exp-store-loc,body .baz-card .baz-rate,body .baz-card .baz-count{font-size:var(--ct-meta);line-height:var(--ct-lh-meta)}
+/* comunidades */
+body .cm-card .cm-name{font-size:var(--ct-title-s);font-weight:var(--ct-title-w);line-height:var(--ct-lh-title)}
+body .cm-card .cm-desc,body .cm-card .cm-members{font-size:var(--ct-meta);line-height:var(--ct-lh-meta)}
+/* notificações */
+body .ni-title{font-size:var(--ct-title);font-weight:var(--ct-title-w);line-height:var(--ct-lh-title)}
+body .ni-msg{font-size:var(--ct-title-s);font-weight:var(--ct-meta-w);line-height:1.4}
+body .ni-time{font-size:var(--ct-meta);font-weight:500}
+body .exp-store-card .exp-store-name{font-size:var(--ct-title-s);font-weight:var(--ct-title-w);line-height:var(--ct-lh-title)}
+
+/* ══════════════════════════════════════════════════════════════════
+   V29 — ESCALA EXACTA DO TEXTO DA APP (papéis · px · peso)
+   Complementa V28 (cartões). Mesmos números em Definições, detalhes,
+   formulários e listas. Nada que se lê fica abaixo de 12px.
+     título de página ................ 20 · 700   (--hd-fs)
+     título de secção (.bz-sect-h) ... 13 · 700 · MAIÚSCULAS · .05em
+     título de linha / item .......... 14 · 600
+     subtítulo / legenda / nota ...... 12 · 400
+     valor à direita de uma linha .... 13 · 500
+     rótulo de campo ................. 13 · 600
+     texto de campo (input) .......... 16 · 400   (16 evita o zoom no telemóvel)
+     texto corrente (descrições) ..... 14 · 400 · lh 1.5
+     botão ........................... 15 · 700    pequeno 13 · 700   grande 16 · 700
+     pílula / etiqueta ............... 11 · 700
+     detalhe de produto: título 18·700 · preço 28·800 · rótulo info 12 · valor 13·600
+     detalhe de encomenda: linhas 14 · total 18·800 · rótulos 12
+══════════════════════════════════════════════════════════════════ */
+:root{
+  --ui-sect:13px; --ui-row:14px; --ui-sub:12px; --ui-val:13px;
+  --ui-label:13px; --ui-input:16px; --ui-body:14px;
+  --ui-btn:15px; --ui-btn-s:13px; --ui-btn-l:16px; --ui-pill:11px;
+  --ui-pd-title:18px; --ui-pd-price:28px; --ui-total:18px;
+}
+/* secções e linhas */
+body .bz-sect-h{font-size:var(--ui-sect);font-weight:700;letter-spacing:.05em;line-height:1.3}
+body .st-main b{font-size:var(--ui-row);font-weight:600;line-height:1.3}
+body .st-main small,body .st-note,body .st-acct-t span{font-size:var(--ui-sub);font-weight:400;line-height:1.4}
+body .st-val{font-size:var(--ui-val);font-weight:500}
+body .st-acct-role,body .st-pill,body .st-sub{font-size:var(--ui-pill);font-weight:700}
+body .st-about p,body .st-danger p{font-size:var(--ui-val);line-height:1.5}
+body .st-about small{font-size:var(--ui-sub)}
+/* formulários */
+body .fg>label,body .field>label,body .fg-label,body .form-label{font-size:var(--ui-label);font-weight:600}
+body .input,body input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]),body select,body textarea{font-size:var(--ui-input)}
+body .btn{font-size:var(--ui-btn);font-weight:700}
+body .btn-sm{font-size:var(--ui-btn-s);font-weight:700}
+body .btn-lg{font-size:var(--ui-btn-l);font-weight:700}
+body .badge{font-size:var(--ui-pill);font-weight:700}
+/* detalhe do produto */
+body .pd-grid h2{font-size:var(--ui-pd-title);font-weight:700;line-height:1.25}
+body .pd-grid .pd-price,body .pd-price{font-size:var(--ui-pd-price);font-weight:800;line-height:1.1}
+body .pd-grid #pd-desc{font-size:var(--ui-body);line-height:1.5}
+body .pd-grid .pd-info-item,body .pd-grid .pd-info-grid .pd-info-item,body .pd-ii-tx small,body .pd-grid .safety-note,body .pd-ask-h small,body .pd-cat{font-size:var(--ui-sub)}
+body .pd-ii-tx b{font-size:var(--ui-val);font-weight:600}
+body .pd-ii--stock .stock-low{font-size:var(--ui-sub)}
+body .pd-grid .pay-badge{font-size:var(--ui-pill);font-weight:700}
+body .pd-ask-h b{font-size:15px;font-weight:700}
+body .pd-grid .btn{font-size:var(--ui-btn)}
+body .pd-grid .btn-sm,body .pd-ask-b .btn{font-size:var(--ui-btn-s)}
+body .pd-safe-h div>span{font-size:var(--ui-val)}
+/* detalhe da encomenda */
+body .od-summary-row,body .hm .od-summary-row,body .hm .hm-addr,body .od-tl-label{font-size:var(--ui-row)}
+body .hm .od-summary-total b{font-size:var(--ui-total);font-weight:800}
+
+/* ═══════════════════════════════════════════════════════════════
+   V30 — Ronda 160: pesquisa instantânea, notificações com foto,
+   Mais funções, Vistos recentemente, modais com um só estilo,
+   Comunidades. Só tokens da marca (nada de hex solto).
+═══════════════════════════════════════════════════════════════ */
+
+/* ── Miniaturas com foto (sugestões, notificações, vistos) ── */
+.bz-th{display:inline-grid;place-items:center;flex:none;overflow:hidden;background:var(--surf2);color:var(--t3);vertical-align:middle}
+.bz-th img{width:100%;height:100%;object-fit:cover;display:block}
+.bz-th--ph{background:color-mix(in srgb,var(--b-500) 10%,var(--surf2));color:var(--b-700)}
+:root[data-theme="dark"] .bz-th--ph{color:var(--b-400)}
+
+/* ── Sugestões instantâneas ── */
+#search-dd.sg-dd,.srch-suggest-drop.sg-dd{padding:6px 0;max-height:min(72vh,460px);border-radius:18px;box-shadow:0 18px 50px rgba(15,23,42,.18),0 2px 8px rgba(15,23,42,.08)}
+.sg-list{display:flex;flex-direction:column}
+.sg-row{display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 14px;cursor:pointer;transition:background-color .12s ease}
+.sg-row:active{background:var(--surf2)}
+@media (hover:hover){.sg-row:hover{background:var(--surf2)}}
+.sg-row--q{min-height:46px}
+.sg-qi{width:40px;height:40px;flex:none;display:grid;place-items:center;border-radius:50%;background:var(--surf2);color:var(--t3)}
+.sg-qi--on{background:var(--b-500);color:#fff}
+.sg-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.sg-name{font:500 15px/1.3 var(--f-body);color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sg-name b{font-weight:800;color:var(--text)}
+.sg-sub{font:400 12px/1.3 var(--f-body);color:var(--t3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sg-price{color:var(--b-700);font-weight:700}
+:root[data-theme="dark"] .sg-price{color:var(--b-400)}
+.sg-kind{flex:none;font:700 11px/1 var(--f-body);letter-spacing:.02em;color:var(--t3);background:var(--surf2);padding:5px 8px;border-radius:var(--pill)}
+.sg-go{flex:none;color:var(--t4);display:grid;place-items:center}
+.sg-row--all{border-top:1px solid var(--brd);margin-top:4px;padding-top:10px}
+.sg-skel{padding:6px 14px}
+.sg-skel i{display:block;height:40px;border-radius:12px;margin:8px 0;background:linear-gradient(90deg,var(--surf2),var(--surf3,var(--brd)),var(--surf2));background-size:200% 100%;animation:bzShim 1.1s linear infinite}
+@keyframes bzShim{to{background-position:-200% 0}}
+@media (prefers-reduced-motion:reduce){.sg-skel i{animation:none}}
+
+/* ── Notificações com foto ── */
+.nl{position:relative;display:inline-block;flex:none}
+.nl-wrap{flex:none;display:flex}
+.nl-badge{position:absolute;right:-3px;bottom:-3px;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;color:#fff;border:2px solid var(--surf);background:var(--b-500)}
+.bz-th--kind{color:#fff;background:var(--b-500)}
+.bz-k-follow,.bz-k-friend{background:var(--b-500)}
+.bz-k-chat,.bz-k-comment,.bz-k-mention{background:var(--c-500)}
+.bz-k-like{background:var(--r-500)}
+.bz-k-order,.bz-k-product{background:var(--b-600)}
+.bz-k-pay{background:var(--b-700)}
+.bz-k-review{background:var(--a-500)}
+.bz-k-account{background:var(--t2)}
+.bz-k-info{background:var(--b-500)}
+.ni-ico--lead{width:auto;height:auto;border-radius:0;background:none!important;color:inherit!important;display:flex;align-items:center}
+.ni-ico--lead svg{width:auto;height:auto}
+.ni-ico--lead .nl-badge svg,.ni-ico--lead .bz-th--kind svg{width:auto;height:auto}
+.ni.unread{background:color-mix(in srgb,var(--b-500) 6%,var(--surf))}
+.ni-main{gap:12px;align-items:center}
+.ni-title{font-weight:700}
+.ni-msg{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.notif-panel .ni{align-items:center}
+
+/* ── Mais funções ── */
+.mx-hero{position:relative;overflow:hidden;isolation:isolate;border-radius:22px;padding:22px 20px;margin-bottom:14px;background:var(--bz-grad);color:#fff}
+.mx-hero::before{content:'';position:absolute;inset:0;z-index:-1;background-image:var(--cap-w);background-size:44px 44px;opacity:.11;-webkit-mask-image:linear-gradient(115deg,transparent 20%,#000);mask-image:linear-gradient(115deg,transparent 20%,#000)}
+.mx-hero h1{font:800 24px/1.15 var(--f-display);letter-spacing:-.01em;margin:4px 0 4px;color:#fff}
+.mx-hero p{font:400 13px/1.4 var(--f-body);opacity:.9;margin:0;color:#fff}
+.mx-hero-k{font:700 11px/1 var(--f-body);letter-spacing:.08em;text-transform:uppercase;opacity:.85}
+.mx-hero--min{padding:14px 18px}
+.mx-hero--min h1{font-size:19px;margin:2px 0}
+.mx-seg{display:flex;gap:4px;padding:4px;margin-bottom:12px;background:var(--surf2);border-radius:var(--pill);overflow-x:auto;scrollbar-width:none}
+.mx-seg-b{flex:1 0 auto;min-height:38px;padding:0 16px;border:0;border-radius:var(--pill);background:none;color:var(--t2);font:600 14px/1 var(--f-body);cursor:pointer;transition:background-color .16s ease,color .16s ease}
+.mx-seg-b.on{background:var(--surf);color:var(--b-700);box-shadow:0 1px 4px rgba(15,23,42,.12)}
+:root[data-theme="dark"] .mx-seg-b.on{color:var(--b-400)}
+.mx-find{position:relative;margin-bottom:12px}
+.mx-find>span{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--t4);display:grid}
+.mx-find input{width:100%;height:46px;padding:0 14px 0 42px;border-radius:var(--pill);border:1.5px solid var(--brd);background:var(--surf);color:var(--text);font:400 16px/1 var(--f-body)}
+.mx-find input:focus{outline:0;border-color:var(--b-500);box-shadow:0 0 0 3px color-mix(in srgb,var(--b-500) 20%,transparent)}
+.mx-hub{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-bottom:14px}
+@media (min-width:560px){.mx-hub{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#mx-nav.mx-chips{display:flex;flex-wrap:nowrap;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:14px;scrollbar-width:none}
+.mx-chips .btn{flex:0 0 auto}
+.mx-card{position:relative;display:flex;align-items:center;gap:13px;padding:14px;text-align:left;background:var(--surf);border:1px solid var(--brd);border-radius:18px;box-shadow:0 2px 10px -6px rgba(15,23,42,.22);cursor:pointer;animation:mxIn .3s ease both;transition:transform .12s ease,border-color .15s ease}
+.mx-card:active{transform:scale(.985);border-color:var(--b-300)}
+.mx-ico,.mx-sec-ico,.mx-lead{width:42px;height:42px;flex:none;border-radius:13px;display:grid;place-items:center;color:var(--b-700);background:color-mix(in srgb,var(--b-500) 12%,var(--surf))}
+:root[data-theme="dark"] .mx-ico,:root[data-theme="dark"] .mx-sec-ico,:root[data-theme="dark"] .mx-lead{color:var(--b-400)}
+.mx-card-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.mx-card-t b{font:700 15px/1.25 var(--f-display);color:var(--text)}
+.mx-card-t small{font:400 12px/1.35 var(--f-body);color:var(--t3)}
+.mx-go{flex:none;color:var(--t4)}
+@keyframes mxIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.mx-card,.mx-item{animation:none}}
+.mx-sec-hd{display:flex;align-items:center;gap:12px;margin:2px 0 12px}
+.mx-sec-ico{width:46px;height:46px;border-radius:15px}
+.mx-sec-t{flex:1;min-width:0}
+.mx-sec-t h2{font:800 18px/1.2 var(--f-display);margin:0;color:var(--text)}
+.mx-sec-t p{font:400 12px/1.4 var(--f-body);color:var(--t3);margin:3px 0 0}
+.mx-sec-n{flex:none;min-width:26px;height:26px;padding:0 8px;border-radius:var(--pill);display:grid;place-items:center;background:var(--b-500);color:#fff;font:700 12px/1 var(--f-body)}
+.mx-bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.mx-list{display:flex;flex-direction:column;gap:10px}
+.mx-item{background:var(--surf);border:1px solid var(--brd);border-radius:18px;padding:12px 14px;animation:mxIn .28s ease both}
+.mx-item-top{display:flex;align-items:center;gap:12px}
+.mx-item-t{flex:1;min-width:0}
+.mx-item-name{font:700 14px/1.3 var(--f-body);color:var(--text);overflow-wrap:anywhere}
+.mx-item-sub{display:flex;flex-wrap:wrap;gap:2px 8px;margin-top:3px;font:400 12px/1.35 var(--f-body);color:var(--t3)}
+.mx-item-sub span:not(:last-child)::after{content:'·';margin-left:8px;color:var(--t4)}
+.mx-act{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:1px solid var(--brd)}
+.btn-danger-soft{background:var(--red-bg);color:var(--r-600);border:0}
+.btn-danger-soft:active{filter:brightness(.95)}
+.mx-card2{padding:6px 14px 14px;border-radius:18px}
+.mx-pref{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;font:500 14px/1.3 var(--f-body);color:var(--text);border-bottom:1px solid var(--brd)}
+.mx-pref:last-of-type{border-bottom:0}
+.mx-kv{display:flex;flex-direction:column}
+.mx-kv-r{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px solid var(--brd);font-size:13px}
+.mx-kv-r:last-child{border-bottom:0}
+.mx-kv-r span{color:var(--t3);flex:none}
+.mx-kv-r b{font-weight:600;text-align:right;overflow-wrap:anywhere;color:var(--text)}
+.mx-empty{margin:10px auto}
+.mx-empty h3{font:700 16px/1.3 var(--f-display);margin:12px 0 4px;color:var(--text)}
+.mx-empty p{font:400 13px/1.5 var(--f-body);color:var(--t3);margin:0 0 14px}
+.mx-empty-ico{width:60px;height:60px;border-radius:50%;display:inline-grid;place-items:center;color:var(--b-700);background:color-mix(in srgb,var(--b-500) 12%,var(--surf))}
+.mx-empty-ico--warn{color:var(--a-700);background:color-mix(in srgb,var(--a-500) 16%,var(--surf))}
+.mx-skel i{display:block;height:68px;border-radius:18px;margin-bottom:10px;background:linear-gradient(90deg,var(--surf2),var(--surf3,var(--brd)),var(--surf2));background-size:200% 100%;animation:bzShim 1.1s linear infinite}
+
+/* ── Vistos recentemente (grelha de produtos) ── */
+.rv-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (min-width:640px){.rv-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.rv-card{background:var(--surf);border:1px solid var(--brd);border-radius:18px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;transition:transform .12s ease}
+.rv-card:active{transform:scale(.985)}
+.rv-img{position:relative;aspect-ratio:1/1;background:var(--surf2);display:grid;place-items:center;color:var(--t4)}
+.rv-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.rv-x{position:absolute;top:8px;right:8px;width:30px;height:30px;border-radius:50%;border:0;display:grid;place-items:center;background:rgba(15,23,42,.55);color:#fff;cursor:pointer;z-index:1}
+.rv-b{padding:10px 12px 12px;display:flex;flex-direction:column;gap:3px;flex:1}
+.rv-t{font:600 14px/1.3 var(--f-body);color:var(--text);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rv-s{font:400 12px/1.3 var(--f-body);color:var(--t3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rv-p{margin-top:auto;padding-top:4px;font:800 15px/1.15 var(--f-body);color:var(--b-700)}
+:root[data-theme="dark"] .rv-p{color:var(--b-400)}
+.rv-p s{font:500 12px/1 var(--f-body);color:var(--t4);margin-left:4px}
+.rv-w{font:400 11px/1.2 var(--f-body);color:var(--t4)}
+
+/* ── Modais: um só estilo (folhas, diálogos, alertas, gavetas) ── */
+.modal-bd,.sheet-bd,.drawer-bd{background:rgba(10,18,32,.52)}
+.sheet-panel,.modal,.drawer-panel{background:var(--surf);border:1px solid var(--brd);box-shadow:0 -10px 50px rgba(10,18,32,.28)}
+.sheet-panel{border-radius:24px 24px 0 0;border-bottom:0}
+.modal{border-radius:24px;box-shadow:0 30px 90px rgba(10,18,32,.38)}
+.sheet-drag-handle{width:40px;height:4px;background:var(--brd2,var(--brd));opacity:1}
+.modal-hd{align-items:center;gap:12px}
+.modal-hd h3,.modal-hd h2{display:flex;align-items:center;gap:9px;font:800 17px/1.25 var(--f-display);letter-spacing:-.005em;color:var(--text);margin:0;min-width:0}
+.modal-hd h3::before,.modal-hd h2::before{content:'';width:8px;height:8px;flex:none;border-radius:2px;background:var(--b-500);transform:rotate(45deg)}
+.cmts-hd h3::before,.ve-hd h3::before{display:none}
+.modal-x{width:36px;height:36px;border-radius:50%;background:var(--surf2);color:var(--t2);border:0;display:grid;place-items:center;font-size:0}
+.modal-x svg{width:16px;height:16px}
+.mdl-ft{gap:10px}
+.mdl-ft .btn,.dlg-actions .btn,.modal .btn-primary.btn-block{min-height:48px;border-radius:14px;font-weight:700}
+.mdl-ft .btn-ghost,.mdl-ft .btn-soft,.dlg-actions .btn-ghost{background:var(--surf2);border-color:transparent;color:var(--text)}
+.mdl .input,.mdl select.input,.mdl textarea.input,.dlg .input,.modal .input{min-height:48px;border-radius:14px;font-size:16px}
+.mdl textarea.input,.modal textarea.input{min-height:96px}
+.mdl .input:focus,.dlg .input:focus,.modal .input:focus{outline:0;border-color:var(--b-500);box-shadow:0 0 0 3px color-mix(in srgb,var(--b-500) 20%,transparent)}
+.fm-sec{font:700 12px/1 var(--f-body);letter-spacing:.06em;text-transform:uppercase;color:var(--t3);margin:16px 0 8px}
+.fm-check{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:50px;padding:0 2px;font:500 14px/1.3 var(--f-body)}
+.fm-opt{font-weight:400;color:var(--t4)}
+.dlg{border-radius:24px;padding:26px 22px 20px;border:1px solid var(--brd)}
+.dlg-ico{width:60px;height:60px;background:color-mix(in srgb,var(--b-500) 12%,var(--surf));color:var(--b-700)}
+:root[data-theme="dark"] .dlg-ico{color:var(--b-400)}
+.dlg-ico--danger{background:var(--red-bg);color:var(--r-600)}
+.dlg-title{font:800 18px/1.25 var(--f-display)}
+.dlg-msg{font:400 14px/1.5 var(--f-body);color:var(--t3)}
+.sheet-item{border-radius:14px}
+@media (min-width:700px){.sheet-bd{align-items:center}.sheet-panel{border-radius:24px;border-bottom:1px solid var(--brd)}}
+
+/* ── Comunidades ── */
+.cm-card{position:relative;border-radius:20px;overflow:hidden;border:1px solid var(--brd);background:var(--surf);box-shadow:0 2px 12px -8px rgba(15,23,42,.3);transition:transform .14s ease,box-shadow .14s ease}
+.cm-card:active{transform:scale(.985)}
+@media (hover:hover){.cm-card:hover{transform:translateY(-2px);box-shadow:0 10px 26px -14px rgba(15,23,42,.35)}}
+.cm-card .cm-head{position:relative;min-height:96px;align-items:flex-end;padding:12px;background-color:var(--b-700);background-size:cover;background-position:center}
+.cm-card .cm-head:not(.cm-head--cover){background-image:var(--bz-grad)}
+.cm-card .cm-head:not(.cm-head--cover)::before{content:'';position:absolute;inset:0;background-image:var(--cap-w);background-size:36px 36px;opacity:.12;-webkit-mask-image:linear-gradient(115deg,transparent 15%,#000);mask-image:linear-gradient(115deg,transparent 15%,#000)}
+.cm-card .cm-head .avatar,.cm-card .cm-head>div:first-child{position:relative;z-index:1;border:2px solid rgba(255,255,255,.9);box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.cm-card .cm-name{font:800 15px/1.25 var(--f-display);color:#fff}
+.cm-card .cm-privacy{display:inline-flex;align-items:center;gap:4px;height:22px;padding:0 9px;margin-top:5px;border-radius:var(--pill);background:rgba(255,255,255,.2);color:#fff;font:700 11px/1 var(--f-body)}
+.cm-card .baz-body{padding:12px 14px 14px}
+.cm-card .cm-desc{font:400 13px/1.5 var(--f-body);color:var(--t3);margin:0 0 12px}
+.cm-card .cm-members{font:600 12px/1 var(--f-body);color:var(--t2)}
+.cm-card .cm-action .btn{min-height:36px;border-radius:var(--pill);padding:0 16px;font-weight:700}
+.cm-total{font:600 13px/1.2 var(--f-body);color:var(--t2)}
+.cm-sort button{border-radius:var(--pill)}
+
+/* V30b — correcções Mais funções */
+#mx-nav.mx-hub{grid-template-columns:minmax(0,1fr)}
+@media (min-width:720px){#mx-nav.mx-hub{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.mx-card,.mx-card *{word-break:normal;overflow-wrap:break-word;hyphens:none}
+.mx-find input#mx-q{padding-left:44px}
+.mx-find>span{left:16px;pointer-events:none}
+
+#mx-nav.mx-chips .btn{border-radius:var(--pill);min-height:36px;white-space:nowrap}
+.mx-sec-n[hidden]{display:none}
+.ni-ico--lead{border:0!important;box-shadow:none!important;padding:0!important;width:auto!important;height:auto!important}
+.sg-row--all{border-top:0;margin-top:0;padding-top:8px;border-bottom:1px solid var(--brd);margin-bottom:4px}
+.mdl-ft .btn-primary,.dlg-actions .btn-primary,.modal .btn-primary{color:#fff}
+@media (min-width:720px){#mx-nav.mx-hub{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* ── Menu: botão de Definições ao lado do perfil ── */
+.mn-me-row{display:flex;gap:10px;align-items:stretch}
+.mn-me-row .mn-me{flex:1;min-width:0}
+.mn-gear{flex:none;width:72px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:8px 6px;border-radius:20px;border:1px solid var(--brd);background:var(--surf);color:var(--b-700);cursor:pointer;transition:transform .12s ease,border-color .15s ease}
+:root[data-theme="dark"] .mn-gear{color:var(--b-400)}
+.mn-gear:active{transform:scale(.96);border-color:var(--b-300)}
+.mn-gear em{font:700 11px/1 var(--f-body);font-style:normal;color:var(--t2)}
+
+/* ══════════════════════════════════════════════════════════════════
+   Ronda 162 — toast claro/escuro · cartões de produto organizados ·
+   página Produtos profissional
+══════════════════════════════════════════════════════════════════ */
+
+/* Toast: claro no modo claro, preto no modo escuro */
+.toast{
+  --tst-bg:#FFFFFF;--tst-fg:#161F2B;--tst-line:rgba(15,23,42,.10);--tst-chip:rgba(15,23,42,.07);--tst-act:var(--b-700,#0069B0);
+  background:var(--tst-bg);color:var(--tst-fg);
+  box-shadow:0 0 0 1px var(--tst-line),0 8px 24px rgba(15,23,42,.16);
+}
+[data-theme="dark"] .toast{
+  --tst-bg:#000000;--tst-fg:#FFFFFF;--tst-line:rgba(255,255,255,.16);--tst-chip:rgba(255,255,255,.16);--tst-act:var(--b-400,#3DC6FF);
+  background:var(--tst-bg);color:var(--tst-fg);
+  box-shadow:0 0 0 1px var(--tst-line),0 8px 24px rgba(0,0,0,.65);
+}
+.toast .t-msg,.toast .t-msg b{color:var(--tst-fg)}
+.toast .t-action,.toast .bz-undo-btn{color:var(--tst-act)}
+.toast .t-action:active{background:var(--tst-chip)}
+.toast .t-count{background:var(--tst-chip);color:var(--tst-fg)}
+.toast .bz-progress{background:var(--tst-chip)}
+
+/* Cartão de produto em grelha: cada linha com o seu lugar, todos os cartões da mesma altura */
+.p-grid .p-card:not(.pc-compact){display:flex!important;flex-direction:column!important;min-width:0!important}
+.p-grid .p-card:not(.pc-compact) .p-body{flex:1!important;display:flex!important;flex-direction:column!important;gap:0!important;padding:10px 12px 12px!important;min-width:0!important}
+.p-grid .p-card:not(.pc-compact) .p-store{display:flex!important;align-items:center!important;gap:6px!important;height:20px!important;margin:0 0 6px!important;overflow:hidden!important}
+.p-grid .p-card:not(.pc-compact) .p-store-name{display:flex!important;align-items:center!important;gap:4px!important;min-width:0!important;flex:1!important;font-size:12px!important;line-height:16px!important}
+.p-grid .p-card:not(.pc-compact) .p-store-t{min-width:0!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important}
+.p-grid .p-card:not(.pc-compact) .p-verified{flex:none!important}
+.p-grid .p-card:not(.pc-compact) .p-name{display:-webkit-box!important;-webkit-box-orient:vertical!important;-webkit-line-clamp:2!important;overflow:hidden!important;font-size:14px!important;line-height:18px!important;min-height:36px!important;margin:0!important}
+.p-grid .p-card:not(.pc-compact) .p-rate{display:flex!important;align-items:center!important;gap:4px!important;height:16px!important;margin:6px 0 0!important;font-size:12px!important;line-height:16px!important;white-space:nowrap!important;overflow:hidden!important}
+.p-grid .p-card:not(.pc-compact) .p-rate--none{color:var(--t3)!important}
+.p-grid .p-card:not(.pc-compact) .p-loc{display:flex!important;align-items:center!important;gap:4px!important;height:16px!important;margin:4px 0 10px!important;font-size:12px!important;line-height:16px!important;color:var(--t3)!important;white-space:nowrap!important;overflow:hidden!important}
+.p-grid .p-card:not(.pc-compact) .p-loc svg{flex:none!important}
+.p-grid .p-card:not(.pc-compact) .p-loc-t{min-width:0!important;overflow:hidden!important;text-overflow:ellipsis!important}
+.p-grid .p-card:not(.pc-compact) .p-ago{flex:none!important}
+.p-grid .p-card:not(.pc-compact) .p-loc-t+.p-ago::before{content:"· "}
+.p-grid .p-card:not(.pc-compact) .p-price-row{margin-top:auto!important;padding-top:10px!important;border-top:1px solid var(--brd)!important;display:flex!important;align-items:flex-end!important;justify-content:space-between!important;gap:8px!important}
+.p-grid .p-card:not(.pc-compact) .p-price-col{display:flex!important;flex-direction:column!important;justify-content:flex-end!important;align-items:flex-start!important;gap:1px!important;min-width:0!important;min-height:35px!important}
+.p-grid .p-card:not(.pc-compact) .p-stock-wrap{flex:none!important;display:flex!important;align-items:center!important}
+.p-grid .p-card:not(.pc-compact) .p-stock-wrap>*{display:inline-flex!important;align-items:center!important;height:22px!important;padding:0 9px!important;margin:0!important;border-radius:999px!important;font-size:11px!important;line-height:1!important;font-weight:700!important;white-space:nowrap!important;background:var(--surf2)!important;color:var(--t2)!important}
+.p-grid .p-card:not(.pc-compact) .p-stock-wrap .stock-low{background:var(--amb-bg,#FEF3C7)!important;color:var(--amb,#B45309)!important}
+.p-grid .p-card:not(.pc-compact) .p-stock-wrap .p-stock--out{background:var(--red-bg,#FEE2E2)!important;color:var(--r-600,#DC2626)!important}
+/* Botões sobre a foto: mesmo tamanho e alinhamento */
+.p-grid .p-card:not(.pc-compact) .p-fav,.p-grid .p-card:not(.pc-compact) .p-more{width:32px!important;height:32px!important;right:8px!important;left:auto!important;display:flex!important;align-items:center!important;justify-content:center!important;border-radius:50%!important;background:rgba(255,255,255,.94)!important;color:#161F2B!important;box-shadow:0 1px 4px rgba(0,0,0,.18)!important}
+.p-grid .p-card:not(.pc-compact) .p-fav{top:8px!important}
+.p-grid .p-card:not(.pc-compact) .p-more{top:8px!important}
+.p-grid .p-card:not(.pc-compact) .p-fav+.p-more{top:46px!important}
+.p-grid .p-card:not(.pc-compact) .p-badges{top:8px!important;left:8px!important;right:48px!important}
+.p-grid .p-card:not(.pc-compact) .p-store-t{display:block!important}
+.p-grid .p-card:not(.pc-compact) .p-loc-t{display:block!important;white-space:nowrap!important}
+.p-grid .p-card:not(.pc-compact) .p-price-row{flex-direction:row!important;flex-wrap:nowrap!important}
+.p-grid .p-card:not(.pc-compact) .p-stock-wrap>*{text-transform:none!important;letter-spacing:0!important}
+.p-grid .p-card:not(.pc-compact) .p-price{font-size:15px!important;white-space:nowrap!important}
+.p-grid .p-card:not(.pc-compact) .p-stock-wrap>*{padding:0 8px!important}
+/* Fora das grelhas (faixas da Home) o cartão fica como estava */
+.pc-compact .p-rate--none,.pc-compact .p-loc--empty{display:none}
+
+/* Página Produtos */
+.pp-page{padding-bottom:24px}
+.pp-head{padding:2px 0 12px}
+@media (max-width:899px){.pp-sub{display:none}}
+.pp-trust{list-style:none;margin:0 0 14px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--surf);border:1px solid var(--brd);border-radius:16px;overflow:hidden}
+.pp-trust li{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 6px;text-align:center}
+.pp-trust li+li{border-left:1px solid var(--brd)}
+.pp-trust svg{width:20px;height:20px;color:var(--b-600)}
+.pp-trust b{font-size:12px;line-height:16px;font-weight:600;color:var(--text)}
+.pp-tools{display:flex;gap:8px;align-items:center;margin:0 0 10px}
+.pp-search{position:relative;flex:1;min-width:0;display:block}
+.pp-search-ic{position:absolute;left:14px;top:50%;transform:translateY(-50%);display:flex;color:var(--t3);pointer-events:none}
+.pp-search-ic svg{width:18px;height:18px}
+.pp-search input{width:100%!important;height:46px!important;padding:0 14px 0 42px!important;border-radius:999px!important}
+.pp-ai{height:46px;min-width:64px;padding:0 14px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-weight:700}
+.pp-ai svg{width:16px;height:16px}
+.pp-filters{display:flex;gap:8px;margin:0 0 14px}
+.pp-filters select{height:46px}
+.pp-filtbtn{position:relative;height:46px;min-width:46px;padding:0 12px!important;border-radius:999px!important;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.pp-filtbtn svg{width:18px;height:18px}
+.pp-filt-n{position:absolute;top:-3px;right:-3px;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:var(--b-600);color:#fff;font:700 11px/18px var(--f-body,inherit);font-style:normal;text-align:center}
+.pp-filt-n[hidden]{display:none}
+.pp-cats{margin-bottom:14px}
+.pp-bar{display:flex;align-items:center;justify-content:space-between;margin:0 0 12px}
+.pp-total{font-size:13px;line-height:18px;color:var(--t3);font-weight:500}
+.pp-sentinel{text-align:center;padding:20px 0;grid-column:1/-1;min-height:1px}
+.pp-end{display:flex;align-items:center;gap:12px;color:var(--t3);font-size:12px;font-weight:600}
+.pp-end::before,.pp-end::after{content:"";flex:1;height:1px;background:var(--brd)}
+
+/* Ronda 168 — botão ⋮ (mais opções) no cabeçalho de todas as páginas */
+.tb-more{color:var(--text)}
+.tb-more svg{display:block}
+@media (max-width:899px){
+  #topbar.tb-sub .tb-more{display:inline-flex!important}
+  #topbar.tb-sub .tb-actions{gap:6px}
+}
+@media (max-width:480px){
+  /* o ⋮ já traz "Pesquisar": liberta espaço para o título da página */
+  #topbar.tb-sub .tb-sub-search{display:none!important}
+}
+
+/* Histórias: "Ver visualizações" (só na própria história) — pequeno e centrado */
+.story-views-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;width:auto;min-height:36px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.16);color:#fff;font:inherit;font-size:13px;font-weight:600;cursor:pointer;position:relative;z-index:3;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.story-views-btn:active{background:rgba(255,255,255,.28)}
+.story-own-row{justify-content:center}
+/* Histórias: 2 cartões lado a lado — mensagem + reacções (como no Facebook) */
+.story-bar{display:flex;align-items:center;gap:8px;max-width:460px;margin:0 auto;position:relative;z-index:3}
+.story-card{display:flex;align-items:center;height:44px;border-radius:999px;min-width:0}
+.story-card--msg{flex:1 1 0;border:1px solid rgba(255,255,255,.4);padding:0 6px 0 14px;gap:4px}
+.story-card--msg input#story-reply-input{flex:1;min-width:0;width:auto;height:100%;background:transparent!important;border:0!important;outline:0;box-shadow:none!important;color:#fff!important;font:inherit;font-size:14px;padding:0!important;border-radius:0}
+.story-card--msg input::placeholder{color:rgba(255,255,255,.75)}
+.story-send{display:none;flex:none;width:34px;height:34px;border:0;border-radius:50%;background:var(--b-600,#0a7cff);color:#fff;align-items:center;justify-content:center}
+.story-card--react{flex:0 1 auto;gap:2px;padding:0 4px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);overflow-x:auto;scrollbar-width:none;max-width:62%}
+.story-card--react::-webkit-scrollbar{display:none}
+.story-react{flex:none;width:34px;height:34px;border:0;background:none;padding:0;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .15s}
+.story-react:active{transform:scale(.8)}
+.story-react.sent{transform:scale(1.3)}
+.story-react.on{transform:scale(1.15);box-shadow:0 0 0 2px #fff}
+.story-react-ico{display:block;pointer-events:none}
+.story-bar.typing .story-card--react{display:none}
+.story-bar.typing .story-send{display:flex}
+
+/* ═══ Ronda 175 — Definições redesenhadas (o banner da conta .st-acct não muda) ═══
+   Títulos de grupo discretos, linhas de 1 linha com separador recuado, pesquisa no topo, cartões leves. */
+#st-root{gap:8px}
+#st-root .bz-sect-h{margin:14px 4px 0;font:700 12px/1.2 var(--f-body);letter-spacing:.07em;text-transform:uppercase;color:var(--t3)}
+#st-root .bz-sect-h::before{display:none}
+#st-root .st-card{margin-top:6px;border-radius:16px;box-shadow:none}
+#st-root .st-row{position:relative;min-height:56px;padding:10px 14px;gap:12px;border-top:0}
+#st-root .st-row[hidden],#st-root .st-card[hidden],#st-root .bz-sect-h[hidden]{display:none}
+#st-root .st-row+.st-row::before{content:'';position:absolute;top:0;left:62px;right:0;border-top:1px solid var(--brd)}
+#st-root .st-sub{border-top:1px solid var(--brd)}
+#st-root .st-ic{width:36px;height:36px;border-radius:10px}
+#st-root .st-ic svg{width:18px;height:18px}
+#st-root .st-main b{font-size:15px;font-weight:600;line-height:1.3}
+#st-root .st-main small{margin-top:1px;font-size:12.5px;line-height:1.35}
+#st-hub button.st-row .st-main small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#st-root .st-chev{opacity:.6}
+#st-root .st-pill{height:24px;padding:0 10px;font-size:12px;font-weight:600;letter-spacing:0;text-transform:none}
+.st-search{display:flex;align-items:center;gap:10px;height:44px;margin-top:2px;padding:0 14px;border-radius:14px;background:var(--surf2);color:var(--t3)}
+.st-search[hidden]{display:none}
+.st-search svg{width:18px;height:18px;flex:none}
+.st-search input#st-q{flex:1;min-width:0;height:100%;padding:0!important;border:0!important;outline:0;background:transparent!important;box-shadow:none!important;color:var(--text);font:inherit;font-size:16px;-webkit-appearance:none;appearance:none}
+.st-search input#st-q::placeholder{color:var(--t3)}
+.st-empty{margin:18px 0;text-align:center;font-size:14px;color:var(--t3)}
+#st-root .st-out{min-height:48px;margin-top:10px;border-radius:14px;border:1px solid var(--brd);background:var(--surf);color:var(--r-600);font-weight:700}
+:root[data-theme="dark"] #st-root .st-out{color:var(--r-400)}
+#st-root .st-about,#st-root .st-danger{border-radius:16px}
+
+
+/* ══════════════════════════════════════════════════════════════════
+   RONDA 177 — POLIMENTO FINAL (aditivo; para reverter, apagar este bloco)
+   1) Cabeçalho das páginas internas sem títulos cortados (360px)
+   ══════════════════════════════════════════════════════════════════ */
+@media (max-width:899px){
+  /* Páginas de formulário/pagamento: sino e carrinho só atrapalham — o título ganha o espaço */
+  #topbar.tb-sub[data-page="checkout.html"] #notif-btn,
+  #topbar.tb-sub[data-page="checkout.html"] .tb-cart-btn,
+  #topbar.tb-sub[data-page="novoproduto.html"] #notif-btn,
+  #topbar.tb-sub[data-page="novoproduto.html"] .tb-cart-btn,
+  #topbar.tb-sub[data-page="nova-comunidade.html"] #notif-btn,
+  #topbar.tb-sub[data-page="nova-comunidade.html"] .tb-cart-btn,
+  #topbar.tb-sub[data-page="historia.html"] #notif-btn,
+  #topbar.tb-sub[data-page="historia.html"] .tb-cart-btn,
+  #topbar.tb-sub[data-page="anuncio.html"] #notif-btn,
+  #topbar.tb-sub[data-page="anuncio.html"] .tb-cart-btn{display:none!important}
+}
+@media (max-width:380px){
+  #topbar.tb-sub{padding:0 4px 0 2px}
+  #topbar.tb-sub .tb-btn,body.ui-v2 #topbar.tb-sub .tb-btn{width:40px;height:40px;min-width:40px;min-height:40px}
+  #topbar.tb-sub .tb-title{margin-left:2px;--hd-fs:17.5px;letter-spacing:-.02em}
+}
+@media (max-width:899px){
+  #topbar.tb-sub.tb-tight .tb-cart-btn{display:none!important}
+}
+
+
+/* ══════════════════════════════════════════════════════════════════
+   RONDA 179 — IDENTIDADE (aditivo; para reverter, apagar este bloco)
+   1) Azul é a predefinição também sem JavaScript (regras :root:not([data-accent]) acima)
+   2) Estados vazios com um só estilo   3) Kit do vendedor
+   ══════════════════════════════════════════════════════════════════ */
+.empty-ico{
+  width:68px;height:68px;border-radius:22px;color:var(--b-600);
+  background:linear-gradient(145deg,color-mix(in srgb,var(--b-400) 24%,var(--surf)),color-mix(in srgb,var(--b-500) 9%,var(--surf)));
+  box-shadow:0 0 0 1px color-mix(in srgb,var(--b-500) 24%,transparent),0 12px 26px -16px color-mix(in srgb,var(--b-600) 60%,transparent)
+}
+.empty-ico svg{width:30px;height:30px}
+.empty h3,.empty .empty-title{font-family:var(--f-display);font-size:17px;font-weight:700;color:var(--text);margin:0 0 6px;letter-spacing:var(--ls-snug)}
+.empty p,.empty .empty-sub{font-size:14px;color:var(--t3);line-height:1.55;margin:0 auto;max-width:300px}
+.kv-chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 12px;scrollbar-width:none}
+.kv-chips::-webkit-scrollbar{display:none}
+.kv-chip{flex:0 0 auto;padding:9px 14px;border-radius:var(--pill);border:1px solid var(--brd);background:var(--surf);color:var(--t3);font-weight:700;font-size:13px;font-family:inherit}
+.kv-chip[aria-pressed="true"]{background:var(--b-600);border-color:var(--b-600);color:#fff}
+.kv-prev{background:var(--surf2);border-radius:18px;padding:14px;display:flex;justify-content:center}
+.kv-prev canvas{display:block;max-width:100%;max-height:62vh;width:auto;height:auto;border-radius:14px;box-shadow:0 14px 34px -18px rgba(0,40,90,.5)}
+.kv-actions{display:flex;flex-direction:column;gap:10px;margin:16px 0 6px}
+.kv-hint{font-size:13px;color:var(--t3);line-height:1.55;margin:6px 2px 0}
+.kv-sheet{position:fixed;inset:0;z-index:100400;background:rgba(6,20,36,.78);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;gap:14px}
+.kv-sheet img{max-width:100%;max-height:68vh;border-radius:14px}
+.kv-sheet p{color:#fff;font-size:14px;text-align:center;margin:0;max-width:320px;line-height:1.5}
+
+
+/* ══════════════════════════════════════════════════════════════════
+   RONDA 179d — DEFINIÇÕES E PERFIL (aditivo; para reverter, apagar este bloco)
+   ══════════════════════════════════════════════════════════════════ */
+/* Definições: todos os ícones na cor da marca; vermelho só para o que é destrutivo */
+.st-ic,.st-ic--vio,.st-ic--amb,.st-ic--red,.st-ic--cyan{
+  width:36px;height:36px;border-radius:11px;
+  background:color-mix(in srgb,var(--b-500) 12%,var(--surf));color:var(--b-600)}
+.st-ic--danger{background:var(--red-bg);color:var(--r-600)}
+html[data-theme="dark"] .st-ic,html[data-theme="dark"] .st-ic--vio,html[data-theme="dark"] .st-ic--amb,html[data-theme="dark"] .st-ic--red,html[data-theme="dark"] .st-ic--cyan{background:color-mix(in srgb,var(--b-500) 20%,var(--surf));color:var(--b-400)}
+html[data-theme="dark"] .st-ic--danger{color:var(--r-400)}
+/* divisórias recuadas (alinham com o texto, não com o ícone) */
+.st-row{position:relative;min-height:60px}
+.st-row+.st-row::before{content:'';position:absolute;top:0;left:62px;right:0;border-top:1px solid var(--brd)}
+.st-chev{color:var(--t4)}
+.st-foot{display:flex;flex-direction:column;align-items:center;gap:4px;padding:26px 0 18px;color:var(--t4)}
+.st-foot b{font:800 15px/1 var(--f-display);letter-spacing:.03em;color:var(--text);margin-top:6px}
+.st-foot b span{color:var(--b-600)}
+.st-foot small{font-size:12px}
+/* Perfil: capa com a marca, avatar mais discreto */
+.ps-cover{aspect-ratio:2/1;min-height:150px;max-height:260px;
+  background:linear-gradient(135deg,var(--b-700) 0%,var(--b-500) 62%,var(--b-400) 100%)}
+.ps-cover:not(.has-img)::before{content:'';position:absolute;inset:0;background-image:var(--cap-w);background-size:56px 56px;opacity:.12;
+  -webkit-mask-image:linear-gradient(100deg,transparent 20%,#000);mask-image:linear-gradient(100deg,transparent 20%,#000)}
+.ps-av{width:106px;height:106px;margin-top:-56px;box-shadow:0 0 0 1px var(--brd),0 8px 22px -10px rgba(0,40,90,.45)}
+.ps-av>*{width:98px!important;height:98px!important}
+.ps-name{font-size:22px}
+
+/* ══════════════════════════════════════════════════════════════════
+   RONDA 179e (revista) — Mensagens: cabeçalho com respiro e contador em pílula
+   ══════════════════════════════════════════════════════════════════ */
+.chat-sidebar-hd{display:flex;align-items:center;gap:10px}
+.chat-sidebar-hd h3{display:flex;align-items:center;gap:8px;margin:0;font:800 20px/1.1 var(--f-display);letter-spacing:-.01em;color:var(--text)}
+.chat-sidebar-hd h3 svg{width:20px;height:20px}
+#chat-unread-total:not(:empty){font-size:12px!important;font-weight:700;color:var(--b-700)!important;background:color-mix(in srgb,var(--b-500) 14%,var(--surf));padding:3px 10px;border-radius:var(--pill)}
+html[data-theme="dark"] #chat-unread-total:not(:empty){color:var(--b-400)!important}
+
+
+/* ══════════════════════════════════════════════════════════════════
+   RONDA 179f — HOME E EXPLORAR: estrutura, não cor (aditivo; apagar este bloco para reverter)
+   Corrige o que partia em ecrãs de 360 px: pesquisa do cabeçalho esmagada,
+   grelha de 3 colunas a cortar preços e selos, atalhos com texto cortado,
+   zonas de toque abaixo de 40 px e hierarquia de títulos incoerente.
+   ══════════════════════════════════════════════════════════════════ */
+/* 1) Cabeçalho ≤400px: a pesquisa passa a ícone (abre expandida ao tocar), em vez de ficar esmagada */
+@media (max-width:400px){
+  body:not(.pg-landing) #topbar:not(.tb-search-active) .tb-search{flex:0 0 var(--tap);width:var(--tap);min-width:var(--tap);max-width:var(--tap)}
+  body:not(.pg-landing) #topbar:not(.tb-search-active) .tb-search input{padding:0;color:transparent;caret-color:transparent;background:transparent;border-color:transparent;cursor:pointer;box-shadow:none}
+  body:not(.pg-landing) #topbar:not(.tb-search-active) .tb-search input::placeholder{color:transparent}
+  body:not(.pg-landing) #topbar:not(.tb-search-active) .tb-search .si{left:50%;margin-left:-7px}
+  body:not(.pg-landing) #topbar:not(.tb-search-active) .tb-search .si svg{width:18px;height:18px;margin:-2px}
+}
+/* 2) Explorar: 2 colunas em ecrãs pequenos (3 colunas de 105 px cortavam preços e selos) */
+@media (max-width:400px){
+  body #exp-grid.p-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  body #exp-grid.p-grid .p-img{height:auto;aspect-ratio:1/1}
+  body #exp-grid.p-grid .p-body{padding:10px}
+  body #exp-grid.p-grid .p-name{font-size:var(--fs-body-sm);line-height:1.3}
+  body #exp-grid.p-grid .p-price{font-size:var(--fs-body)}
+  body #exp-grid.p-grid .p-fav,body #exp-grid.p-grid .p-more{width:32px;height:32px}
+}
+/* selos e preço nunca partem em linhas verticais, em nenhuma largura */
+#exp-grid .p-badges .p-badge{white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+#exp-grid .p-price-row{flex-wrap:wrap;row-gap:3px}
+#exp-grid .p-price-col{min-width:0}
+/* 3) Zonas de toque ≥ 40 px (o desenho não muda: cresce só a área que reage ao dedo) */
+.xp-pc-fav::after,#exp-grid .p-fav::after,#exp-grid .p-more::after,.xp-cats-next::after{content:'';position:absolute;inset:-9px}
+html body :is(.xp-tab,.exp-hero-btn,.exp-sort-btn,.xp-head-link,.sec-link,.hp-eye,.btn-xs){position:relative}
+html body :is(.xp-tab,.exp-sort-btn,.xp-head-link,.sec-link){--hit:3px}
+html body :is(.exp-hero-btn,.btn-xs,.hp-eye){--hit:7px}
+html body :is(.xp-tab,.exp-hero-btn,.exp-sort-btn,.xp-head-link,.sec-link,.hp-eye,.btn-xs)::after{content:'';position:absolute;inset:calc(var(--hit,3px) * -1) -3px}
+/* 4) Atalhos da Home: etiqueta completa em 360 px; marca de água menor para não tapar o texto */
+@media (max-width:380px){
+  html body .qg4 .q{padding:10px 8px 9px}
+  html body .qg4 .q b{font-size:11.5px;letter-spacing:-.025em}
+}
+html body .q-wm svg{width:60px;height:60px}
+/* 6) Faixas de ordenação e categorias: nada cortado (a faixa desliza na horizontal) */
+html body .exp-sort-btn{flex:0 0 auto;white-space:nowrap;overflow:visible}
+html body .xp-cat-lbl{white-space:normal!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.4em;font-size:var(--fs-meta)!important}
+/* 7) Nomes de loja nos cartões: uma linha com reticências, para os cartões terem a mesma altura */
+
+/* 8) Cabeçalho ≤380px: caber em 360 px sem cortar o menu ⋮ (botões de 40 px, espaços mais curtos) */
+@media (max-width:380px){
+  html body #topbar,html body.ui-v2 #topbar{--tap:40px;gap:4px;padding-left:8px;padding-right:8px}
+  html body #topbar .tb-btn,html body.ui-v2 #topbar .tb-btn{width:40px;height:40px;min-width:40px;min-height:40px}
+  html body #topbar .tb-actions{gap:2px}
+}
+/* 9) Localização e hora nos cartões de 2 colunas: quebram em duas linhas em vez de cortar a cidade */
+#exp-grid .p-loc{flex-wrap:wrap;row-gap:1px}
+#exp-grid .p-loc-t{overflow:visible;text-overflow:clip;flex:0 0 auto}
+
+/* ══════════════════════════════════════════════════════════════════
+   RONDA 180 — Definições na tipografia da app · reacções profissionais
+   (aditivo; apagar este bloco para reverter)
+   ══════════════════════════════════════════════════════════════════ */
+/* Definições: títulos em Sora como nas outras páginas (antes: Inter em maiúsculas),
+   linhas na escala da app (14 / 12), sem 15px nem 12.5px soltos */
+#st-root .bz-sect-h{margin:18px 4px 0;font:700 15px/1.25 var(--f-display);letter-spacing:-.01em;text-transform:none;color:var(--text)}
+#st-root .st-main b{font-family:var(--f-body);font-size:var(--ui-row,14px);font-weight:600;line-height:1.3}
+#st-root .st-main small{font-size:var(--ui-sub,12px);line-height:1.4;font-weight:400}
+#st-root .st-sub,.st-sub{font:700 12px/1.2 var(--f-body);letter-spacing:0;text-transform:none;color:var(--t3)}
+#st-root .st-pill,.st-pill{letter-spacing:0;text-transform:none;font:700 11px/1 var(--f-body)}
+#st-root .st-val{font-size:var(--ui-val,13px);font-weight:500}
+#st-root .st-note{font-size:var(--ui-sub,12px)}
+#st-root .st-acct-t b{font:800 16px/1.2 var(--f-display)}
+#st-root .st-danger h3{font:800 15px/1.2 var(--f-display)}
+#st-root,#st-root button,#st-root input,#st-root select{font-family:var(--f-body)}
+#st-root .st-acct-t b,#st-root .st-danger h3,#st-root .bz-sect-h,#st-root .st-foot b{font-family:var(--f-display)}
+
+/* Reacções: selos vectoriais (sem emojis nativos) */
+.rx-badge{display:block;border-radius:50%;box-shadow:0 1px 2px rgba(15,23,42,.22)}
+.rx-emoji{align-items:center;justify-content:center}
+.rx-anim-5::after,.rx-anim-5::before{content:none!important;display:none!important}
+.rx-anim-6{filter:none}
+.story-quick-react{background:transparent;border:0;width:40px;height:40px;padding:0;font-size:0}
+.story-quick-react .rx-badge{width:32px;height:32px;box-shadow:0 0 0 2px rgba(255,255,255,.85),0 2px 6px rgba(0,0,0,.28)}
+.rx-tab .rx-badge{width:18px;height:18px;box-shadow:none}
+/* Catálogo: nomes das categorias sem palavras cortadas em 360 px (o Explorar fica como estava) */
+@media (max-width:760px){
+  #pp-view .xp-cat{width:72px}
+  #pp-view .xp-cat-lbl{font-size:10.5px!important;letter-spacing:-.01em}
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   RONDA 181 — nunca um ecrã em branco: enquanto a página ainda não pintou
+   (ligação lenta, servidor a acordar), mostra-se um indicador discreto e,
+   se demorar, uma explicação. Só aparece se #view/.pg-body continuar VAZIO.
+   ══════════════════════════════════════════════════════════════════ */
+#main > #view:empty,#main > .pg-body:empty{position:relative;min-height:60vh}
+#main > #view:empty::before,#main > .pg-body:empty::before{content:'';position:absolute;left:50%;top:26vh;width:30px;height:30px;margin-left:-15px;border-radius:50%;
+  border:3px solid var(--bd,rgba(100,116,139,.25));border-top-color:var(--b-600,#0094E0);opacity:0;
+  animation:bzBootIn .25s .4s ease forwards,bzBootSpin .8s linear infinite}
+#main > #view:empty::after,#main > .pg-body:empty::after{content:'A ligar ao servidor… a primeira ligação pode demorar um pouco.';position:absolute;left:0;right:0;top:calc(26vh + 52px);
+  padding:0 32px;text-align:center;font:500 13px/1.45 var(--f-body,system-ui,sans-serif);color:var(--t3,#64748B);opacity:0;animation:bzBootIn .3s 6s ease forwards}
+@keyframes bzBootIn{to{opacity:1}}
+@keyframes bzBootSpin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){#main > #view:empty::before,#main > .pg-body:empty::before{animation:bzBootIn .01s .4s forwards}}
+
+/* RONDA 182 — gestos */
+.p-card{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.pd-main-img{position:relative;touch-action:pan-y;-webkit-touch-callout:none}
+.pd-heart-pop{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;z-index:3}
+.pd-heart-pop svg{width:92px;height:92px;filter:drop-shadow(0 4px 14px rgba(0,0,0,.35));animation:pdHeartPop .85s cubic-bezier(.2,.9,.3,1) both}
+@keyframes pdHeartPop{0%{opacity:0;transform:scale(.3)}25%{opacity:1;transform:scale(1.15)}45%{transform:scale(.95)}75%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.1) translateY(-14px)}}
+.msg-row .bubble{will-change:transform;-webkit-touch-callout:none}
+.msg-row.msg-reply-hit .bubble{box-shadow:0 0 0 2px var(--b-500,#00B4FF)}
+@media (prefers-reduced-motion:reduce){.pd-heart-pop svg{animation:none;opacity:1}}
+
+
+/* ═══ RONDA 183 — enviar a conversas (folha partilhada) ═══ */
+.bzsc{display:flex;flex-direction:column;gap:10px;max-height:72vh;padding:2px 2px 4px}
+.bzsc-hd b{font-size:16px}
+.bzsc-q,.bzsc-msg{width:100%;box-sizing:border-box;padding:10px 12px;border-radius:12px;border:1px solid var(--brd);background:var(--surf);color:var(--text);font:inherit;font-size:14px}
+.bzsc-list{display:flex;flex-direction:column;overflow-y:auto;min-height:120px;flex:1;-webkit-overflow-scrolling:touch}
+.bzsc-row{display:flex;align-items:center;gap:12px;padding:9px 4px;border:0;background:none;color:inherit;text-align:left;font:inherit;width:100%;min-height:var(--touch-min,48px)}
+.bzsc-av{flex:none;display:flex}
+.bzsc-av img{width:40px;height:40px;border-radius:50%;object-fit:cover;display:block}
+.bzsc-nm{flex:1;font-weight:600;font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bzsc-ck{width:22px;height:22px;border-radius:50%;border:2px solid var(--brd);display:flex;align-items:center;justify-content:center;color:#fff;flex:none}
+.bzsc-row.on .bzsc-ck{background:var(--b-600);border-color:var(--b-600)}
+.bzsc-empty{padding:28px 12px;text-align:center;color:var(--t2);font-size:14px}
+.bzsc-ft{display:flex;gap:8px;align-items:center}
+.bzsc-ft .bzsc-msg{flex:1}
+
+/* ═══ RONDA 184 — aviso "Baixou de preço" (produto) ═══ */
+.pd-drop{display:flex;align-items:flex-start;gap:8px;margin:0 0 10px;padding:9px 12px;border-radius:12px;background:var(--ok-50);color:var(--ok-700);font-size:13px;line-height:1.35;border:1px solid var(--ok-100)}
+.pd-drop svg{flex:none;margin-top:1px}
+.pd-drop s{opacity:.7}
+.pd-drop b{font-weight:700}
+
+/* ═══ RONDA 185 — coleções nos favoritos ═══ */
+.fv-cols{display:flex;gap:8px;overflow-x:auto;margin:0 0 12px;padding-bottom:2px;scrollbar-width:none}
+.fv-cols::-webkit-scrollbar{display:none}
+.fv-cols .chip{flex:none;white-space:nowrap}
+.fv-cols .chip small{opacity:.7;margin-left:2px}
+.fv-add{display:flex;align-items:center;gap:5px;width:100%;margin-top:6px;padding:7px 8px;border:1px solid var(--brd);border-radius:10px;background:transparent;color:var(--t3);font-size:12px;font-weight:600;text-align:left;min-height:34px}
+.fv-add svg{flex:none}
+
+/* ═══ RONDA 186 — cabeçalho: o sino já não fica por cima da lupa ═══
+   Causa: entre 401 e 640 px (a maioria dos Android: 412/430) o cabeçalho mostrava
+   lua + avatar, mas a pesquisa só se recolhia em ícone até 400 px. A barra
+   transbordava, a pesquisa ficava com 0 px de largura e o sino ocupava o lugar
+   da lupa (o avatar chegava a sair do ecrã). Agora: a pesquisa é sempre um ícone
+   de 40 px que nunca encolhe, e o texto "BAZARES" só aparece quando há largura. */
+@media (min-width:401px) and (max-width:640px){
+  body:not(.pg-landing) #topbar:not(.tb-search-active) .tb-search{flex:0 0 var(--tap);width:var(--tap);min-width:var(--tap);max-width:var(--tap)}
+  body:not(.pg-landing) #topbar:not(.tb-search-active) .tb-search input{padding:0;color:transparent;caret-color:transparent;background:transparent;border-color:transparent;cursor:pointer;box-shadow:none}
+  body:not(.pg-landing) #topbar:not(.tb-search-active) .tb-search input::placeholder{color:transparent}
+  body:not(.pg-landing) #topbar:not(.tb-search-active) .tb-search .si{left:50%;margin-left:-7px}
+  body:not(.pg-landing) #topbar:not(.tb-search-active) .tb-search .si svg{width:18px;height:18px;margin:-2px}
+}
+@media (min-width:400px) and (max-width:499px){
+  #topbar:not(.tb-search-active) .tb-logo-text{display:none}
+}
+/* Rede de segurança: nada no cabeçalho encolhe até desaparecer nem sai do ecrã */
+#topbar .tb-search{min-width:40px}
+#topbar .tb-actions{flex-shrink:0;max-width:100%}
+@media (min-width:400px) and (max-width:411px){
+  #topbar .tb-darkmode{display:none!important}   /* o modo escuro continua no menu ⋮ e nas Definições */
+}
+/* Lupa recolhida com o mesmo botão redondo do sino/carrinho (coerência visual) */
+@media (max-width:640px){
+  body:not(.pg-landing) #topbar:not(.tb-search-active) .tb-search input{background:var(--surf2);border-radius:50%;height:40px;min-height:40px;width:100%}
+  body:not(.pg-landing) #topbar:not(.tb-search-active) .tb-search .si{color:var(--t2)}
+}
+
+/* ══ Ronda 188 — scroll mais leve (feed e Reels ao nível do Facebook/TikTok) ══
+   • `img{filter:contrast/brightness/saturate}` era aplicado a TODAS as imagens (cada foto do feed,
+     das grelhas e dos avatares): o WebView do Android passa a filtrar na GPU a cada fotograma do
+     deslize. Fotos com as cores originais, tal como no Facebook. (O vídeo já estava sem filtro.)
+   • `.fc-img-fg` e `.p-img img` repetiam o mesmo filtro. */
+img, .fc-img-fg, .p-img img { filter: none !important; }
+
+/* ══ Ronda 193 — estados vazios: .empty (antigo) com o mesmo desenho do .state-box (recente) ══
+   Só aspecto (ícone, título, texto); o HTML dos ecrãs não muda. */
+.empty{display:flex;flex-direction:column;align-items:center}
+.empty-ico{width:56px;height:56px;margin:0 0 var(--sp-2);background:var(--b-50);color:var(--b-700)}
+.empty h3{margin:0 0 var(--sp-2);font-family:var(--f-display);font-size:var(--fs-lg);line-height:var(--lh-snug)}
+.empty p{margin:0 0 var(--sp-3);max-width:32ch;color:var(--t4);line-height:var(--lh-normal)}
+.empty .btn{margin-top:var(--sp-2)}
+
+/* ══ Ronda 194 — CSS antigo "ressuscitado": as regras úteis das classes que já ninguém usava
+   passam a aplicar-se aos componentes vivos (só aspecto, sem mexer no HTML nem no JS) ══
+   • números tabulares (preços, contagens, selos) — antes em .pc-price/.price-old/.cart-count/.bn-badge/.stat-val
+   • nomes de produto sem palavras longas a rebentar o cartão — antes em .pc-name
+   • mensagem de erro de campo (.field-err-msg) com o peso do antigo .field-error */
+.p-price,.p-price-old,.xp-pc-price,.fc-buy-price,.hh-wallet-amt,.pd-price,
+.tb-cart-count,.tb-badge,.p-badge,.xp-pc-badge,.field-counter,.imgup-count,.badge{font-variant-numeric:tabular-nums}
+.p-name,.xp-pc-name{text-wrap:balance;overflow-wrap:anywhere}
+.field-err-msg{font-weight:600;line-height:1.35}
+
+/* ══ Ronda 200 — logótipo Sokofy a sério (em vez do nome em texto): versão escura nos fundos claros,
+   clara no modo escuro e nos fundos sempre escuros (.bz-wm--on-dark) ══ */
+.bz-wm{display:inline-block;line-height:0;vertical-align:middle}
+.bz-wm img{display:block;height:auto;max-width:100%}
+.bz-wm-l{display:none!important}
+:root[data-theme="dark"] .bz-wm:not(.bz-wm--on-dark) .bz-wm-d{display:none}
+:root[data-theme="dark"] .bz-wm:not(.bz-wm--on-dark) .bz-wm-l{display:block!important}
+.bz-wm--on-dark .bz-wm-l{display:block!important}
+.auth-logo-name .bz-wm{margin-top:2px}
+.bz-brandmark .bz-wm,.st-about .bz-wm{display:block}
+.tb-logo-name .bz-wm img{width:84px}
+
+/* ══ Ronda 201 — cabeçalho: a lupa fica centrada no ecrã e o nome Sokofy ocupa o lugar que ela deixou ══
+   Só telemóvel (340–640px), sessão iniciada, páginas raiz (as internas têm o seu próprio "‹ Título").
+   A lupa sai do fluxo e fica no centro exacto do cabeçalho; ao tocar, a pesquisa expande como antes
+   (tudo com :not(.tb-search-active), por isso o modo expandido não muda). Para a lupa nunca tocar
+   noutra coisa: o nome encolhe o necessário (app.js › fitTopbarName) e, a partir dos 401px, a lua e o avatar
+   saem do cabeçalho — como já acontecia até aos 400px; continuam no menu ⋮, nas Definições e na barra
+   inferior. Apagar este bloco (e fitTopbarName) para reverter. */
+@media (min-width:340px) and (max-width:640px){
+  body:not(.pg-landing):not(.bz-guest) #topbar:not(.tb-search-active):not(.tb-sub) .tb-search{
+    position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+    flex:none;width:40px;min-width:40px;max-width:40px;margin:0;z-index:1}
+  body:not(.pg-landing):not(.bz-guest) #topbar:not(.tb-search-active):not(.tb-sub) .tb-logo-text{display:block}
+  body:not(.pg-landing):not(.bz-guest) #topbar:not(.tb-search-active):not(.tb-sub) .tb-logo-name .bz-wm img{
+    width:var(--tb-name-w,clamp(52px,calc(50vw - 124px),84px))}
+  body:not(.pg-landing):not(.bz-guest) #topbar:not(.tb-sub) .tb-logo-tagline{display:none!important}
+  body:not(.pg-landing):not(.bz-guest) #topbar:not(.tb-search-active):not(.tb-sub).tb-noname .tb-logo-text{display:none}
+  body:not(.pg-landing):not(.bz-guest) #topbar:not(.tb-sub) .tb-darkmode,
+  body:not(.pg-landing):not(.bz-guest) #topbar:not(.tb-sub) .tb-div,
+  body:not(.pg-landing):not(.bz-guest) #topbar:not(.tb-sub) .tb-profile-btn{display:none!important}
+}
+
+/* ═══ Ronda 205 — NOMES NUNCA CORTADOS (repõe a regra v53) ═══
+   Regras posteriores ("cartões da mesma altura", linhas do carrinho, listas) voltaram a cortar nomes com
+   line-clamp / "…". Aqui o texto volta a quebrar de linha e o cartão cresce; o preço continua colado ao fundo
+   (margin-top:auto) por isso os cartões da mesma fila mantêm o alinhamento. Excepção deliberada: legendas
+   de publicações com "Ver mais". */
+.p-grid .p-card:not(.pc-compact) .p-name,
+.p-card .p-name,.pc-compact .p-name,
+.sc-name,.ig-tile-name,.cm-name,.hm-line .hm-line-name,.co-line-t b,.cart-name{
+  display:block!important;-webkit-line-clamp:unset!important;line-clamp:unset!important;
+  overflow:visible!important;max-height:none!important;text-overflow:clip!important;
+  white-space:normal!important;overflow-wrap:anywhere;word-break:normal;
+}
+.p-grid .p-card:not(.pc-compact) .p-store{height:auto!important;min-height:20px!important;overflow:visible!important}
+.p-grid .p-card:not(.pc-compact) .p-store-t,
+.p-grid .p-card:not(.pc-compact) .p-loc-t,
+.sg-name,.bzsc-nm,.rk-name,.exp-store-name,.exp-store-cat,.exp-store-loc>span,
+.fc-shop-info b,.fc-shop-info span,.st-acct-t b,.st-acct-t span,.rv-t,.rv-s,.sg-sub,
+#st-hub button.st-row .st-main small,.bze-audiometa b{
+  white-space:normal!important;overflow:visible!important;text-overflow:clip!important;
+  max-width:none!important;min-width:0;overflow-wrap:anywhere;
+}
+.p-grid .p-card:not(.pc-compact) .p-loc{height:auto!important;min-height:16px!important;white-space:normal!important;overflow:visible!important;flex-wrap:wrap!important}
+.p-grid .p-card:not(.pc-compact) .p-store-name{align-items:flex-start!important;height:auto!important}
+
+/* ═══ Ronda 207 — PERFIL VOLTA AO CABEÇALHO (telemóvel) ═══
+   A ronda 186 tirou o avatar do topo para a lupa (centrada) nunca tocar no sino. Faltava o perfil, que é o
+   atalho mais usado. Aqui o avatar volta nas páginas principais (Início, Explorar, Chat). Os botões do lado
+   direito encolhem por degraus (36 → 34 → 32 px) para sino + carrinho + ⋮ + avatar caberem sempre à direita
+   da lupa, que continua no centro exacto (medido de 340 a 430 px). A lua e o separador continuam fora (estão
+   em Definições e no menu ⋮). */
+@media (min-width:340px) and (max-width:640px){
+  body:not(.pg-landing):not(.bz-guest) #topbar:not(.tb-sub) .tb-profile-btn{display:flex!important;flex:0 0 auto;margin-left:0}
+  body:not(.pg-landing):not(.bz-guest) #topbar:not(.tb-sub) .tb-actions{gap:0}
+  body:not(.pg-landing):not(.bz-guest) #topbar:not(.tb-sub) .tb-actions .tb-btn{width:36px!important;height:36px!important;min-width:36px!important;min-height:36px!important;padding:0!important}
+  body:not(.pg-landing):not(.bz-guest) #topbar:not(.tb-sub) .tb-profile-btn .av,
+  body:not(.pg-landing):not(.bz-guest) #topbar:not(.tb-sub) .tb-profile-btn .av-premium-ring{flex:0 0 auto}
+}
+@media (min-width:340px) and (max-width:380px){
+  body:not(.pg-landing):not(.bz-guest) #topbar:not(.tb-sub) .tb-actions .tb-btn{width:34px!important;height:34px!important;min-width:34px!important;min-height:34px!important}
+}
+@media (min-width:340px) and (max-width:359px){
+  body:not(.pg-landing):not(.bz-guest) #topbar:not(.tb-sub) .tb-actions .tb-btn{width:32px!important;height:32px!important;min-width:32px!important;min-height:32px!important}
+}
+
+/* Ronda 207 — o selo do sino (e o das mensagens) é VERMELHO, como o do carrinho e o da barra inferior.
+   Estava no laranja da marca (--a-500), por isso "o sino não ficava vermelho" ao chegar uma notificação. */
+#topbar #notif-count,#topbar #tb-chat-count{background:var(--r-500);color:#fff}
+
+/* ═══ Ronda 208 — A LUAZINHA VOLTA AO CABEÇALHO, A LUPA CONTINUA NO CENTRO EXACTO ═══
+   Telemóvel (340–640px), sessão iniciada, páginas principais. A lua fica logo à ESQUERDA da lupa (formando o par
+   "lua · lupa" ao centro) em vez de competir com sino/carrinho/⋮/avatar à direita, que já ocupam toda a metade
+   direita. É posicionada contra o #topbar (como a lupa), por isso não mexe em nenhum outro botão. O nome Sokofy
+   encolhe/some como já fazia (app.js › fitTopbarName passa a medir até à lua). Nada foi removido: a lua continua
+   também no menu ⋮ e nas Definições. Para reverter: apagar este bloco e a linha "tb-darkmode" em fitTopbarName. */
+@media (min-width:340px) and (max-width:640px){
+  body:not(.pg-landing):not(.bz-guest) #topbar:not(.tb-sub):not(.tb-search-active) .tb-darkmode{
+    display:flex!important;position:absolute;left:calc(50% - 60px);top:50%;transform:translateY(-50%);
+    margin:0;z-index:1}
+}
+
+/* Gestos das camadas e visor de fotos */
+.sheet-panel.mdl .modal-hd,.sheet-panel .sheet-drag-handle{touch-action:none}
+.sheet-panel .sheet-drag-handle{position:relative}
+.sheet-drag-handle::before{content:"";position:absolute;inset:-14px -60px}
+.drawer-panel{touch-action:pan-y}
+
+/* Gestos globais */
+.p-card{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+html,body{overscroll-behavior-y:contain}
+.msg-row .bubble{touch-action:pan-y}
+
+/* Gestos sociais */
+.fc-img-frame img,#main-img{touch-action:pan-x pan-y}
+body.a-ampliar .fc-img-frame,body.a-ampliar .fc-carousel,body.a-ampliar .fc-carousel-track,body.a-ampliar #main-img-wrap{overflow:visible!important}
+.bottom-nav{transition:transform .22s ease}
+/* O botão Criar sai acima da barra: descer a altura toda mais a saliência. */
+body.bn-escondida:not(.reels-fullscreen) .bottom-nav{transform:translateY(calc(100% + 48px));visibility:hidden;pointer-events:none}
+.bottom-nav{transition:transform .22s ease,visibility .22s}
+.ci{touch-action:pan-y}
+
+/* Confirmações por cima de editores e visor */
+.modal-bd.modal-bd--alert{z-index:100500}
+
+/* O estilo global dos <input> não se aplica às duas pontas do controlo de preço. */
+.range-slider input[type=range]{border:0;padding:0;box-shadow:none;background:none}
