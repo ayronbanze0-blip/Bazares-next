@@ -1,8 +1,0 @@
-.lista-impressa{display:none}
-@media print{
-  body:has(>.lista-impressa)>*:not(.lista-impressa){display:none!important}
-  body:has(>.lista-impressa){background:#fff!important}
-  body>.lista-impressa{display:block;color:#000;font:12pt Inter,system-ui,sans-serif}
-  .lista-impressa table{width:100%;border-collapse:collapse}
-  .lista-impressa th,.lista-impressa td{border:1px solid #000;padding:6px 8px;text-align:left;color:#000}
-}
